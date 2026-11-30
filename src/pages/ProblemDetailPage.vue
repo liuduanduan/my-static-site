@@ -17,6 +17,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useSeo } from '@/composables/useSeo'
 import { ApiError } from '@/api/client'
 import { formatDate } from '@/utils/date'
+import { isDemoProblem } from '@/utils/demo'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -198,8 +199,21 @@ watch(id, load, { immediate: true })
           {{ t('problems.deletedNotice') }}
         </div>
 
+        <div
+          v-if="isDemoProblem(problem)"
+          class="mb-4 px-4 py-3 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg"
+        >
+          {{ t('demo.problemNotice') }}
+        </div>
+
         <header class="mb-6">
           <div class="flex items-center gap-3 mb-3">
+            <span
+              v-if="isDemoProblem(problem)"
+              class="px-2 py-0.5 text-xs rounded-full border border-amber-200 bg-amber-50 text-amber-700"
+            >
+              {{ t('demo.problemBadge') }}
+            </span>
             <StatusBadge :status="problem.status" />
             <span v-if="problem.category" class="text-xs text-[var(--color-text-soft)]">
               {{ problem.category.nameTranslations[locale] ?? problem.category.name }}

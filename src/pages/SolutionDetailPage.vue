@@ -20,6 +20,7 @@ import { toggleSolutionBookmark } from '@/api/community'
 import { useAuthStore } from '@/stores/auth'
 import { useSeo } from '@/composables/useSeo'
 import { solutionErrorKey } from '@/utils/solutionErrors'
+import { isDemoSolution } from '@/utils/demo'
 import { formatDate } from '@/utils/date'
 
 const { t, locale } = useI18n()
@@ -224,6 +225,12 @@ watch(id, load, { immediate: true })
               <Check :size="12" />
               {{ t('solutions.accepted') }}
             </span>
+            <span
+              v-if="isDemoSolution(solution)"
+              class="px-2 py-0.5 text-xs rounded-full border border-slate-200 bg-slate-50 text-slate-600"
+            >
+              {{ t('demo.solutionBadge') }}
+            </span>
             <RouterLink
               :to="{ name: 'problem-detail', params: { id: problem.id } }"
               class="text-xs text-[var(--color-text-soft)] hover:text-[var(--color-text)] line-clamp-1"
@@ -244,6 +251,13 @@ watch(id, load, { immediate: true })
             </span>
           </div>
         </header>
+
+        <div
+          v-if="isDemoSolution(solution)"
+          class="mb-4 px-4 py-3 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg"
+        >
+          {{ t('demo.solutionNotice') }}
+        </div>
 
         <article class="bg-white border border-[var(--color-border-soft)] rounded-xl p-6 sm:p-8">
           <p class="text-[15px] leading-7 text-[var(--color-text)] whitespace-pre-line break-words">

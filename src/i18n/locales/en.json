@@ -394,6 +394,12 @@
     "contact": "Contact",
     "copyright": "© {year} SOLVE ONE. All rights reserved."
   },
+  "demo": {
+    "problemBadge": "Sample content",
+    "problemNotice": "This question is illustrative sample content provided by SOLVE ONE. It is not a real user submission and is used only to demonstrate platform features.",
+    "solutionBadge": "Simulated solution, not independently verified",
+    "solutionNotice": "This solution is sample content and has not been independently verified. Judge it against your own situation."
+  },
   "common": {
     "loading": "Loading…",
     "error": "Something went wrong",

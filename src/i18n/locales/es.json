@@ -394,6 +394,12 @@
     "contact": "Contacto",
     "copyright": "© {year} SOLVE ONE. Todos los derechos reservados."
   },
+  "demo": {
+    "problemBadge": "Contenido de ejemplo",
+    "problemNotice": "Esta pregunta es contenido de ejemplo de SOLVE ONE, no es una publicación de un usuario real y solo se usa para mostrar las funciones de la plataforma.",
+    "solutionBadge": "Solución simulada, no verificada de forma independiente",
+    "solutionNotice": "Esta solución es contenido de ejemplo y no ha sido verificada de forma independiente. Valórela según su situación real."
+  },
   "common": {
     "loading": "Cargando…",
     "error": "Algo salió mal",

@@ -394,6 +394,12 @@
     "contact": "Liên hệ",
     "copyright": "© {year} SOLVE ONE. Bảo lưu mọi quyền."
   },
+  "demo": {
+    "problemBadge": "Nội dung mẫu",
+    "problemNotice": "Câu hỏi này là nội dung mẫu của SOLVE ONE, không phải bài đăng của người dùng thật và chỉ dùng để minh họa tính năng nền tảng.",
+    "solutionBadge": "Giải pháp mô phỏng, chưa được xác minh độc lập",
+    "solutionNotice": "Giải pháp này là nội dung mẫu và chưa được xác minh độc lập. Hãy cân nhắc theo tình huống thực tế."
+  },
   "common": {
     "loading": "Đang tải…",
     "error": "Có lỗi xảy ra",

@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUp, Check, MessageSquare, ShieldCheck, ListChecks } fro
 import { useAuthStore } from '@/stores/auth'
 import type { Solution } from '@/api/solutions'
 import { formatDate } from '@/utils/date'
+import { isDemoSolution } from '@/utils/demo'
 
 const props = defineProps<{ solution: Solution }>()
 const emit = defineEmits<{
@@ -53,6 +54,12 @@ function accept() {
             }"
           >
             {{ t(`solution.status.${solution.status}`) }}
+          </span>
+          <span
+            v-if="isDemoSolution(solution)"
+            class="px-2 py-0.5 text-xs rounded-full border border-slate-200 bg-slate-50 text-slate-600"
+          >
+            {{ t('demo.solutionBadge') }}
           </span>
           <span
             v-if="solution.accepted"

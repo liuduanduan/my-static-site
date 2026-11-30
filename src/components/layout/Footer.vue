@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-const year = new Date().getFullYear()
+const year = 1970
 </script>
 
 <template>

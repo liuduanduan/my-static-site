@@ -4,9 +4,10 @@ import { Eye, MessageSquare, Lightbulb, ArrowUp } from '@lucide/vue'
 import StatusBadge from './StatusBadge.vue'
 import type { Problem } from '@/api/problems'
 import { formatDate } from '@/utils/date'
+import { isDemoProblem } from '@/utils/demo'
 
 defineProps<{ problem: Problem }>()
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 </script>
 
 <template>
@@ -28,6 +29,12 @@ const { locale } = useI18n()
     </p>
 
     <div class="flex flex-wrap items-center gap-2 mb-4">
+      <span
+        v-if="isDemoProblem(problem)"
+        class="px-2 py-0.5 text-xs rounded-md border border-amber-200 bg-amber-50 text-amber-700"
+      >
+        {{ t('demo.problemBadge') }}
+      </span>
       <span
         v-if="problem.category"
         class="px-2 py-0.5 text-xs rounded-md bg-[var(--color-bg-soft)] text-[var(--color-text-soft)]"

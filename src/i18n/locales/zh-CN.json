@@ -394,6 +394,12 @@
     "contact": "联系我们",
     "copyright": "© {year} SOLVE ONE. 保留所有权利。"
   },
+  "demo": {
+    "problemBadge": "示例内容",
+    "problemNotice": "本问题为 SOLVE ONE 平台示例资料，并非真实用户投稿，仅用于演示平台功能。",
+    "solutionBadge": "模拟解决方案，尚未独立验证",
+    "solutionNotice": "该方案为平台示例内容，尚未经过独立验证，请结合实际情况判断。"
+  },
   "common": {
     "loading": "加载中…",
     "error": "出错了",

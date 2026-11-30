@@ -1,0 +1,218 @@
+[
+  {
+    "id": "tag-demo-home-storage",
+    "slug": "demo-home-storage",
+    "name": "家居收纳",
+    "description": "SOLVE ONE 示例资料标签：家居收纳"
+  },
+  {
+    "id": "tag-demo-cleaning",
+    "slug": "demo-cleaning",
+    "name": "清洁卫生",
+    "description": "SOLVE ONE 示例资料标签：清洁卫生"
+  },
+  {
+    "id": "tag-demo-cooking",
+    "slug": "demo-cooking",
+    "name": "做饭和厨房",
+    "description": "SOLVE ONE 示例资料标签：做饭和厨房"
+  },
+  {
+    "id": "tag-demo-shopping",
+    "slug": "demo-shopping",
+    "name": "购物与消费",
+    "description": "SOLVE ONE 示例资料标签：购物与消费"
+  },
+  {
+    "id": "tag-demo-commute",
+    "slug": "demo-commute",
+    "name": "日常出行",
+    "description": "SOLVE ONE 示例资料标签：日常出行"
+  },
+  {
+    "id": "tag-demo-time",
+    "slug": "demo-time",
+    "name": "时间安排",
+    "description": "SOLVE ONE 示例资料标签：时间安排"
+  },
+  {
+    "id": "tag-demo-habit",
+    "slug": "demo-habit",
+    "name": "生活习惯",
+    "description": "SOLVE ONE 示例资料标签：生活习惯"
+  },
+  {
+    "id": "tag-demo-household",
+    "slug": "demo-household",
+    "name": "家庭用品",
+    "description": "SOLVE ONE 示例资料标签：家庭用品"
+  },
+  {
+    "id": "tag-demo-communication",
+    "slug": "demo-communication",
+    "name": "日常沟通",
+    "description": "SOLVE ONE 示例资料标签：日常沟通"
+  },
+  {
+    "id": "tag-demo-efficiency",
+    "slug": "demo-efficiency",
+    "name": "个人效率",
+    "description": "SOLVE ONE 示例资料标签：个人效率"
+  },
+  {
+    "id": "tag-demo-windows",
+    "slug": "demo-windows",
+    "name": "Windows",
+    "description": "SOLVE ONE 示例资料标签：Windows"
+  },
+  {
+    "id": "tag-demo-mobile",
+    "slug": "demo-mobile",
+    "name": "手机使用",
+    "description": "SOLVE ONE 示例资料标签：手机使用"
+  },
+  {
+    "id": "tag-demo-pc",
+    "slug": "demo-pc",
+    "name": "电脑性能",
+    "description": "SOLVE ONE 示例资料标签：电脑性能"
+  },
+  {
+    "id": "tag-demo-network",
+    "slug": "demo-network",
+    "name": "网络连接",
+    "description": "SOLVE ONE 示例资料标签：网络连接"
+  },
+  {
+    "id": "tag-demo-wifi",
+    "slug": "demo-wifi",
+    "name": "Wi-Fi",
+    "description": "SOLVE ONE 示例资料标签：Wi-Fi"
+  },
+  {
+    "id": "tag-demo-browser",
+    "slug": "demo-browser",
+    "name": "浏览器",
+    "description": "SOLVE ONE 示例资料标签：浏览器"
+  },
+  {
+    "id": "tag-demo-files",
+    "slug": "demo-files",
+    "name": "文件管理",
+    "description": "SOLVE ONE 示例资料标签：文件管理"
+  },
+  {
+    "id": "tag-demo-office",
+    "slug": "demo-office",
+    "name": "办公软件",
+    "description": "SOLVE ONE 示例资料标签：办公软件"
+  },
+  {
+    "id": "tag-demo-storage",
+    "slug": "demo-storage",
+    "name": "手机存储",
+    "description": "SOLVE ONE 示例资料标签：手机存储"
+  },
+  {
+    "id": "tag-demo-device",
+    "slug": "demo-device",
+    "name": "常见设备故障",
+    "description": "SOLVE ONE 示例资料标签：常见设备故障"
+  },
+  {
+    "id": "tag-demo-work-efficiency",
+    "slug": "demo-work-efficiency",
+    "name": "工作效率",
+    "description": "SOLVE ONE 示例资料标签：工作效率"
+  },
+  {
+    "id": "tag-demo-work-task",
+    "slug": "demo-work-task",
+    "name": "任务安排",
+    "description": "SOLVE ONE 示例资料标签：任务安排"
+  },
+  {
+    "id": "tag-demo-work-communication",
+    "slug": "demo-work-communication",
+    "name": "沟通协作",
+    "description": "SOLVE ONE 示例资料标签：沟通协作"
+  },
+  {
+    "id": "tag-demo-work-meeting",
+    "slug": "demo-work-meeting",
+    "name": "会议管理",
+    "description": "SOLVE ONE 示例资料标签：会议管理"
+  },
+  {
+    "id": "tag-demo-work-docs",
+    "slug": "demo-work-docs",
+    "name": "文档整理",
+    "description": "SOLVE ONE 示例资料标签：文档整理"
+  },
+  {
+    "id": "tag-demo-remote",
+    "slug": "demo-remote-work",
+    "name": "远程办公",
+    "description": "SOLVE ONE 示例资料标签：远程办公"
+  },
+  {
+    "id": "tag-demo-work-plan",
+    "slug": "demo-work-plan",
+    "name": "时间规划",
+    "description": "SOLVE ONE 示例资料标签：时间规划"
+  },
+  {
+    "id": "tag-demo-work-process",
+    "slug": "demo-work-process",
+    "name": "工作流程",
+    "description": "SOLVE ONE 示例资料标签：工作流程"
+  },
+  {
+    "id": "tag-demo-work-report",
+    "slug": "demo-work-report",
+    "name": "汇报与反馈",
+    "description": "SOLVE ONE 示例资料标签：汇报与反馈"
+  },
+  {
+    "id": "tag-demo-study-plan",
+    "slug": "demo-study-plan",
+    "name": "学习计划",
+    "description": "SOLVE ONE 示例资料标签：学习计划"
+  },
+  {
+    "id": "tag-demo-memory",
+    "slug": "demo-memory",
+    "name": "记忆方法",
+    "description": "SOLVE ONE 示例资料标签：记忆方法"
+  },
+  {
+    "id": "tag-demo-notes",
+    "slug": "demo-notes",
+    "name": "笔记整理",
+    "description": "SOLVE ONE 示例资料标签：笔记整理"
+  },
+  {
+    "id": "tag-demo-language",
+    "slug": "demo-language",
+    "name": "外语学习",
+    "description": "SOLVE ONE 示例资料标签：外语学习"
+  },
+  {
+    "id": "tag-demo-exam",
+    "slug": "demo-exam",
+    "name": "考试准备",
+    "description": "SOLVE ONE 示例资料标签：考试准备"
+  },
+  {
+    "id": "tag-demo-knowledge",
+    "slug": "demo-knowledge",
+    "name": "知识管理",
+    "description": "SOLVE ONE 示例资料标签：知识管理"
+  },
+  {
+    "id": "tag-demo-selfstudy",
+    "slug": "demo-selfstudy",
+    "name": "自学方法",
+    "description": "SOLVE ONE 示例资料标签：自学方法"
+  }
+]

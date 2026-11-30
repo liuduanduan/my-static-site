@@ -394,6 +394,12 @@
     "contact": "문의",
     "copyright": "© {year} SOLVE ONE. All rights reserved."
   },
+  "demo": {
+    "problemBadge": "예시 콘텐츠",
+    "problemNotice": "이 질문은 SOLVE ONE 플랫폼의 예시 자료이며 실제 사용자 게시물이 아닙니다. 플랫폼 기능 시연용입니다.",
+    "solutionBadge": "모의 해결안, 독립적 검증 전",
+    "solutionNotice": "이 해결안은 예시 콘텐츠이며 독립적으로 검증되지 않았습니다. 실제 상황에 맞게 판단하세요."
+  },
   "common": {
     "loading": "로딩 중…",
     "error": "문제가 발생했습니다",
