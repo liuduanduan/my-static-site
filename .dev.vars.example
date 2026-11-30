@@ -1,0 +1,47 @@
+# ============================================================
+# SOLVE ONE — 本地开发环境变量示例
+# 复制为 .dev.vars 并填入真实值。.dev.vars 已在 .gitignore 中。
+# ⚠️ 永远不要提交真实密钥到 Git。
+# ============================================================
+
+# 说明：当前部署不启用 Cloudflare R2。
+# 无需配置 STORAGE / R2 Bucket；上传接口会返回 503 UPLOADS_DISABLED。
+
+# ---- 会话 / 认证 ----
+# 生成方式：openssl rand -hex 32
+SESSION_SECRET=replace-me-with-64-hex-chars
+
+# PBKDF2 密码哈希 pepper（额外保护）
+PASSWORD_PEPPER=replace-me-with-32-hex-chars
+
+# ---- Cloudflare Turnstile（人机验证）----
+# 控制台：https://dash.cloudflare.com/turnstile
+# 下面的值的 Secret 是 Cloudflare 官方测试密钥（始终通过校验），仅供本地开发
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# 本地测试模式还会展示“测试模式”提示；生产不要设置 AUTH_TEST_MODE。
+AUTH_TEST_MODE=true
+TURNSTILE_BYPASS_TOKEN=local-turnstile-pass
+# 正式环境的 Site Key（公开值，可放 var；本地可留空以显示测试模式提示）
+TURNSTILE_SITE_KEY=
+
+# ---- AI 辅助（OpenAI 兼容接口，可选）----
+# 未配置时 AI 接口返回 503 AI_NOT_CONFIGURED，核心功能不受影响
+AI_API_KEY=
+AI_BASE_URL=
+AI_MODEL=
+AI_MAX_OUTPUT_TOKENS=800
+
+# ---- 贡献积分策略（默认关闭，产品规则确认后才开启）----
+CONTRIBUTION_POINTS_ENABLED=false
+
+# ---- 邮件服务（邮箱验证 / 密码重置）----
+# 推荐使用 Resend（https://resend.com/docs）
+# 阶段 3 接入邮箱验证时会真正调用；阶段 1 留空不影响
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=noreply@no996noicu.com
+
+# ---- Drizzle Kit（仅用于 db:generate，本地工具用，不会部署）----
+# 仅在需要远程生成迁移时填写
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_DATABASE_ID=
+CLOUDFLARE_D1_TOKEN=

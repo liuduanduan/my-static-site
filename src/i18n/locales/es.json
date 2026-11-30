@@ -1,0 +1,719 @@
+{
+  "app": {
+    "name": "SOLVE ONE",
+    "tagline": "Every Problem Deserves A Solution",
+    "description": "Plataforma global de resolución colaborativa de problemas"
+  },
+  "nav": {
+    "home": "Inicio",
+    "discover": "Descubrir",
+    "problems": "Problemas",
+    "solutions": "Soluciones",
+    "contributors": "Colaboradores",
+    "about": "Acerca de",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "profile": "Perfil",
+    "settings": "Configuración",
+    "signOut": "Cerrar sesión",
+    "myProblems": "Mis preguntas",
+    "notifications": "Notificaciones",
+    "admin": "Administración",
+    "bookmarks": "Guardados"
+  },
+  "actions": {
+    "askQuestion": "Hacer una pregunta",
+    "submitSolution": "Enviar una solución",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar problemas, soluciones o etiquetas…",
+    "viewAll": "Ver todo",
+    "loadMore": "Cargar más",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "submit": "Enviar",
+    "back": "Volver"
+  },
+  "auth": {
+    "signInTitle": "Bienvenido de nuevo",
+    "signInSubtitle": "Inicia sesión para publicar problemas, gestionar tus preguntas y colaborar en todo el mundo",
+    "signUpTitle": "Crea tu cuenta",
+    "signUpSubtitle": "Únete a SOLVE ONE y da respuesta a cada problema",
+    "identifier": "Correo o nombre de usuario",
+    "identifierPlaceholder": "name{'@'}example.com o nombre de usuario",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "name{'@'}example.com",
+    "username": "Nombre de usuario",
+    "usernameHint": "De 3 a 32 letras, números o guiones bajos",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 12 caracteres con letras y números",
+    "confirmPassword": "Confirmar contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "signUp": "Registrarse",
+    "signingUp": "Creando cuenta…",
+    "noAccount": "¿No tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "goRegister": "Crear una",
+    "goSignIn": "Iniciar sesión",
+    "backHome": "Volver al inicio",
+    "loginRequiredHint": "Inicia sesión. Volverás a la página que solicitaste.",
+    "registerSuccessTitle": "Cuenta creada",
+    "registerSuccessBody": "Tu cuenta está lista y has iniciado sesión.",
+    "verificationEmailSent": "Se ha enviado un correo de verificación. Revisa tu bandeja de entrada.",
+    "verificationEmailUnavailable": "El envío de correo no está configurado en este entorno, así que no se envió el correo de verificación. La cuenta sigue siendo utilizable.",
+    "continue": "Empezar",
+    "validation": {
+      "identifierRequired": "Introduce tu correo o nombre de usuario",
+      "emailRequired": "Introduce tu correo",
+      "emailInvalid": "Introduce un correo válido",
+      "usernameRequired": "Introduce un nombre de usuario",
+      "usernameInvalid": "El nombre debe tener de 3 a 32 letras, números o guiones bajos",
+      "passwordRequired": "Introduce tu contraseña",
+      "passwordTooShort": "La contraseña debe tener al menos 12 caracteres",
+      "passwordTooLong": "La contraseña no puede superar los 128 caracteres",
+      "passwordWeak": "La contraseña debe incluir letras y números",
+      "confirmRequired": "Confirma tu contraseña",
+      "passwordMismatch": "Las contraseñas no coinciden"
+    },
+    "errors": {
+      "network": "Error de red. Comprueba la conexión e inténtalo de nuevo",
+      "invalidCredentials": "Correo/usuario o contraseña incorrectos",
+      "accountExists": "Este usuario o correo ya está registrado",
+      "rateLimited": "Demasiados intentos. Inténtalo más tarde.",
+      "antiBot": "La verificación anti-bot falló. Inténtalo de nuevo.",
+      "validation": "Revisa los campos del formulario",
+      "generic": "La operación falló. Inténtalo de nuevo más tarde."
+    },
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Restablece tu contraseña",
+    "forgotSubtitle": "Introduce tu email y enviaremos un enlace si la cuenta existe.",
+    "forgotSubmit": "Enviar enlace",
+    "forgotSent": "Si la cuenta existe, se ha enviado un enlace. Revisa tu bandeja de entrada.",
+    "emailNotConfigured": "El servicio de email no está configurado en este servidor, por lo que no se enviará ningún correo.",
+    "resetTitle": "Elige una nueva contraseña",
+    "resetSubtitle": "La nueva contraseña debe cumplir los requisitos de seguridad.",
+    "resetSubmit": "Actualizar contraseña",
+    "resetSuccess": "Contraseña actualizada. Ya puedes iniciar sesión.",
+    "resetInvalid": "Este enlace no es válido o ha caducado.",
+    "newPassword": "Nueva contraseña",
+    "confirmNewPassword": "Confirmar nueva contraseña",
+    "verifyTitle": "Verifica tu email",
+    "verifySubtitle": "La verificación protege tu cuenta y permite la recuperación.",
+    "verifySuccess": "Email verificado correctamente.",
+    "verifyFailed": "La verificación falló o el enlace caducó.",
+    "resendSubmit": "Reenviar email de verificación",
+    "resendSuccess": "Si la cuenta existe, se ha enviado un email de verificación.",
+    "backToLogin": "Volver a iniciar sesión"
+  },
+  "home": {
+    "heroBadge": "Colaboración global · Verificación real",
+    "heroTitle": "Every Problem Deserves A Solution",
+    "heroSubtitle": "Conectamos mentes de todo el mundo, verificamos lo que funciona y preservamos el conocimiento. SOLVE ONE ayuda a que todos encuentren soluciones que realmente funcionan.",
+    "heroCtaPrimary": "Haz tu pregunta",
+    "heroCtaSecondary": "Explorar problemas",
+    "stats": {
+      "problems": "Problemas resueltos",
+      "contributors": "Colaboradores activos",
+      "solutions": "Soluciones verificadas",
+      "countries": "Países"
+    },
+    "sections": {
+      "trending": {
+        "title": "Problemas en tendencia",
+        "subtitle": "Lo que discute la comunidad",
+        "empty": "Aún no hay problemas en tendencia"
+      },
+      "unresolved": {
+        "title": "Esperando soluciones",
+        "subtitle": "Tu experiencia puede ser la respuesta",
+        "empty": "Todos los problemas resueltos 🎉"
+      },
+      "latestSolutions": {
+        "title": "Últimas soluciones",
+        "subtitle": "Respuestas recién compartidas",
+        "empty": "Aún no hay soluciones"
+      },
+      "topContributors": {
+        "title": "Estrellas de la semana",
+        "subtitle": "Gracias por hacer fluir el conocimiento",
+        "empty": "Aún no hay colaboradores"
+      }
+    },
+    "howItWorks": {
+      "title": "Cómo funciona SOLVE ONE",
+      "steps": {
+        "1": {
+          "title": "Pregunta",
+          "desc": "Describe claramente tu problema"
+        },
+        "2": {
+          "title": "Colabora",
+          "desc": "Colaboradores de todo el mundo proponen soluciones"
+        },
+        "3": {
+          "title": "Verifica",
+          "desc": "Prueba y confirma lo que realmente funciona"
+        },
+        "4": {
+          "title": "Preserva",
+          "desc": "Las soluciones verificadas se convierten en conocimiento"
+        }
+      }
+    }
+  },
+  "problem": {
+    "status": {
+      "open": "Abierto",
+      "in_progress": "En progreso",
+      "solved": "Resuelto",
+      "unresolved": "Sin resolver"
+    },
+    "fields": {
+      "title": "Título",
+      "description": "Descripción",
+      "category": "Categoría",
+      "tags": "Etiquetas"
+    }
+  },
+  "problems": {
+    "listTitle": "Problemas",
+    "listSubtitle": "Explora problemas de todo el mundo y comparte tu experiencia",
+    "searchPlaceholder": "Buscar títulos, contenido o etiquetas",
+    "allCategories": "Todas las categorías",
+    "allStatuses": "Todos los estados",
+    "allTags": "Todas las etiquetas",
+    "sortLatest": "Recientes",
+    "sortPopular": "Populares",
+    "clearFilters": "Limpiar filtros",
+    "empty": "Aún no hay problemas",
+    "emptyHint": "Sé la primera persona en preguntar",
+    "resultCount": "{count} problemas",
+    "pageInfo": "Página {page} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "ask": "Hacer una pregunta",
+    "createTitle": "Publicar un problema",
+    "createSubtitle": "Describe tu dificultad con claridad para que la comunidad global pueda ayudarte",
+    "editTitle": "Editar problema",
+    "editSubtitle": "Actualiza el título, la descripción, la categoría, las etiquetas y el estado",
+    "titleLabel": "Título",
+    "titleHint": "5–300 caracteres",
+    "contentLabel": "Descripción",
+    "contentHint": "Al menos 10 caracteres. Incluye el contexto, lo que probaste y el resultado esperado.",
+    "categoryLabel": "Categoría",
+    "categoryPlaceholder": "Selecciona una categoría",
+    "tagsLabel": "Etiquetas",
+    "tagsHint": "Hasta 5 etiquetas",
+    "languageLabel": "Idioma original",
+    "statusLabel": "Estado",
+    "publish": "Publicar",
+    "save": "Guardar cambios",
+    "deleting": "Eliminando…",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar este problema? Dejará de mostrarse públicamente.",
+    "edit": "Editar",
+    "backToList": "Volver a los problemas",
+    "myTitle": "Mis preguntas",
+    "mySubtitle": "Gestiona todos los problemas que has publicado",
+    "myEmpty": "Todavía no has publicado problemas",
+    "views": "{count} visitas",
+    "solutionCount": "{count} soluciones",
+    "commentCount": "{count} comentarios",
+    "voteCount": "{count} votos",
+    "createdAt": "Publicado el {date}",
+    "updatedAt": "Actualizado el {date}",
+    "statusSection": "Estado del problema",
+    "statusUpdate": "Actualizar estado",
+    "loginRequired": "Inicia sesión",
+    "loginRequiredHint": "Necesitas una cuenta para publicar y gestionar problemas.",
+    "goSignIn": "Ir a iniciar sesión",
+    "notFoundTitle": "Problema no encontrado",
+    "notFoundHint": "Puede que se haya eliminado o que el enlace sea incorrecto.",
+    "forbiddenTitle": "Acceso denegado",
+    "forbiddenHint": "Solo el autor o un administrador pueden hacer esto.",
+    "deletedNotice": "Este problema se ha eliminado de forma lógica y solo es visible para su autor y los administradores.",
+    "validation": {
+      "titleLength": "El título debe tener entre 5 y 300 caracteres",
+      "contentLength": "La descripción debe tener al menos 10 caracteres",
+      "categoryRequired": "Selecciona una categoría",
+      "tooManyTags": "Puedes elegir hasta 5 etiquetas",
+      "controlChars": "El contenido incluye caracteres de control no permitidos"
+    },
+    "errors": {
+      "generic": "La operación falló, inténtalo de nuevo más tarde",
+      "notFound": "El problema no existe o ha sido eliminado",
+      "forbidden": "No tienes permiso para realizar esta acción",
+      "conflict": "Otro proceso modificó el contenido, actualiza e inténtalo de nuevo",
+      "invalidCategory": "La categoría no existe o está inactiva",
+      "invalidTags": "Hay etiquetas no válidas",
+      "invalidTransition": "Cambio de estado no permitido",
+      "solvedRequiresAccepted": "Debes aceptar una solución antes de marcarlo como resuelto",
+      "verificationRequired": "La solución aceptada necesita una verificación superada confirmada por la plataforma para marcarlo como resuelto"
+    },
+    "commentsTitle": "Debate",
+    "commentsEmpty": "Aún no hay comentarios. Inicia el debate.",
+    "commentPlaceholder": "Comparte tu opinión sobre este problema…",
+    "commentSubmit": "Publicar comentario",
+    "commentLogin": "Inicia sesión para participar.",
+    "reply": "Responder",
+    "replyingTo": "Respondiendo a {name}",
+    "report": "Reportar",
+    "bookmark": "Guardar",
+    "bookmarked": "Guardado",
+    "loadFailed": "No se pudo cargar el problema."
+  },
+  "solution": {
+    "status": {
+      "proposed": "Propuesta",
+      "testing": "En prueba",
+      "verified": "Verificada",
+      "failed": "Fallida"
+    }
+  },
+  "solutions": {
+    "sectionTitle": "Soluciones",
+    "empty": "Aún no hay soluciones",
+    "emptyHint": "Sé el primero en compartir una",
+    "submit": "Enviar solución",
+    "submitting": "Enviando…",
+    "submitTitle": "Enviar una solución",
+    "submitSubtitle": "Explica tu enfoque, los pasos y cuándo aplica para que quien preguntó resuelva el problema de verdad",
+    "editTitle": "Editar solución",
+    "editSubtitle": "Se conservan el idioma original y el historial",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "titleLabel": "Título de la solución",
+    "titlePlaceholder": "Resume tu solución en una línea",
+    "titleHint": "5–200 caracteres",
+    "bodyLabel": "Contenido",
+    "bodyPlaceholder": "Describe tu solución, el razonamiento y las advertencias…",
+    "bodyHint": "Al menos 10 caracteres",
+    "stepsLabel": "Pasos",
+    "stepsPlaceholder": "Un paso por línea, p. ej.\n1. Abrir ajustes\n2. Cambiar la configuración",
+    "stepsHint": "Un paso por línea, hasta 20 pasos",
+    "stepsTitle": "Pasos",
+    "stepCount": "{count} pasos",
+    "languageLabel": "Idioma original",
+    "sortLatest": "Recientes",
+    "sortVotes": "Votos",
+    "accepted": "Aceptada",
+    "accept": "Aceptar esta solución",
+    "acceptConfirm": "¿Aceptar esta solución? El problema pasa a en progreso; solo una verificación superada confirmada por la plataforma puede marcarlo como resuelto.",
+    "accepting": "Aceptando…",
+    "voteUp": "A favor",
+    "voteDown": "En contra",
+    "openDiscussion": "Debate y verificación",
+    "comments": "Comentarios",
+    "noComments": "Aún no hay comentarios",
+    "commentPlaceholder": "Pregunta, añade contexto o comparte tu experiencia…",
+    "commentSubmit": "Publicar comentario",
+    "commentSubmitting": "Publicando…",
+    "commentLoginHint": "para participar en el debate.",
+    "goSignIn": "Iniciar sesión",
+    "edited": "editado",
+    "editComment": "Editar comentario",
+    "deleteComment": "Eliminar comentario",
+    "saveComment": "Guardar comentario",
+    "verificationTitle": "Registros de verificación",
+    "verificationSubtitle": "Los resultados enviados por la comunidad solo cuentan como evidencia tras la confirmación de la plataforma.",
+    "verificationEmpty": "Aún no hay registros de verificación",
+    "verifyTitle": "Enviar una verificación independiente",
+    "resultLabel": "Resultado",
+    "result": {
+      "passed": "Correcta",
+      "failed": "Fallida",
+      "partial": "Parcialmente correcta"
+    },
+    "notesLabel": "Notas de verificación",
+    "notesPlaceholder": "Describe lo que observaste realmente…",
+    "notesHint": "Al menos 10 caracteres",
+    "processLabel": "Qué hiciste",
+    "processPlaceholder": "Qué pasos seguiste para verificarlo",
+    "environmentLabel": "Entorno / condiciones",
+    "environmentPlaceholder": "Versión del sistema, región, requisitos previos…",
+    "evidenceLabel": "Enlace de evidencia (opcional)",
+    "submitVerification": "Enviar verificación",
+    "verificationSubmitting": "Enviando…",
+    "verificationExists": "Ya enviaste una verificación para esta solución; el historial no se puede sobrescribir.",
+    "verificationLoginHint": "para enviar una verificación independiente.",
+    "verificationIneligible": "Los autores de la solución y del problema no pueden verificar esta solución.",
+    "platformStatus": {
+      "submitted": "Pendiente de revisión",
+      "confirmed": "Confirmada por la plataforma",
+      "rejected": "Rechazada por la plataforma"
+    },
+    "confirm": "Confirmar válida",
+    "reject": "Rechazar",
+    "edit": "Editar",
+    "delete": "Eliminar solución",
+    "deleteConfirm": "¿Eliminar esta solución? Dejará de ser pública.",
+    "deleting": "Eliminando…",
+    "backToProblem": "Volver al problema",
+    "notFoundTitle": "Solución no encontrada",
+    "notFoundHint": "Puede haber sido eliminada o el enlace es incorrecto.",
+    "createdAt": "Enviada el {date}",
+    "updatedAt": "Actualizada el {date}",
+    "validation": {
+      "titleLength": "El título debe tener 5–200 caracteres",
+      "bodyLength": "El contenido debe tener al menos 10 caracteres",
+      "controlChars": "El contenido incluye caracteres de control no válidos",
+      "stepsTooMany": "Como máximo 20 pasos",
+      "stepTooLong": "Cada paso debe tener como máximo 2000 caracteres"
+    },
+    "errors": {
+      "generic": "La operación falló. Inténtalo de nuevo más tarde.",
+      "notFound": "El contenido no existe o ha sido eliminado",
+      "problemDeleted": "El problema ha sido eliminado",
+      "solutionDeleted": "La solución ha sido eliminada",
+      "commentDeleted": "El comentario ha sido eliminado",
+      "forbidden": "No tienes permiso para realizar esta acción",
+      "selfVote": "No puedes votar tu propia solución",
+      "solutionAccepted": "Las soluciones aceptadas no se pueden editar ni eliminar",
+      "solutionVerified": "Las soluciones verificadas no se pueden editar",
+      "alreadyAccepted": "El problema ya aceptó otra solución",
+      "problemSolved": "El problema ya está resuelto",
+      "verificationSelf": "No puedes verificar tu propia solución",
+      "verificationProblemAuthor": "Los autores del problema no pueden verificar soluciones de su propio problema",
+      "verificationExists": "Ya enviaste una verificación para esta solución",
+      "alreadyReviewed": "Esta verificación ya fue revisada",
+      "conflict": "Otro proceso modificó el contenido. Actualiza la página.",
+      "validation": "El contenido enviado no es válido"
+    },
+    "bookmark": "Guardar",
+    "bookmarked": "Guardado",
+    "report": "Reportar",
+    "untitled": "Solución sin título"
+  },
+  "footer": {
+    "about": "Acerca de",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Contacto",
+    "copyright": "© {year} SOLVE ONE. Todos los derechos reservados."
+  },
+  "common": {
+    "loading": "Cargando…",
+    "error": "Algo salió mal",
+    "retry": "Reintentar",
+    "language": "Idioma",
+    "theme": "Tema",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "forbidden": "No tienes permiso para realizar esta acción.",
+    "invalidPassword": "La contraseña actual es incorrecta.",
+    "rateLimited": "Demasiadas solicitudes. Espera un momento.",
+    "usernameTaken": "Este nombre de usuario ya está en uso.",
+    "antiBot": "La verificación humana falló. Inténtalo de nuevo."
+  },
+  "turnstile": {
+    "testMode": "Modo de prueba: el desafío real de Turnstile se omite localmente.",
+    "notConfigured": "La verificación humana no está configurada en este entorno.",
+    "loadFailed": "No se pudo cargar la verificación humana. Actualiza la página o usa otro navegador."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "subtitle": "La página puede haberse movido, eliminado o nunca existió.",
+    "backHome": "Volver al inicio"
+  },
+  "profile": {
+    "title": "Perfil",
+    "loadingProfile": "Cargando perfil",
+    "notFound": "Este usuario no existe o no está disponible.",
+    "role": {
+      "user": "Miembro",
+      "moderator": "Moderador",
+      "admin": "Administrador"
+    },
+    "status": {
+      "suspended": "Suspendido"
+    },
+    "editProfile": "Editar perfil",
+    "problems": "Problemas",
+    "solutions": "Soluciones",
+    "verifiedSolutions": "Soluciones verificadas",
+    "verifications": "Verificaciones",
+    "contributions": "Contribuciones",
+    "contributionTrend": "Tendencia de 30 días",
+    "noLocation": "Sin ubicación",
+    "reputation": "reputación",
+    "privateSection": "Esta sección es privada.",
+    "contributionsPrivate": "El historial de contribuciones es privado.",
+    "noProblems": "Aún no hay problemas públicos.",
+    "noSolutions": "Aún no hay soluciones públicas."
+  },
+  "contributions": {
+    "title": "Colaboradores",
+    "subtitle": "Contribuciones reales registradas por la actividad de la plataforma.",
+    "pointsDisabled": "Los puntos están desactivados hasta confirmar las reglas. El recuento de contribuciones sí se registra.",
+    "empty": "Aún no hay contribuciones.",
+    "eventsCount": "contribuciones",
+    "period": {
+      "all": "Todo el tiempo",
+      "30d": "Últimos 30 días"
+    },
+    "levels": {
+      "newcomer": "Recién llegado",
+      "contributor": "Colaborador",
+      "builder": "Constructor",
+      "solver": "Solucionador",
+      "expert": "Experto",
+      "guardian": "Guardián"
+    },
+    "badges": {
+      "first_problem": "Primer problema",
+      "first_solution": "Primera solución",
+      "accepted": "Solución aceptada",
+      "top_solver": "Solucionador destacado",
+      "verifier": "Verificador",
+      "communicator": "Comunicador",
+      "governance": "Guardián de la comunidad"
+    },
+    "events": {
+      "problemCreated": "Publicó un problema",
+      "solutionCreated": "Envió una solución",
+      "solutionAccepted": "Solución aceptada",
+      "verificationConfirmed": "Verificación confirmada",
+      "commentValid": "Publicó un comentario",
+      "governanceAction": "Gestión de contenido"
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Gestiona tu perfil, seguridad y cuenta.",
+    "tabs": {
+      "profile": "Perfil",
+      "security": "Seguridad",
+      "sessions": "Sesiones",
+      "danger": "Zona de peligro"
+    },
+    "profile": {
+      "avatar": "Cambiar foto",
+      "avatarHint": "JPEG, PNG o WebP, hasta 2 MB.",
+      "avatarUpdated": "Foto de perfil actualizada.",
+      "displayName": "Nombre visible",
+      "username": "Nombre de usuario",
+      "usernameHint": "Letras, números y guion bajo. Cambiar el nombre cambia la URL del perfil.",
+      "bio": "Biografía",
+      "location": "Ubicación",
+      "locale": "Idioma",
+      "visibility": {
+        "bio": "Biografía",
+        "location": "Ubicación",
+        "contributions": "Contribuciones",
+        "problems": "Problemas publicados",
+        "solutions": "Soluciones enviadas"
+      },
+      "saved": "Perfil guardado."
+    },
+    "security": {
+      "email": "Email",
+      "emailVerified": "Verificado",
+      "emailUnverified": "No verificado",
+      "resend": "Reenviar",
+      "resendSent": "Se ha solicitado el email de verificación.",
+      "changePassword": "Cambiar contraseña",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordChanged": "Contraseña cambiada. Se cerró la sesión en otros dispositivos."
+    },
+    "sessions": {
+      "title": "Sesiones activas",
+      "subtitle": "Revoca cualquier dispositivo que no reconozcas.",
+      "empty": "No hay sesiones activas.",
+      "current": "Actual",
+      "revoke": "Revocar",
+      "expiresAt": "caduca",
+      "unknownDevice": "Dispositivo desconocido"
+    },
+    "danger": {
+      "title": "Eliminar cuenta",
+      "subtitle": "La eliminación la revisan administradores. Se conservan los registros de auditoría y seguridad necesarios.",
+      "pending": "Hay una solicitud de eliminación pendiente.",
+      "cancelRequest": "Cancelar solicitud",
+      "password": "Confirma con tu contraseña",
+      "reason": "Motivo (opcional)",
+      "request": "Solicitar eliminación de cuenta",
+      "alreadyPending": "Ya hay una solicitud pendiente."
+    }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "subtitle": "Novedades sobre tus problemas, soluciones y cuenta.",
+    "markAll": "Marcar todo como leído",
+    "all": "Todas",
+    "unreadOnly": "Sin leer",
+    "empty": "Aún no hay notificaciones.",
+    "types": {
+      "problem_solution_created": "Alguien envió una solución a tu problema",
+      "problem_comment_created": "Alguien comentó tu problema",
+      "comment_reply": "Alguien respondió a tu comentario",
+      "solution_comment_created": "Alguien comentó tu solución",
+      "solution_accepted": "Tu solución fue aceptada",
+      "verification_passed": "Tu solución recibió una verificación confirmada",
+      "verification_failed": "Una verificación de tu solución falló",
+      "content_moderated": "Acción de moderación sobre tu contenido o cuenta",
+      "report_resolved": "Tu reporte fue revisado",
+      "security_alert": "Alerta de seguridad"
+    }
+  },
+  "reports": {
+    "title": "Reportar contenido",
+    "subtitle": "Los moderadores revisan los reportes. Los reportes falsos pueden afectar tu cuenta.",
+    "reason": "Motivo",
+    "details": "Detalles",
+    "detailsPlaceholder": "Describe el problema (opcional)",
+    "submit": "Enviar reporte",
+    "submitting": "Enviando",
+    "success": "Reporte enviado. Gracias por ayudar a mantener la comunidad segura.",
+    "alreadyReported": "Ya has reportado este contenido.",
+    "error": "No se pudo enviar el reporte.",
+    "loginRequired": "Inicia sesión para reportar contenido.",
+    "reasons": {
+      "spam": "Spam",
+      "abuse": "Abuso o acoso",
+      "misinformation": "Desinformación",
+      "off_topic": "Fuera de tema",
+      "other": "Otro"
+    }
+  },
+  "bookmarks": {
+    "title": "Guardados",
+    "subtitle": "Problemas y soluciones guardados.",
+    "tabs": {
+      "problems": "Problemas",
+      "solutions": "Soluciones"
+    },
+    "empty": "Nada guardado todavía.",
+    "remove": "Quitar guardado"
+  },
+  "ai": {
+    "title": "Asistente de IA",
+    "subtitle": "Solo sugerencias. Tú decides qué publicar.",
+    "notConfigured": "La IA no está configurada en este servidor. Las funciones de problemas y soluciones siguen disponibles.",
+    "improve": "Mejorar descripción",
+    "analyze": "Analizar problema",
+    "summarize": "Resumir soluciones",
+    "translate": "Traducir",
+    "similar": "Problemas similares",
+    "similarSearch": "Buscar",
+    "similarHint": "Busca en la base de datos real antes de publicar.",
+    "noSolutions": "Aún no se han enviado soluciones.",
+    "aiGenerated": "Contenido asistido por IA",
+    "disclaimer": "La salida de IA es orientativa y no representa la verificación de la plataforma ni la opinión de usuarios.",
+    "error": "La solicitud de IA falló. Las funciones principales no se ven afectadas.",
+    "machine": "Traducción automática",
+    "originalPreserved": "El texto original se conserva y prevalece.",
+    "assistTitle": "Asistencia de IA",
+    "assist": {
+      "summary": "Resumen",
+      "risks": "Riesgos",
+      "steps": "Mejorar pasos"
+    }
+  },
+  "upload": {
+    "chooseImage": "Elegir imagen",
+    "uploading": "Subiendo",
+    "remove": "Quitar imagen",
+    "tooLarge": "La imagen es demasiado grande.",
+    "unsupported": "Solo se admiten imágenes JPEG, PNG o WebP.",
+    "failed": "No se pudo subir la imagen.",
+    "optional": "opcional",
+    "problemImage": "Imagen del problema",
+    "evidenceImage": "Subir evidencia"
+  },
+  "admin": {
+    "title": "Consola de administración",
+    "subtitle": "Operación, gobernanza de contenido y seguridad.",
+    "tabs": {
+      "overview": "Resumen",
+      "users": "Usuarios",
+      "content": "Contenido",
+      "reports": "Reportes",
+      "categories": "Categorías",
+      "tags": "Etiquetas",
+      "deletion": "Solicitudes de eliminación"
+    },
+    "overview": {
+      "users": "Usuarios",
+      "problems": "Problemas",
+      "solutions": "Soluciones",
+      "solved": "Resueltos",
+      "verified": "Verificados",
+      "today": "Hoy",
+      "pendingReports": "Reportes pendientes",
+      "verifications": "Registros de verificación",
+      "aiCalls": "Llamadas de IA",
+      "growth": "Crecimiento (14 días)",
+      "trendNote": "Azul: usuarios nuevos. Ámbar: problemas nuevos.",
+      "breakdown": "Desglose",
+      "suspended": "Usuarios suspendidos"
+    },
+    "users": {
+      "search": "Buscar usuario, email o nombre",
+      "user": "Usuario",
+      "role": "Rol",
+      "status": "Estado",
+      "joined": "Registro",
+      "suspend": "Suspender",
+      "restore": "Restaurar",
+      "suspendReason": "Motivo de la suspensión",
+      "confirmRole": "¿Cambiar el rol a {role}?",
+      "allRoles": "Todos los roles",
+      "allStatuses": "Todos los estados",
+      "empty": "No se encontraron usuarios."
+    },
+    "content": {
+      "type": {
+        "problem": "Problemas",
+        "solution": "Soluciones",
+        "comment": "Comentarios"
+      },
+      "state": {
+        "visible": "Visible",
+        "hidden": "Oculto"
+      },
+      "hide": "Ocultar",
+      "restore": "Restaurar",
+      "reason": "Motivo (obligatorio)",
+      "reports": "reportes",
+      "empty": "No hay contenido."
+    },
+    "reports": {
+      "resolve": "Resolver",
+      "dismiss": "Descartar",
+      "note": "Nota de resolución (opcional)",
+      "empty": "No hay reportes."
+    },
+    "categories": {
+      "add": "Añadir categoría",
+      "slug": "slug",
+      "name": "nombre",
+      "usage": "usos",
+      "active": "Activa",
+      "inactive": "Desactivada"
+    },
+    "tags": {
+      "add": "Añadir etiqueta",
+      "source": "Origen",
+      "target": "Destino",
+      "merge": "Fusionar etiquetas",
+      "mergeConfirm": "¿Fusionar la etiqueta origen en la destino y reasignar todos los problemas?",
+      "empty": "No hay etiquetas."
+    },
+    "deletion": {
+      "complete": "Completar eliminación",
+      "note": "Nota (opcional)",
+      "empty": "No hay solicitudes pendientes."
+    },
+    "saved": "Guardado.",
+    "actions": "Acciones"
+  }
+}

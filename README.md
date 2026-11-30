@@ -1,45 +1,217 @@
-# 寻器 AI 工具目录
+# SOLVE ONE
 
-寻器是面向中文用户的精选 AI 工具目录。站点按 9 类真实使用场景组织工具，提供搜索、筛选、独立详情页和人工审核的工具提交入口；商业合作区域与自然目录明确分离。
+> Every Problem Deserves A Solution.
 
-## 本地开发
+全球问题解决平台。用户可以发布问题，全球贡献者可以提交解决方案、评论、验证方案，最终帮助提问者真正解决问题。
 
-```powershell
+**访问入口**：https://no996noicu.com
+
+---
+
+## 技术栈
+
+| 层 | 技术 |
+|----|------|
+| 前端 | Vue 3 · Vite · TypeScript · Tailwind CSS v4 · Pinia · Vue Router · Vue I18n · Lucide |
+| 后端 | Cloudflare Workers · TypeScript · Hono |
+| ORM | Drizzle ORM |
+| 数据库 | Cloudflare D1（SQLite） |
+| 文件 | 暂不启用（零 R2 费用；上传接口返回 503，头像使用用户名首字母） |
+| 认证 | 自建账号系统 · PBKDF2 · HttpOnly Cookie · CSRF · Turnstile |
+| 部署 | Cloudflare Workers · Wrangler |
+
+---
+
+## 当前阶段
+
+阶段 1–10 开发完成，进入上线准备（尚未执行生产部署）。
+
+- [x] 项目初始化、六语国际化、Apple 式极简首页
+- [x] 自建认证（注册 / 登录 / Session / CSRF / Turnstile / 邮箱验证 / 密码重置）
+- [x] 问题系统、解决方案系统、采纳与独立验证
+- [x] 评论 / 投票 / 收藏 / 通知 / 举报
+- [x] 用户中心、贡献体系、排行榜
+- [x] AI 辅助（未配置时诚实降级）
+- [x] 管理后台、用户管理、内容审核、分类与标签管理
+- [x] SEO、安全与性能优化
+- [x] 取消 R2 依赖（上传功能暂时关闭，保留数据结构以便日后恢复）
+- [ ] 正式上线（按 [`docs/deployment-readiness.md`](./docs/deployment-readiness.md) 执行，需单独授权）
+
+旧版本（AI 工具目录）已归档到 [`legacy/`](./legacy/)，不影响新项目。
+
+---
+
+## 开发
+
+### 环境要求
+
+- Node.js ≥ 20
+- npm ≥ 10
+
+### 安装
+
+```bash
 npm install
-npm run docs:dev
 ```
 
-打开 `http://127.0.0.1:5173/`。未配置 `VITE_TURNSTILE_SITE_KEY` 时，目录仍可正常浏览，提交按钮会安全禁用。
+### 配置环境变量
 
-## 更新目录
-
-公开目录的唯一事实源是 `docs/.vitepress/theme/domain/ai-tools.json`。编辑并人工核验后运行：
-
-```powershell
-npm run content:ai
-npm test
-npm run verify:build
+```bash
+cp .dev.vars.example .dev.vars
+# 编辑 .dev.vars，填入真实密钥（仅本地使用，不会部署）
 ```
 
-生成的 `docs/tools/`、`docs/ai-categories/` 和清单文件需要一并提交。价格、官网、中文支持、品牌素材与授权信息必须由人工复核；自动申请只生成待审核 PR，不会自动合并或直接上线。
+### 本地开发
 
-## 常用检查
-
-```powershell
-npm run typecheck:functions
-npm test
-npm run verify:build
-npm run tools:check-links
+```bash
+# 启动前后端一体 dev server
+# - 前端：http://127.0.0.1:5173
+# - Workers：由 @cloudflare/vite-plugin 自动启动 miniflare，同源代理 /api/*
+# - D1：使用本地 SQLite 模拟
+npm run dev
 ```
 
-官网健康检查只读取目录并生成 `ai-tool-link-report.json`，不会修改目录或创建 PR。
+### 初始化本地 D1（首次）
 
-## Cloudflare Pages
+```bash
+# 创建 wrangler 配置中的本地数据库
+npx wrangler d1 create solve-one-db --local
 
-- 构建命令：`npm run docs:build`
-- 输出目录：`docs/.vitepress/dist`
-- 生产分支：`main`
+# 应用迁移
+npm run db:migrate:local
+```
 
-D1、Pages bindings、Turnstile、GitHub Actions、256 位内部密钥、每日隐私数据清理、搜索引擎通知、备份与回滚的完整步骤见 [Cloudflare 提交系统部署与运维](docs/cloudflare-submissions-setup.md)。
+### 构建
 
-本站只提供信息整理。赞助卡片和联盟链接必须明确披露，不能修改编辑精选、自然搜索排序、分类计数或替换原始官网链接。
+```bash
+npm run build
+```
+
+### 类型检查
+
+```bash
+npm run typecheck
+```
+
+### 单元测试
+
+```bash
+npm run test:unit
+```
+
+---
+
+## 部署到 Cloudflare
+
+**完整上线清单见 [`docs/deployment-readiness.md`](./docs/deployment-readiness.md)**，包含 D1、Turnstile、邮件、AI、Secrets、环境变量、域名迁移、备份、健康检查与回滚。当前生产**不使用 R2**，无需创建 Bucket 或启用 R2 服务。以下为最简步骤：
+
+### 1. 创建远程 D1 数据库
+
+```bash
+npx wrangler login
+npx wrangler d1 create solve-one-db
+# 把返回的 database_id 填进 wrangler.jsonc 的 d1_databases[0].database_id
+```
+
+### 2. 注入生产密钥
+
+```bash
+npx wrangler secret put SESSION_SECRET
+npx wrangler secret put PASSWORD_PEPPER
+npx wrangler secret put TURNSTILE_SECRET_KEY
+npx wrangler secret put RESEND_API_KEY
+# 可选：npx wrangler secret put AI_API_KEY
+```
+
+### 3. 应用远程迁移（先备份）
+
+```bash
+npx wrangler d1 export solve-one-db --remote --output backups/pre-deploy.sql
+npm run db:migrate:remote
+```
+
+### 4. 部署
+
+```bash
+npm run cf:deploy   # 已固定传入 --var APP_ENV:production
+```
+
+### 5. 绑定自定义域名
+
+Cloudflare Dashboard → Workers & Pages → my-static-site → Settings → Domains & Routes → 添加 `no996noicu.com`（详见上线清单）。
+
+---
+
+## 项目结构
+
+```
+.
+├── src/                  前端 Vue 3 源码
+│   ├── assets/           静态资源 & 样式
+│   ├── components/       通用组件
+│   ├── layouts/          布局
+│   ├── pages/            页面（按路由）
+│   ├── router/           路由配置
+│   ├── stores/           Pinia 状态
+│   ├── services/         API 客户端
+│   ├── composables/      组合式函数
+│   ├── types/            前端类型
+│   ├── utils/            工具函数
+│   ├── i18n/             国际化（含 6 个语言文件）
+│   ├── App.vue
+│   └── main.ts
+├── server/               Cloudflare Workers 源码
+│   ├── routes/           Hono 路由
+│   ├── middleware/       中间件（认证、CSRF、语言识别等）
+│   ├── services/         业务逻辑
+│   ├── validators/       Zod schema
+│   ├── db/               Drizzle schema 和查询
+│   ├── auth/             认证逻辑
+│   ├── types/            Workers 类型
+│   └── index.ts          Workers 入口
+├── migrations/           D1 SQL 迁移（纳入 Git）
+├── public/               静态资源
+├── tests/                测试
+├── docs/                 项目文档
+├── legacy/               旧版（AI 工具目录）归档，仅供参考
+├── wrangler.jsonc        Cloudflare Workers 配置
+├── vite.config.ts        Vite 配置
+├── drizzle.config.ts     Drizzle Kit 配置
+└── package.json
+```
+
+---
+
+## 国际化（i18n）
+
+支持语言：`zh-CN`（默认）、`en`、`ja`、`ko`、`vi`、`es`
+
+**自动识别优先级**：
+1. localStorage / Cookie 中的用户偏好
+2. 浏览器 `Accept-Language`
+3. Cloudflare `request.cf.country`（仅辅助判断）
+4. 默认 `zh-CN`
+
+**手动切换**：导航栏切换器；个人中心可保存语言偏好到 D1。
+
+**内容翻译原则**：用户原始内容保留原文；AI 翻译作为独立展示，标记机器翻译、不覆盖原文。
+
+---
+
+## 设计规范
+
+| 元素 | 值 |
+|------|-----|
+| 主色 | `#2563EB` |
+| 主背景 | `#FFFFFF` |
+| 次背景 | `#F7F8FA` |
+| 主文字 | `#111827` |
+| 辅助文字 | `#6B7280` |
+| 字体 | Inter + Noto Sans SC |
+| 风格 | Apple 式极简国际化 |
+
+---
+
+## License
+
+TBD

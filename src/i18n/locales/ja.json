@@ -1,0 +1,719 @@
+{
+  "app": {
+    "name": "SOLVE ONE",
+    "tagline": "Every Problem Deserves A Solution",
+    "description": "世界中の頭脳と共に問題を解決するプラットフォーム"
+  },
+  "nav": {
+    "home": "ホーム",
+    "discover": "発見",
+    "problems": "問題",
+    "solutions": "解決策",
+    "contributors": "コントリビューター",
+    "about": "SOLVE ONE について",
+    "signIn": "ログイン",
+    "signUp": "新規登録",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "signOut": "ログアウト",
+    "myProblems": "自分の質問",
+    "notifications": "通知",
+    "admin": "管理",
+    "bookmarks": "ブックマーク"
+  },
+  "actions": {
+    "askQuestion": "質問を投稿",
+    "submitSolution": "解決策を投稿",
+    "search": "検索",
+    "searchPlaceholder": "問題・解決策・タグを検索…",
+    "viewAll": "すべて見る",
+    "loadMore": "もっと見る",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "save": "保存",
+    "submit": "送信",
+    "back": "戻る"
+  },
+  "auth": {
+    "signInTitle": "おかえりなさい",
+    "signInSubtitle": "ログインすると、問題の投稿や管理、世界中のコラボレーションに参加できます",
+    "signUpTitle": "アカウントを作成",
+    "signUpSubtitle": "SOLVE ONE に参加して、すべての問題に答えを",
+    "identifier": "メールアドレスまたはユーザー名",
+    "identifierPlaceholder": "name{'@'}example.com またはユーザー名",
+    "email": "メールアドレス",
+    "emailPlaceholder": "name{'@'}example.com",
+    "username": "ユーザー名",
+    "usernameHint": "3〜32 文字の英数字またはアンダースコア",
+    "password": "パスワード",
+    "passwordHint": "12 文字以上、英字と数字を含む",
+    "confirmPassword": "パスワード（確認）",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "signIn": "ログイン",
+    "signingIn": "ログイン中…",
+    "signUp": "新規登録",
+    "signingUp": "登録中…",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "hasAccount": "すでにアカウントをお持ちですか？",
+    "goRegister": "新規登録",
+    "goSignIn": "ログイン",
+    "backHome": "ホームに戻る",
+    "loginRequiredHint": "ログインしてください。完了後、元のページに戻ります。",
+    "registerSuccessTitle": "登録が完了しました",
+    "registerSuccessBody": "アカウントを作成し、自動的にログインしました。",
+    "verificationEmailSent": "確認メールを送信しました。受信箱をご確認ください。",
+    "verificationEmailUnavailable": "この環境ではメール送信が未設定のため、確認メールは送信されていません。アカウントは利用できます。",
+    "continue": "はじめる",
+    "validation": {
+      "identifierRequired": "メールアドレスまたはユーザー名を入力してください",
+      "emailRequired": "メールアドレスを入力してください",
+      "emailInvalid": "メールアドレスの形式が正しくありません",
+      "usernameRequired": "ユーザー名を入力してください",
+      "usernameInvalid": "ユーザー名は 3〜32 文字の英数字またはアンダースコアで入力してください",
+      "passwordRequired": "パスワードを入力してください",
+      "passwordTooShort": "パスワードは 12 文字以上で入力してください",
+      "passwordTooLong": "パスワードは 128 文字以内で入力してください",
+      "passwordWeak": "パスワードには英字と数字の両方を含めてください",
+      "confirmRequired": "パスワードを再入力してください",
+      "passwordMismatch": "パスワードが一致しません"
+    },
+    "errors": {
+      "network": "ネットワークエラーです。接続を確認して再試行してください",
+      "invalidCredentials": "メールアドレス/ユーザー名またはパスワードが正しくありません",
+      "accountExists": "このユーザー名またはメールアドレスは既に登録されています",
+      "rateLimited": "試行回数が多すぎます。しばらくしてから再試行してください",
+      "antiBot": "ボット認証に失敗しました。再試行してください",
+      "validation": "入力内容を確認してください",
+      "generic": "操作に失敗しました。後でもう一度お試しください"
+    },
+    "forgotPassword": "パスワードをお忘れですか？",
+    "forgotTitle": "パスワードをリセット",
+    "forgotSubtitle": "メールアドレスを入力してください。アカウントが存在する場合、リセットリンクを送信します。",
+    "forgotSubmit": "リセットリンクを送信",
+    "forgotSent": "アカウントが存在する場合、リセットリンクを送信しました。受信トレイをご確認ください。",
+    "emailNotConfigured": "このサーバーではメールサービスが設定されていないため、メールは送信されません。",
+    "resetTitle": "新しいパスワードを設定",
+    "resetSubtitle": "新しいパスワードはプラットフォームのセキュリティ要件を満たす必要があります。",
+    "resetSubmit": "パスワードを更新",
+    "resetSuccess": "パスワードを更新しました。ログインできます。",
+    "resetInvalid": "このリセットリンクは無効か期限切れです。",
+    "newPassword": "新しいパスワード",
+    "confirmNewPassword": "新しいパスワード（確認）",
+    "verifyTitle": "メールアドレスを確認",
+    "verifySubtitle": "メール確認はアカウントを保護し、復旧を可能にします。",
+    "verifySuccess": "メールアドレスを確認しました。",
+    "verifyFailed": "確認に失敗したか、リンクの有効期限が切れています。",
+    "resendSubmit": "確認メールを再送信",
+    "resendSuccess": "アカウントが存在する場合、確認メールを送信しました。",
+    "backToLogin": "ログインに戻る"
+  },
+  "home": {
+    "heroBadge": "世界中の協力 · 実際の検証",
+    "heroTitle": "Every Problem Deserves A Solution",
+    "heroSubtitle": "世界中の頭脳をつなぎ、有効な解決策を検証し、知識を蓄積します。SOLVE ONE は誰もが本当に効く解決策を見つけるための場所です。",
+    "heroCtaPrimary": "質問を投稿",
+    "heroCtaSecondary": "問題を探す",
+    "stats": {
+      "problems": "解決済みの問題",
+      "contributors": "アクティブな貢献者",
+      "solutions": "検証済みの解決策",
+      "countries": "対応国"
+    },
+    "sections": {
+      "trending": {
+        "title": "注目の問題",
+        "subtitle": "コミュニティで話題の問題",
+        "empty": "注目の問題はまだありません"
+      },
+      "unresolved": {
+        "title": "解決を待つ問題",
+        "subtitle": "あなたの経験が役に立つかもしれません",
+        "empty": "すべての問題が解決しました 🎉"
+      },
+      "latestSolutions": {
+        "title": "最新の解決策",
+        "subtitle": "今共有された回答",
+        "empty": "解決策はまだありません"
+      },
+      "topContributors": {
+        "title": "今週のスター",
+        "subtitle": "知識の循環に感謝",
+        "empty": "貢献者はまだいません"
+      }
+    },
+    "howItWorks": {
+      "title": "SOLVE ONE の仕組み",
+      "steps": {
+        "1": {
+          "title": "質問する",
+          "desc": "困っていることを明確に記述"
+        },
+        "2": {
+          "title": "協力する",
+          "desc": "世界中の貢献者が解決策を提案"
+        },
+        "3": {
+          "title": "検証する",
+          "desc": "実際に試して有効性を確認"
+        },
+        "4": {
+          "title": "蓄積する",
+          "desc": "検証済みの解決策が知識として残る"
+        }
+      }
+    }
+  },
+  "problem": {
+    "status": {
+      "open": "未解決",
+      "in_progress": "進行中",
+      "solved": "解決済み",
+      "unresolved": "未解決"
+    },
+    "fields": {
+      "title": "タイトル",
+      "description": "説明",
+      "category": "カテゴリ",
+      "tags": "タグ"
+    }
+  },
+  "problems": {
+    "listTitle": "問題広場",
+    "listSubtitle": "世界中の問題を閲覧し、あなたの経験を共有しましょう",
+    "searchPlaceholder": "タイトル・本文・タグを検索",
+    "allCategories": "すべてのカテゴリ",
+    "allStatuses": "すべての状態",
+    "allTags": "すべてのタグ",
+    "sortLatest": "最新",
+    "sortPopular": "人気",
+    "clearFilters": "フィルターを解除",
+    "empty": "まだ問題がありません",
+    "emptyHint": "最初の質問を投稿してみましょう",
+    "resultCount": "{count} 件の問題",
+    "pageInfo": "{page} / {total} ページ",
+    "previous": "前へ",
+    "next": "次へ",
+    "ask": "質問を投稿",
+    "createTitle": "新しい問題を投稿",
+    "createSubtitle": "困っていることを明確に説明すると、世界中のコミュニティが助けてくれます",
+    "editTitle": "問題を編集",
+    "editSubtitle": "タイトル・説明・カテゴリ・タグ・状態を更新できます",
+    "titleLabel": "タイトル",
+    "titleHint": "5〜300 文字",
+    "contentLabel": "説明",
+    "contentHint": "10 文字以上。背景、試したこと、期待する結果を記載してください。",
+    "categoryLabel": "カテゴリ",
+    "categoryPlaceholder": "カテゴリを選択",
+    "tagsLabel": "タグ",
+    "tagsHint": "最大 5 個のタグ",
+    "languageLabel": "元の言語",
+    "statusLabel": "状態",
+    "publish": "投稿する",
+    "save": "変更を保存",
+    "deleting": "削除中…",
+    "delete": "削除",
+    "deleteConfirm": "この問題を削除しますか？削除後は公開されません。",
+    "edit": "編集",
+    "backToList": "問題広場に戻る",
+    "myTitle": "自分の質問",
+    "mySubtitle": "投稿した問題を管理します",
+    "myEmpty": "まだ問題を投稿していません",
+    "views": "{count} 回閲覧",
+    "solutionCount": "{count} 件の解決策",
+    "commentCount": "{count} 件のコメント",
+    "voteCount": "{count} 件のいいね",
+    "createdAt": "{date} に投稿",
+    "updatedAt": "{date} に更新",
+    "statusSection": "問題の状態",
+    "statusUpdate": "状態を更新",
+    "loginRequired": "ログインが必要です",
+    "loginRequiredHint": "問題の投稿と管理にはアカウントが必要です。",
+    "goSignIn": "ログインへ",
+    "notFoundTitle": "問題が見つかりません",
+    "notFoundHint": "削除されたか、リンクが正しくない可能性があります。",
+    "forbiddenTitle": "アクセス権がありません",
+    "forbiddenHint": "投稿者または管理者のみが実行できます。",
+    "deletedNotice": "この問題は削除済みで、投稿者と管理者のみ閲覧できます。",
+    "validation": {
+      "titleLength": "タイトルは 5〜300 文字で入力してください",
+      "contentLength": "説明は 10 文字以上で入力してください",
+      "categoryRequired": "カテゴリを選択してください",
+      "tooManyTags": "タグは最大 5 個までです",
+      "controlChars": "使用できない制御文字が含まれています"
+    },
+    "errors": {
+      "generic": "操作に失敗しました。後でもう一度お試しください",
+      "notFound": "問題が存在しないか削除されています",
+      "forbidden": "この操作を行う権限がありません",
+      "conflict": "他のリクエストで更新されました。再読み込みしてください",
+      "invalidCategory": "カテゴリが存在しないか無効です",
+      "invalidTags": "無効なタグが含まれています",
+      "invalidTransition": "許可されていない状態変更です",
+      "solvedRequiresAccepted": "解決済みにする前に解決策を採用してください",
+      "verificationRequired": "解決済みにするには、採用した解決策にプラットフォーム確認済みの合格検証が必要です"
+    },
+    "commentsTitle": "ディスカッション",
+    "commentsEmpty": "コメントはまだありません。ディスカッションを始めましょう。",
+    "commentPlaceholder": "この問題について意見を共有してください…",
+    "commentSubmit": "コメントする",
+    "commentLogin": "ログインして議論に参加してください。",
+    "reply": "返信",
+    "replyingTo": "{name} に返信",
+    "report": "通報",
+    "bookmark": "保存",
+    "bookmarked": "保存済み",
+    "loadFailed": "問題の読み込みに失敗しました。"
+  },
+  "solution": {
+    "status": {
+      "proposed": "提案済み",
+      "testing": "検証中",
+      "verified": "検証済み",
+      "failed": "検証失敗"
+    }
+  },
+  "solutions": {
+    "sectionTitle": "解決策",
+    "empty": "まだ解決策がありません",
+    "emptyHint": "最初の解決策を投稿しましょう",
+    "submit": "解決策を投稿",
+    "submitting": "投稿中…",
+    "submitTitle": "解決策を投稿",
+    "submitSubtitle": "考え方・手順・適用条件を説明し、質問者が本当に解決できるようにしましょう",
+    "editTitle": "解決策を編集",
+    "editSubtitle": "元の言語と履歴は保持されます",
+    "save": "保存",
+    "saving": "保存中…",
+    "titleLabel": "解決策のタイトル",
+    "titlePlaceholder": "解決策を一文で要約",
+    "titleHint": "5〜200文字",
+    "bodyLabel": "本文",
+    "bodyPlaceholder": "解決策の内容・原理・注意点を詳しく説明…",
+    "bodyHint": "10文字以上",
+    "stepsLabel": "手順",
+    "stepsPlaceholder": "1行に1手順（例）\n1. 設定を開く\n2. 構成を変更する",
+    "stepsHint": "1行に1手順、最大20手順",
+    "stepsTitle": "手順",
+    "stepCount": "{count} 手順",
+    "languageLabel": "原文の言語",
+    "sortLatest": "新着",
+    "sortVotes": "投票",
+    "accepted": "採用済み",
+    "accept": "この解決策を採用",
+    "acceptConfirm": "この解決策を採用しますか？採用後は進行中になります。プラットフォーム確認済みの合格検証がある場合のみ解決済みにできます。",
+    "accepting": "採用中…",
+    "voteUp": "賛成",
+    "voteDown": "反対",
+    "openDiscussion": "議論と検証",
+    "comments": "コメント",
+    "noComments": "まだコメントがありません",
+    "commentPlaceholder": "質問・補足・利用体験を書きましょう…",
+    "commentSubmit": "コメントする",
+    "commentSubmitting": "投稿中…",
+    "commentLoginHint": "すると議論に参加できます。",
+    "goSignIn": "ログイン",
+    "edited": "編集済み",
+    "editComment": "コメントを編集",
+    "deleteComment": "コメントを削除",
+    "saveComment": "コメントを保存",
+    "verificationTitle": "検証記録",
+    "verificationSubtitle": "ユーザーが投稿した検証結果は、プラットフォーム確認後にのみ解決の根拠となります。",
+    "verificationEmpty": "まだ検証記録がありません",
+    "verifyTitle": "独立検証を投稿",
+    "resultLabel": "検証結果",
+    "result": {
+      "passed": "成功",
+      "failed": "失敗",
+      "partial": "一部成功"
+    },
+    "notesLabel": "検証の説明",
+    "notesPlaceholder": "実際に確認できた結果を説明…",
+    "notesHint": "10文字以上",
+    "processLabel": "実際の操作手順",
+    "processPlaceholder": "どの手順で検証したか",
+    "environmentLabel": "検証環境・適用条件",
+    "environmentPlaceholder": "OSバージョン、地域、前提条件など",
+    "evidenceLabel": "証拠リンク（任意）",
+    "submitVerification": "検証を投稿",
+    "verificationSubmitting": "投稿中…",
+    "verificationExists": "この解決策の検証は既に投稿済みです。検証履歴は上書きできません。",
+    "verificationLoginHint": "すると独立検証を投稿できます。",
+    "verificationIneligible": "解決策の投稿者と問題の投稿者は検証できません。",
+    "platformStatus": {
+      "submitted": "プラットフォーム確認待ち",
+      "confirmed": "プラットフォーム確認済み",
+      "rejected": "プラットフォーム却下"
+    },
+    "confirm": "有効と確認",
+    "reject": "却下",
+    "edit": "編集",
+    "delete": "解決策を削除",
+    "deleteConfirm": "この解決策を削除しますか？公開されなくなります。",
+    "deleting": "削除中…",
+    "backToProblem": "問題に戻る",
+    "notFoundTitle": "解決策が見つかりません",
+    "notFoundHint": "削除されたか、リンクが正しくない可能性があります。",
+    "createdAt": "{date} に投稿",
+    "updatedAt": "{date} に更新",
+    "validation": {
+      "titleLength": "タイトルは5〜200文字で入力してください",
+      "bodyLength": "本文は10文字以上必要です",
+      "controlChars": "使用できない制御文字が含まれています",
+      "stepsTooMany": "手順は最大20個です",
+      "stepTooLong": "1手順は最大2000文字です"
+    },
+    "errors": {
+      "generic": "操作に失敗しました。後でもう一度お試しください",
+      "notFound": "内容が存在しないか削除されています",
+      "problemDeleted": "問題は削除されています",
+      "solutionDeleted": "解決策は削除されています",
+      "commentDeleted": "コメントは削除されています",
+      "forbidden": "この操作を行う権限がありません",
+      "selfVote": "自分の解決策には投票できません",
+      "solutionAccepted": "採用済みの解決策は編集・削除できません",
+      "solutionVerified": "検証済みの解決策は編集できません",
+      "alreadyAccepted": "この問題は既に別の解決策を採用しています",
+      "problemSolved": "問題は既に解決済みです",
+      "verificationSelf": "自分の解決策は検証できません",
+      "verificationProblemAuthor": "問題の投稿者は自分の問題の解決策を検証できません",
+      "verificationExists": "この解決策の検証は既に投稿済みです",
+      "alreadyReviewed": "この検証記録は既に審査されています",
+      "conflict": "他のリクエストで変更されました。更新してください",
+      "validation": "投稿内容が要件を満たしていません"
+    },
+    "bookmark": "保存",
+    "bookmarked": "保存済み",
+    "report": "通報",
+    "untitled": "無題の解決策"
+  },
+  "footer": {
+    "about": "SOLVE ONE について",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "contact": "お問い合わせ",
+    "copyright": "© {year} SOLVE ONE. All rights reserved."
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "error": "エラーが発生しました",
+    "retry": "再試行",
+    "language": "言語",
+    "theme": "テーマ",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "forbidden": "この操作を行う権限がありません。",
+    "invalidPassword": "現在のパスワードが正しくありません。",
+    "rateLimited": "リクエストが多すぎます。しばらくしてから再試行してください。",
+    "usernameTaken": "このユーザー名は既に使用されています。",
+    "antiBot": "人間確認に失敗しました。再試行してください。"
+  },
+  "turnstile": {
+    "testMode": "テストモード：ローカルでは実際の Turnstile 検証を省略します。",
+    "notConfigured": "この環境では人間確認が設定されていません。",
+    "loadFailed": "人間確認の読み込みに失敗しました。ページを更新するか別のブラウザをお試しください。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "subtitle": "ページが移動または削除されたか、存在しない可能性があります。",
+    "backHome": "ホームに戻る"
+  },
+  "profile": {
+    "title": "プロフィール",
+    "loadingProfile": "プロフィールを読み込み中",
+    "notFound": "このユーザーは存在しないか利用できません。",
+    "role": {
+      "user": "メンバー",
+      "moderator": "モデレーター",
+      "admin": "管理者"
+    },
+    "status": {
+      "suspended": "停止中"
+    },
+    "editProfile": "プロフィール編集",
+    "problems": "問題",
+    "solutions": "解決策",
+    "verifiedSolutions": "検証済みの解決策",
+    "verifications": "検証",
+    "contributions": "貢献",
+    "contributionTrend": "過去30日の貢献",
+    "noLocation": "地域未設定",
+    "reputation": "評判",
+    "privateSection": "このセクションは非公開です。",
+    "contributionsPrivate": "貢献履歴は非公開です。",
+    "noProblems": "公開された問題はまだありません。",
+    "noSolutions": "公開された解決策はまだありません。"
+  },
+  "contributions": {
+    "title": "コントリビューター",
+    "subtitle": "プラットフォーム上の実際の活動に基づく貢献です。",
+    "pointsDisabled": "ポイント付与は製品ルール確定まで無効です。貢献回数は記録されます。",
+    "empty": "まだ貢献はありません。",
+    "eventsCount": "回の貢献",
+    "period": {
+      "all": "全期間",
+      "30d": "過去30日"
+    },
+    "levels": {
+      "newcomer": "新規メンバー",
+      "contributor": "コントリビューター",
+      "builder": "ビルダー",
+      "solver": "ソルバー",
+      "expert": "エキスパート",
+      "guardian": "ガーディアン"
+    },
+    "badges": {
+      "first_problem": "初めての問題",
+      "first_solution": "初めての解決策",
+      "accepted": "採用された解決策",
+      "top_solver": "トップソルバー",
+      "verifier": "検証者",
+      "communicator": "コミュニケーター",
+      "governance": "コミュニティガーディアン"
+    },
+    "events": {
+      "problemCreated": "問題を投稿",
+      "solutionCreated": "解決策を投稿",
+      "solutionAccepted": "解決策が採用されました",
+      "verificationConfirmed": "検証が確認されました",
+      "commentValid": "コメントを投稿",
+      "governanceAction": "コンテンツ管理"
+    }
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "プロフィール、セキュリティ、アカウントを管理します。",
+    "tabs": {
+      "profile": "プロフィール",
+      "security": "セキュリティ",
+      "sessions": "セッション",
+      "danger": "危険な操作"
+    },
+    "profile": {
+      "avatar": "写真を変更",
+      "avatarHint": "JPEG・PNG・WebP、最大2MB。",
+      "avatarUpdated": "プロフィール写真を更新しました。",
+      "displayName": "表示名",
+      "username": "ユーザー名",
+      "usernameHint": "英数字とアンダースコアのみ。変更するとプロフィールURLも変わります。",
+      "bio": "自己紹介",
+      "location": "地域",
+      "locale": "言語",
+      "visibility": {
+        "bio": "自己紹介",
+        "location": "地域",
+        "contributions": "貢献",
+        "problems": "投稿した問題",
+        "solutions": "投稿した解決策"
+      },
+      "saved": "プロフィールを保存しました。"
+    },
+    "security": {
+      "email": "メールアドレス",
+      "emailVerified": "確認済み",
+      "emailUnverified": "未確認",
+      "resend": "再送信",
+      "resendSent": "確認メールをリクエストしました。",
+      "changePassword": "パスワード変更",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "confirmPassword": "パスワード確認",
+      "passwordChanged": "パスワードを変更しました。他のデバイスはログアウトされました。"
+    },
+    "sessions": {
+      "title": "アクティブセッション",
+      "subtitle": "見覚えのないデバイスは無効にしてください。",
+      "empty": "アクティブなセッションはありません。",
+      "current": "現在",
+      "revoke": "無効化",
+      "expiresAt": "有効期限",
+      "unknownDevice": "不明なデバイス"
+    },
+    "danger": {
+      "title": "アカウント削除",
+      "subtitle": "削除は管理者が確認します。必要な監査・セキュリティ記録は保持されます。",
+      "pending": "削除リクエストは審査待ちです。",
+      "cancelRequest": "リクエストを取消",
+      "password": "パスワードで確認",
+      "reason": "理由（任意）",
+      "request": "アカウント削除を申請",
+      "alreadyPending": "削除リクエストは既に審査待ちです。"
+    }
+  },
+  "notifications": {
+    "title": "通知",
+    "subtitle": "あなたの問題・解決策・アカウントに関する更新です。",
+    "markAll": "すべて既読にする",
+    "all": "すべて",
+    "unreadOnly": "未読",
+    "empty": "通知はまだありません。",
+    "types": {
+      "problem_solution_created": "あなたの問題に解決策が投稿されました",
+      "problem_comment_created": "あなたの問題にコメントがありました",
+      "comment_reply": "あなたのコメントに返信がありました",
+      "solution_comment_created": "あなたの解決策にコメントがありました",
+      "solution_accepted": "あなたの解決策が採用されました",
+      "verification_passed": "あなたの解決策に確認済みの検証が付きました",
+      "verification_failed": "あなたの解決策の検証が失敗しました",
+      "content_moderated": "あなたのコンテンツまたはアカウントに対する管理措置",
+      "report_resolved": "あなたの通報が処理されました",
+      "security_alert": "セキュリティ通知"
+    }
+  },
+  "reports": {
+    "title": "コンテンツを通報",
+    "subtitle": "通報はモデレーターが確認します。虚偽の通報はアカウントに影響する場合があります。",
+    "reason": "理由",
+    "details": "詳細",
+    "detailsPlaceholder": "問題を説明してください（任意）",
+    "submit": "通報を送信",
+    "submitting": "送信中",
+    "success": "通報を受け付けました。コミュニティの安全にご協力いただきありがとうございます。",
+    "alreadyReported": "このコンテンツは既に通報済みです。",
+    "error": "通報の送信に失敗しました。",
+    "loginRequired": "通報するにはログインしてください。",
+    "reasons": {
+      "spam": "スパム",
+      "abuse": "嫌がらせ・ハラスメント",
+      "misinformation": "誤情報",
+      "off_topic": "場違い",
+      "other": "その他"
+    }
+  },
+  "bookmarks": {
+    "title": "ブックマーク",
+    "subtitle": "後で見るために保存した問題と解決策。",
+    "tabs": {
+      "problems": "問題",
+      "solutions": "解決策"
+    },
+    "empty": "保存された項目はありません。",
+    "remove": "ブックマークを削除"
+  },
+  "ai": {
+    "title": "AI アシスタント",
+    "subtitle": "提案のみです。公開内容はご自身で決めてください。",
+    "notConfigured": "このサーバーでは AI が設定されていません。問題と解決策の機能は通常通り利用できます。",
+    "improve": "説明を改善",
+    "analyze": "問題を分析",
+    "summarize": "解決策を要約",
+    "translate": "翻訳",
+    "similar": "類似の問題",
+    "similarSearch": "検索",
+    "similarHint": "投稿前に実際のデータベースで既存の問題を検索できます。",
+    "noSolutions": "まだ解決策は投稿されていません。",
+    "aiGenerated": "AI 支援コンテンツ",
+    "disclaimer": "AI の出力は参考情報であり、プラットフォームの検証やユーザーの意見ではありません。",
+    "error": "AI リクエストに失敗しました。基本機能は影響を受けません。",
+    "machine": "機械翻訳",
+    "originalPreserved": "原文は保持され、常に原文が優先されます。",
+    "assistTitle": "AI サポート",
+    "assist": {
+      "summary": "要約",
+      "risks": "リスク",
+      "steps": "手順を改善"
+    }
+  },
+  "upload": {
+    "chooseImage": "画像を選択",
+    "uploading": "アップロード中",
+    "remove": "画像を削除",
+    "tooLarge": "画像が大きすぎます。",
+    "unsupported": "JPEG・PNG・WebP のみ対応しています。",
+    "failed": "画像のアップロードに失敗しました。",
+    "optional": "任意",
+    "problemImage": "問題の画像",
+    "evidenceImage": "証拠画像をアップロード"
+  },
+  "admin": {
+    "title": "管理コンソール",
+    "subtitle": "プラットフォーム運用、コンテンツ管理、安全対応。",
+    "tabs": {
+      "overview": "概要",
+      "users": "ユーザー",
+      "content": "コンテンツ",
+      "reports": "通報",
+      "categories": "カテゴリ",
+      "tags": "タグ",
+      "deletion": "削除リクエスト"
+    },
+    "overview": {
+      "users": "ユーザー数",
+      "problems": "問題数",
+      "solutions": "解決策数",
+      "solved": "解決済み",
+      "verified": "検証済み",
+      "today": "本日",
+      "pendingReports": "未処理の通報",
+      "verifications": "検証記録",
+      "aiCalls": "AI 呼び出し",
+      "growth": "成長（14日間）",
+      "trendNote": "青：新規ユーザー、琥珀色：新しい問題。",
+      "breakdown": "内訳",
+      "suspended": "停止中のユーザー"
+    },
+    "users": {
+      "search": "ユーザー名・メール・名前で検索",
+      "user": "ユーザー",
+      "role": "役割",
+      "status": "状態",
+      "joined": "登録日",
+      "suspend": "停止",
+      "restore": "復元",
+      "suspendReason": "停止理由",
+      "confirmRole": "役割を {role} に変更しますか？",
+      "allRoles": "すべての役割",
+      "allStatuses": "すべての状態",
+      "empty": "ユーザーが見つかりません。"
+    },
+    "content": {
+      "type": {
+        "problem": "問題",
+        "solution": "解決策",
+        "comment": "コメント"
+      },
+      "state": {
+        "visible": "表示中",
+        "hidden": "非表示"
+      },
+      "hide": "非表示",
+      "restore": "復元",
+      "reason": "理由（必須）",
+      "reports": "通報",
+      "empty": "コンテンツがありません。"
+    },
+    "reports": {
+      "resolve": "対応済み",
+      "dismiss": "却下",
+      "note": "対応メモ（任意）",
+      "empty": "通報はありません。"
+    },
+    "categories": {
+      "add": "カテゴリ追加",
+      "slug": "スラッグ",
+      "name": "名前",
+      "usage": "使用",
+      "active": "有効",
+      "inactive": "無効"
+    },
+    "tags": {
+      "add": "タグ追加",
+      "source": "統合元",
+      "target": "統合先",
+      "merge": "タグを統合",
+      "mergeConfirm": "ソースタグをターゲットに統合し、関連する問題をすべて移行しますか？",
+      "empty": "タグがありません。"
+    },
+    "deletion": {
+      "complete": "削除を完了",
+      "note": "処理メモ（任意）",
+      "empty": "保留中の削除リクエストはありません。"
+    },
+    "saved": "保存しました。",
+    "actions": "操作"
+  }
+}

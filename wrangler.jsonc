@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-static-site",
+  "main": "server/index.ts",
+  "compatibility_date": "2025-01-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "solve-one-db",
+      "database_id": "48c38b30-bb34-44d1-a75c-fa980dfc5666",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "SOLVE ONE",
+    "APP_ENV": "development",
+    "APP_ORIGIN": "https://no996noicu.com"
+  },
+  "limits": {
+    "cpu_ms": 50
+  }
+}

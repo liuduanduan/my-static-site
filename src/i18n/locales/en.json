@@ -1,0 +1,719 @@
+{
+  "app": {
+    "name": "SOLVE ONE",
+    "tagline": "Every Problem Deserves A Solution",
+    "description": "Global collaborative problem-solving platform"
+  },
+  "nav": {
+    "home": "Home",
+    "discover": "Discover",
+    "problems": "Problems",
+    "solutions": "Solutions",
+    "contributors": "Contributors",
+    "about": "About",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "profile": "Profile",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "myProblems": "My questions",
+    "notifications": "Notifications",
+    "admin": "Admin",
+    "bookmarks": "Bookmarks"
+  },
+  "actions": {
+    "askQuestion": "Ask a question",
+    "submitSolution": "Submit a solution",
+    "search": "Search",
+    "searchPlaceholder": "Search problems, solutions or tags…",
+    "viewAll": "View all",
+    "loadMore": "Load more",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "submit": "Submit",
+    "back": "Back"
+  },
+  "auth": {
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to publish problems, manage your questions and collaborate worldwide",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Join SOLVE ONE and give every problem an answer",
+    "identifier": "Email or username",
+    "identifierPlaceholder": "name{'@'}example.com or username",
+    "email": "Email",
+    "emailPlaceholder": "name{'@'}example.com",
+    "username": "Username",
+    "usernameHint": "3–32 letters, numbers or underscores",
+    "password": "Password",
+    "passwordHint": "At least 12 characters with letters and numbers",
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signUp": "Sign up",
+    "signingUp": "Creating account…",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "goRegister": "Create one",
+    "goSignIn": "Sign in",
+    "backHome": "Back to home",
+    "loginRequiredHint": "Please sign in. You will return to the page you requested.",
+    "registerSuccessTitle": "Account created",
+    "registerSuccessBody": "Your account is ready and you are signed in.",
+    "verificationEmailSent": "A verification email has been sent. Please check your inbox.",
+    "verificationEmailUnavailable": "Email delivery is not configured in this environment, so no verification email was sent. Your account is still usable.",
+    "continue": "Get started",
+    "validation": {
+      "identifierRequired": "Enter your email or username",
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a valid email address",
+      "usernameRequired": "Enter a username",
+      "usernameInvalid": "Username must be 3–32 letters, numbers or underscores",
+      "passwordRequired": "Enter your password",
+      "passwordTooShort": "Password must be at least 12 characters",
+      "passwordTooLong": "Password must be at most 128 characters",
+      "passwordWeak": "Password must contain both letters and numbers",
+      "confirmRequired": "Confirm your password",
+      "passwordMismatch": "Passwords do not match"
+    },
+    "errors": {
+      "network": "Network error. Check your connection and try again.",
+      "invalidCredentials": "Incorrect email/username or password",
+      "accountExists": "This username or email is already registered",
+      "rateLimited": "Too many attempts. Please try again later.",
+      "antiBot": "Anti-bot verification failed. Please try again.",
+      "validation": "Please check the form fields",
+      "generic": "The operation failed. Please try again later."
+    },
+    "forgotPassword": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send a reset link if the account exists.",
+    "forgotSubmit": "Send reset link",
+    "forgotSent": "If the account exists, a reset link has been sent. Check your inbox.",
+    "emailNotConfigured": "Email service is not configured on this server, so no email can be delivered.",
+    "resetTitle": "Choose a new password",
+    "resetSubtitle": "Your new password must meet the platform security requirements.",
+    "resetSubmit": "Update password",
+    "resetSuccess": "Password updated. You can sign in now.",
+    "resetInvalid": "This reset link is invalid or has expired.",
+    "newPassword": "New password",
+    "confirmNewPassword": "Confirm new password",
+    "verifyTitle": "Verify your email",
+    "verifySubtitle": "Email verification protects your account and enables recovery.",
+    "verifySuccess": "Email verified successfully.",
+    "verifyFailed": "Verification failed or the link expired.",
+    "resendSubmit": "Resend verification email",
+    "resendSuccess": "If the account exists, a verification email has been sent.",
+    "backToLogin": "Back to sign in"
+  },
+  "home": {
+    "heroBadge": "Global collaboration · Real verification",
+    "heroTitle": "Every Problem Deserves A Solution",
+    "heroSubtitle": "Connect minds across the world. Verify what works. Preserve what helps. SOLVE ONE helps everyone find solutions that truly work.",
+    "heroCtaPrimary": "Ask your question",
+    "heroCtaSecondary": "Browse problems",
+    "stats": {
+      "problems": "Problems solved",
+      "contributors": "Active contributors",
+      "solutions": "Verified solutions",
+      "countries": "Countries reached"
+    },
+    "sections": {
+      "trending": {
+        "title": "Trending Problems",
+        "subtitle": "What the community is discussing",
+        "empty": "No trending problems yet"
+      },
+      "unresolved": {
+        "title": "Awaiting Solutions",
+        "subtitle": "Your experience might be exactly what they need",
+        "empty": "All problems solved 🎉"
+      },
+      "latestSolutions": {
+        "title": "Latest Solutions",
+        "subtitle": "Fresh answers just shared",
+        "empty": "No solutions yet"
+      },
+      "topContributors": {
+        "title": "Stars of the Week",
+        "subtitle": "Thanks for keeping knowledge flowing",
+        "empty": "No contributors yet"
+      }
+    },
+    "howItWorks": {
+      "title": "How SOLVE ONE Works",
+      "steps": {
+        "1": {
+          "title": "Ask",
+          "desc": "Clearly describe your problem"
+        },
+        "2": {
+          "title": "Collaborate",
+          "desc": "Contributors worldwide propose solutions"
+        },
+        "3": {
+          "title": "Verify",
+          "desc": "Test and confirm what actually works"
+        },
+        "4": {
+          "title": "Preserve",
+          "desc": "Verified solutions become lasting knowledge"
+        }
+      }
+    }
+  },
+  "problem": {
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "solved": "Solved",
+      "unresolved": "Unresolved"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "category": "Category",
+      "tags": "Tags"
+    }
+  },
+  "problems": {
+    "listTitle": "Problems",
+    "listSubtitle": "Browse problems from around the world and share what you know",
+    "searchPlaceholder": "Search titles, content or tags",
+    "allCategories": "All categories",
+    "allStatuses": "All statuses",
+    "allTags": "All tags",
+    "sortLatest": "Latest",
+    "sortPopular": "Popular",
+    "clearFilters": "Clear filters",
+    "empty": "No problems yet",
+    "emptyHint": "Be the first to ask a question",
+    "resultCount": "{count} problems",
+    "pageInfo": "Page {page} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "ask": "Ask a question",
+    "createTitle": "Ask a new question",
+    "createSubtitle": "Describe your challenge clearly so the global community can help",
+    "editTitle": "Edit problem",
+    "editSubtitle": "Update the title, description, category, tags and status",
+    "titleLabel": "Title",
+    "titleHint": "5–300 characters",
+    "contentLabel": "Description",
+    "contentHint": "At least 10 characters. Include context, what you have tried and the outcome you expect.",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select a category",
+    "tagsLabel": "Tags",
+    "tagsHint": "Up to 5 tags",
+    "languageLabel": "Original language",
+    "statusLabel": "Status",
+    "publish": "Publish",
+    "save": "Save changes",
+    "deleting": "Deleting…",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this problem? It will no longer be publicly visible.",
+    "edit": "Edit",
+    "backToList": "Back to problems",
+    "myTitle": "My questions",
+    "mySubtitle": "Manage every problem you have posted",
+    "myEmpty": "You have not posted any problems yet",
+    "views": "{count} views",
+    "solutionCount": "{count} solutions",
+    "commentCount": "{count} comments",
+    "voteCount": "{count} votes",
+    "createdAt": "Posted {date}",
+    "updatedAt": "Updated {date}",
+    "statusSection": "Problem status",
+    "statusUpdate": "Update status",
+    "loginRequired": "Sign in required",
+    "loginRequiredHint": "You need an account to publish and manage problems.",
+    "goSignIn": "Go to sign in",
+    "notFoundTitle": "Problem not found",
+    "notFoundHint": "This problem may have been deleted or the link is incorrect.",
+    "forbiddenTitle": "Access denied",
+    "forbiddenHint": "Only the author or an administrator can do this.",
+    "deletedNotice": "This problem has been soft deleted and is only visible to its author and administrators.",
+    "validation": {
+      "titleLength": "Title must be 5–300 characters",
+      "contentLength": "Description must contain at least 10 characters",
+      "categoryRequired": "Please select a category",
+      "tooManyTags": "You can select up to 5 tags",
+      "controlChars": "Content contains disallowed control characters"
+    },
+    "errors": {
+      "generic": "The operation failed. Please try again later.",
+      "notFound": "The problem does not exist or has been deleted",
+      "forbidden": "You do not have permission to perform this action",
+      "conflict": "The content was changed by another request. Reload and try again.",
+      "invalidCategory": "The category does not exist or is inactive",
+      "invalidTags": "One or more tags are invalid",
+      "invalidTransition": "This status change is not allowed",
+      "solvedRequiresAccepted": "Accept a solution before marking the problem as solved",
+      "verificationRequired": "The accepted solution needs a platform-confirmed passed verification before the problem can be solved"
+    },
+    "commentsTitle": "Discussion",
+    "commentsEmpty": "No comments yet. Start the discussion.",
+    "commentPlaceholder": "Share your thoughts on this problem…",
+    "commentSubmit": "Post comment",
+    "commentLogin": "Sign in to join the discussion.",
+    "reply": "Reply",
+    "replyingTo": "Replying to {name}",
+    "report": "Report",
+    "bookmark": "Save",
+    "bookmarked": "Saved",
+    "loadFailed": "Failed to load this problem."
+  },
+  "solution": {
+    "status": {
+      "proposed": "Proposed",
+      "testing": "Testing",
+      "verified": "Verified",
+      "failed": "Failed"
+    }
+  },
+  "solutions": {
+    "sectionTitle": "Solutions",
+    "empty": "No solutions yet",
+    "emptyHint": "Be the first to share one",
+    "submit": "Submit solution",
+    "submitting": "Submitting…",
+    "submitTitle": "Submit a solution",
+    "submitSubtitle": "Explain your approach, the steps, and when it applies so the asker can truly solve the problem",
+    "editTitle": "Edit solution",
+    "editSubtitle": "Your original language and history are preserved",
+    "save": "Save",
+    "saving": "Saving…",
+    "titleLabel": "Solution title",
+    "titlePlaceholder": "Summarize your solution in one line",
+    "titleHint": "5–200 characters",
+    "bodyLabel": "Solution body",
+    "bodyPlaceholder": "Describe your solution, the reasoning, and caveats…",
+    "bodyHint": "At least 10 characters",
+    "stepsLabel": "Steps",
+    "stepsPlaceholder": "One step per line, e.g.\n1. Open settings\n2. Update the config",
+    "stepsHint": "One step per line, up to 20 steps",
+    "stepsTitle": "Steps",
+    "stepCount": "{count} steps",
+    "languageLabel": "Original language",
+    "sortLatest": "Latest",
+    "sortVotes": "Votes",
+    "accepted": "Accepted",
+    "accept": "Accept this solution",
+    "acceptConfirm": "Accept this solution? The problem moves to in progress; only a platform-confirmed passed verification can mark it solved.",
+    "accepting": "Accepting…",
+    "voteUp": "Upvote",
+    "voteDown": "Downvote",
+    "openDiscussion": "Discussion & verification",
+    "comments": "Comments",
+    "noComments": "No comments yet",
+    "commentPlaceholder": "Ask a question, add context, or share your experience…",
+    "commentSubmit": "Post comment",
+    "commentSubmitting": "Posting…",
+    "commentLoginHint": "to join the discussion.",
+    "goSignIn": "Sign in",
+    "edited": "edited",
+    "editComment": "Edit comment",
+    "deleteComment": "Delete comment",
+    "saveComment": "Save comment",
+    "verificationTitle": "Verification records",
+    "verificationSubtitle": "Community results only count as evidence after platform confirmation.",
+    "verificationEmpty": "No verification records yet",
+    "verifyTitle": "Submit an independent verification",
+    "resultLabel": "Result",
+    "result": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "partial": "Partially passed"
+    },
+    "notesLabel": "Verification notes",
+    "notesPlaceholder": "Describe what you actually observed…",
+    "notesHint": "At least 10 characters",
+    "processLabel": "What you did",
+    "processPlaceholder": "Which steps did you follow to verify it",
+    "environmentLabel": "Environment / conditions",
+    "environmentPlaceholder": "OS version, region, prerequisites…",
+    "evidenceLabel": "Evidence link (optional)",
+    "submitVerification": "Submit verification",
+    "verificationSubmitting": "Submitting…",
+    "verificationExists": "You already submitted a verification for this solution; verification history cannot be overwritten.",
+    "verificationLoginHint": "to submit an independent verification.",
+    "verificationIneligible": "Solution authors and problem authors cannot verify this solution.",
+    "platformStatus": {
+      "submitted": "Awaiting platform review",
+      "confirmed": "Platform confirmed",
+      "rejected": "Rejected by platform"
+    },
+    "confirm": "Confirm valid",
+    "reject": "Reject",
+    "edit": "Edit",
+    "delete": "Delete solution",
+    "deleteConfirm": "Delete this solution? It will no longer be publicly visible.",
+    "deleting": "Deleting…",
+    "backToProblem": "Back to problem",
+    "notFoundTitle": "Solution not found",
+    "notFoundHint": "It may have been deleted or the link is incorrect.",
+    "createdAt": "Submitted {date}",
+    "updatedAt": "Updated {date}",
+    "validation": {
+      "titleLength": "Title must be 5–200 characters",
+      "bodyLength": "Body must be at least 10 characters",
+      "controlChars": "Content contains invalid control characters",
+      "stepsTooMany": "At most 20 steps",
+      "stepTooLong": "Each step must be at most 2000 characters"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "notFound": "The content does not exist or has been deleted",
+      "problemDeleted": "The problem has been deleted",
+      "solutionDeleted": "The solution has been deleted",
+      "commentDeleted": "The comment has been deleted",
+      "forbidden": "You do not have permission to do this",
+      "selfVote": "You cannot vote on your own solution",
+      "solutionAccepted": "Accepted solutions cannot be edited or deleted",
+      "solutionVerified": "Verified solutions cannot be edited",
+      "alreadyAccepted": "This problem already accepted another solution",
+      "problemSolved": "The problem is already solved",
+      "verificationSelf": "You cannot verify your own solution",
+      "verificationProblemAuthor": "Problem authors cannot verify solutions to their own problem",
+      "verificationExists": "You already submitted a verification for this solution",
+      "alreadyReviewed": "This verification has already been reviewed",
+      "conflict": "The content was modified by another request. Please refresh.",
+      "validation": "The submitted content is invalid"
+    },
+    "bookmark": "Save",
+    "bookmarked": "Saved",
+    "report": "Report",
+    "untitled": "Untitled solution"
+  },
+  "footer": {
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "copyright": "© {year} SOLVE ONE. All rights reserved."
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "language": "Language",
+    "theme": "Theme",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "forbidden": "You do not have permission to perform this action.",
+    "invalidPassword": "The current password is incorrect.",
+    "rateLimited": "Too many requests. Please wait a moment.",
+    "usernameTaken": "This username is already taken.",
+    "antiBot": "Human verification failed. Please try again."
+  },
+  "turnstile": {
+    "testMode": "Test mode: the real Turnstile challenge is skipped locally.",
+    "notConfigured": "Human verification is not configured on this environment.",
+    "loadFailed": "Human verification failed to load. Refresh the page or try another browser."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "The page may have been moved, deleted, or never existed.",
+    "backHome": "Back to home"
+  },
+  "profile": {
+    "title": "Profile",
+    "loadingProfile": "Loading profile",
+    "notFound": "This user does not exist or is unavailable.",
+    "role": {
+      "user": "Member",
+      "moderator": "Moderator",
+      "admin": "Administrator"
+    },
+    "status": {
+      "suspended": "Suspended"
+    },
+    "editProfile": "Edit profile",
+    "problems": "Problems",
+    "solutions": "Solutions",
+    "verifiedSolutions": "Verified solutions",
+    "verifications": "Verifications",
+    "contributions": "Contributions",
+    "contributionTrend": "Contribution trend (30 days)",
+    "noLocation": "No location",
+    "reputation": "reputation",
+    "privateSection": "This section is private.",
+    "contributionsPrivate": "Contribution history is private.",
+    "noProblems": "No public problems yet.",
+    "noSolutions": "No public solutions yet."
+  },
+  "contributions": {
+    "title": "Contributors",
+    "subtitle": "Real contributions recorded from platform activity.",
+    "pointsDisabled": "Point awards are disabled until product rules are confirmed. Contribution counts are still recorded.",
+    "empty": "No contributions yet.",
+    "eventsCount": "contributions",
+    "period": {
+      "all": "All time",
+      "30d": "Last 30 days"
+    },
+    "levels": {
+      "newcomer": "Newcomer",
+      "contributor": "Contributor",
+      "builder": "Builder",
+      "solver": "Solver",
+      "expert": "Expert",
+      "guardian": "Guardian"
+    },
+    "badges": {
+      "first_problem": "First problem",
+      "first_solution": "First solution",
+      "accepted": "Accepted solution",
+      "top_solver": "Top solver",
+      "verifier": "Verifier",
+      "communicator": "Communicator",
+      "governance": "Community guardian"
+    },
+    "events": {
+      "problemCreated": "Published a problem",
+      "solutionCreated": "Submitted a solution",
+      "solutionAccepted": "Solution accepted",
+      "verificationConfirmed": "Verification confirmed",
+      "commentValid": "Posted a comment",
+      "governanceAction": "Content governance"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, security and account.",
+    "tabs": {
+      "profile": "Profile",
+      "security": "Security",
+      "sessions": "Sessions",
+      "danger": "Danger zone"
+    },
+    "profile": {
+      "avatar": "Change photo",
+      "avatarHint": "JPEG, PNG or WebP, up to 2MB.",
+      "avatarUpdated": "Profile photo updated.",
+      "displayName": "Display name",
+      "username": "Username",
+      "usernameHint": "Letters, numbers and underscore. Changing it changes your profile URL.",
+      "bio": "Bio",
+      "location": "Location",
+      "locale": "Language",
+      "visibility": {
+        "bio": "Bio",
+        "location": "Location",
+        "contributions": "Contributions",
+        "problems": "Published problems",
+        "solutions": "Submitted solutions"
+      },
+      "saved": "Profile saved."
+    },
+    "security": {
+      "email": "Email",
+      "emailVerified": "Verified",
+      "emailUnverified": "Not verified",
+      "resend": "Resend",
+      "resendSent": "Verification email requested.",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "passwordChanged": "Password changed. Other devices have been signed out."
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "subtitle": "Revoke any device you do not recognize.",
+      "empty": "No active sessions.",
+      "current": "Current",
+      "revoke": "Revoke",
+      "expiresAt": "expires",
+      "unknownDevice": "Unknown device"
+    },
+    "danger": {
+      "title": "Delete account",
+      "subtitle": "Deletion is reviewed by administrators. Required audit and security records are retained.",
+      "pending": "A deletion request is pending review.",
+      "cancelRequest": "Cancel request",
+      "password": "Confirm with your password",
+      "reason": "Reason (optional)",
+      "request": "Request account deletion",
+      "alreadyPending": "A deletion request is already pending."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Updates from your problems, solutions and account.",
+    "markAll": "Mark all as read",
+    "all": "All",
+    "unreadOnly": "Unread",
+    "empty": "No notifications yet.",
+    "types": {
+      "problem_solution_created": "Someone submitted a solution to your problem",
+      "problem_comment_created": "Someone commented on your problem",
+      "comment_reply": "Someone replied to your comment",
+      "solution_comment_created": "Someone commented on your solution",
+      "solution_accepted": "Your solution was accepted",
+      "verification_passed": "Your solution received a confirmed verification",
+      "verification_failed": "A verification of your solution failed",
+      "content_moderated": "Moderation action on your content or account",
+      "report_resolved": "Your report was reviewed",
+      "security_alert": "Security alert"
+    }
+  },
+  "reports": {
+    "title": "Report content",
+    "subtitle": "Reports are reviewed by moderators. False reports may affect your account.",
+    "reason": "Reason",
+    "details": "Details",
+    "detailsPlaceholder": "Describe the issue (optional)",
+    "submit": "Submit report",
+    "submitting": "Submitting",
+    "success": "Report submitted. Thank you for helping keep the community safe.",
+    "alreadyReported": "You have already reported this content.",
+    "error": "Failed to submit the report.",
+    "loginRequired": "Please sign in to report content.",
+    "reasons": {
+      "spam": "Spam",
+      "abuse": "Abuse or harassment",
+      "misinformation": "Misinformation",
+      "off_topic": "Off topic",
+      "other": "Other"
+    }
+  },
+  "bookmarks": {
+    "title": "Bookmarks",
+    "subtitle": "Problems and solutions you saved for later.",
+    "tabs": {
+      "problems": "Problems",
+      "solutions": "Solutions"
+    },
+    "empty": "Nothing saved yet.",
+    "remove": "Remove bookmark"
+  },
+  "ai": {
+    "title": "AI assistant",
+    "subtitle": "Suggestions only. You decide what to publish.",
+    "notConfigured": "AI is not configured on this server. All problem and solution features still work.",
+    "improve": "Improve description",
+    "analyze": "Analyze problem",
+    "summarize": "Summarize solutions",
+    "translate": "Translate",
+    "similar": "Similar problems",
+    "similarSearch": "Search",
+    "similarHint": "Search the real database for existing problems before posting.",
+    "noSolutions": "No solutions have been submitted yet.",
+    "aiGenerated": "AI-assisted content",
+    "disclaimer": "AI output is advisory and does not represent platform verification or user opinion.",
+    "error": "AI request failed. Core features are unaffected.",
+    "machine": "Machine translation",
+    "originalPreserved": "The original text is preserved and remains authoritative.",
+    "assistTitle": "AI assistance",
+    "assist": {
+      "summary": "Summary",
+      "risks": "Risks",
+      "steps": "Improve steps"
+    }
+  },
+  "upload": {
+    "chooseImage": "Choose image",
+    "uploading": "Uploading",
+    "remove": "Remove image",
+    "tooLarge": "The image is too large.",
+    "unsupported": "Only JPEG, PNG or WebP images are supported.",
+    "failed": "Image upload failed.",
+    "optional": "optional",
+    "problemImage": "Problem image",
+    "evidenceImage": "Upload evidence"
+  },
+  "admin": {
+    "title": "Admin console",
+    "subtitle": "Platform operations, content governance and safety.",
+    "tabs": {
+      "overview": "Overview",
+      "users": "Users",
+      "content": "Content",
+      "reports": "Reports",
+      "categories": "Categories",
+      "tags": "Tags",
+      "deletion": "Deletion requests"
+    },
+    "overview": {
+      "users": "Users",
+      "problems": "Problems",
+      "solutions": "Solutions",
+      "solved": "Solved",
+      "verified": "Verified",
+      "today": "Today",
+      "pendingReports": "Pending reports",
+      "verifications": "Verification records",
+      "aiCalls": "AI calls",
+      "growth": "Growth (14 days)",
+      "trendNote": "Blue: new users. Amber: new problems.",
+      "breakdown": "Breakdown",
+      "suspended": "Suspended users"
+    },
+    "users": {
+      "search": "Search username, email or name",
+      "user": "User",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "suspend": "Suspend",
+      "restore": "Restore",
+      "suspendReason": "Reason for suspension",
+      "confirmRole": "Change role to {role}?",
+      "allRoles": "All roles",
+      "allStatuses": "All statuses",
+      "empty": "No users found."
+    },
+    "content": {
+      "type": {
+        "problem": "Problems",
+        "solution": "Solutions",
+        "comment": "Comments"
+      },
+      "state": {
+        "visible": "Visible",
+        "hidden": "Hidden"
+      },
+      "hide": "Hide",
+      "restore": "Restore",
+      "reason": "Reason (required)",
+      "reports": "reports",
+      "empty": "No content found."
+    },
+    "reports": {
+      "resolve": "Resolve",
+      "dismiss": "Dismiss",
+      "note": "Resolution note (optional)",
+      "empty": "No reports found."
+    },
+    "categories": {
+      "add": "Add category",
+      "slug": "slug",
+      "name": "name",
+      "usage": "used",
+      "active": "Active",
+      "inactive": "Disabled"
+    },
+    "tags": {
+      "add": "Add tag",
+      "source": "Merge source",
+      "target": "Merge target",
+      "merge": "Merge tags",
+      "mergeConfirm": "Merge the source tag into the target and reassign all linked problems?",
+      "empty": "No tags found."
+    },
+    "deletion": {
+      "complete": "Complete deletion",
+      "note": "Processing note (optional)",
+      "empty": "No pending deletion requests."
+    },
+    "saved": "Saved.",
+    "actions": "Actions"
+  }
+}

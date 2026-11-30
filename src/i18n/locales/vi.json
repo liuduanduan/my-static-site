@@ -1,0 +1,719 @@
+{
+  "app": {
+    "name": "SOLVE ONE",
+    "tagline": "Every Problem Deserves A Solution",
+    "description": "Nền tảng giải quyết vấn đề toàn cầu"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "discover": "Khám phá",
+    "problems": "Vấn đề",
+    "solutions": "Giải pháp",
+    "contributors": "Người đóng góp",
+    "about": "Giới thiệu",
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất",
+    "myProblems": "Câu hỏi của tôi",
+    "notifications": "Thông báo",
+    "admin": "Quản trị",
+    "bookmarks": "Đã lưu"
+  },
+  "actions": {
+    "askQuestion": "Đặt câu hỏi",
+    "submitSolution": "Gửi giải pháp",
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Tìm kiếm vấn đề, giải pháp hoặc thẻ…",
+    "viewAll": "Xem tất cả",
+    "loadMore": "Xem thêm",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "save": "Lưu",
+    "submit": "Gửi",
+    "back": "Quay lại"
+  },
+  "auth": {
+    "signInTitle": "Chào mừng trở lại",
+    "signInSubtitle": "Đăng nhập để đăng vấn đề, quản lý câu hỏi và cộng tác toàn cầu",
+    "signUpTitle": "Tạo tài khoản",
+    "signUpSubtitle": "Tham gia SOLVE ONE để mọi vấn đề đều có câu trả lời",
+    "identifier": "Email hoặc tên người dùng",
+    "identifierPlaceholder": "name{'@'}example.com hoặc tên người dùng",
+    "email": "Email",
+    "emailPlaceholder": "name{'@'}example.com",
+    "username": "Tên người dùng",
+    "usernameHint": "3–32 ký tự chữ, số hoặc gạch dưới",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 12 ký tự, gồm chữ và số",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "signIn": "Đăng nhập",
+    "signingIn": "Đang đăng nhập…",
+    "signUp": "Đăng ký",
+    "signingUp": "Đang tạo tài khoản…",
+    "noAccount": "Chưa có tài khoản?",
+    "hasAccount": "Đã có tài khoản?",
+    "goRegister": "Đăng ký ngay",
+    "goSignIn": "Đăng nhập",
+    "backHome": "Về trang chủ",
+    "loginRequiredHint": "Vui lòng đăng nhập. Bạn sẽ được quay lại trang vừa truy cập.",
+    "registerSuccessTitle": "Đăng ký thành công",
+    "registerSuccessBody": "Tài khoản đã được tạo và bạn đã được đăng nhập tự động.",
+    "verificationEmailSent": "Email xác minh đã được gửi. Vui lòng kiểm tra hộp thư.",
+    "verificationEmailUnavailable": "Môi trường này chưa cấu hình dịch vụ email nên chưa gửi email xác minh. Tài khoản vẫn sử dụng được.",
+    "continue": "Bắt đầu",
+    "validation": {
+      "identifierRequired": "Vui lòng nhập email hoặc tên người dùng",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Địa chỉ email không hợp lệ",
+      "usernameRequired": "Vui lòng nhập tên người dùng",
+      "usernameInvalid": "Tên người dùng phải gồm 3–32 ký tự chữ, số hoặc gạch dưới",
+      "passwordRequired": "Vui lòng nhập mật khẩu",
+      "passwordTooShort": "Mật khẩu phải có ít nhất 12 ký tự",
+      "passwordTooLong": "Mật khẩu không được vượt quá 128 ký tự",
+      "passwordWeak": "Mật khẩu phải có cả chữ và số",
+      "confirmRequired": "Vui lòng nhập lại mật khẩu",
+      "passwordMismatch": "Mật khẩu nhập lại không khớp"
+    },
+    "errors": {
+      "network": "Lỗi mạng. Vui lòng kiểm tra kết nối và thử lại",
+      "invalidCredentials": "Email/tên người dùng hoặc mật khẩu không đúng",
+      "accountExists": "Tên người dùng hoặc email này đã được đăng ký",
+      "rateLimited": "Quá nhiều lần thử. Vui lòng thử lại sau",
+      "antiBot": "Xác minh chống bot thất bại. Vui lòng thử lại",
+      "validation": "Vui lòng kiểm tra các trường đã nhập",
+      "generic": "Thao tác thất bại, vui lòng thử lại sau"
+    },
+    "forgotPassword": "Quên mật khẩu?",
+    "forgotTitle": "Đặt lại mật khẩu",
+    "forgotSubtitle": "Nhập email của bạn. Nếu tài khoản tồn tại, chúng tôi sẽ gửi liên kết đặt lại.",
+    "forgotSubmit": "Gửi liên kết đặt lại",
+    "forgotSent": "Nếu tài khoản tồn tại, liên kết đặt lại đã được gửi. Hãy kiểm tra hộp thư.",
+    "emailNotConfigured": "Máy chủ này chưa cấu hình dịch vụ email nên không thể gửi thư.",
+    "resetTitle": "Chọn mật khẩu mới",
+    "resetSubtitle": "Mật khẩu mới phải đáp ứng yêu cầu bảo mật của nền tảng.",
+    "resetSubmit": "Cập nhật mật khẩu",
+    "resetSuccess": "Đã cập nhật mật khẩu. Bạn có thể đăng nhập.",
+    "resetInvalid": "Liên kết đặt lại không hợp lệ hoặc đã hết hạn.",
+    "newPassword": "Mật khẩu mới",
+    "confirmNewPassword": "Xác nhận mật khẩu mới",
+    "verifyTitle": "Xác minh email",
+    "verifySubtitle": "Xác minh email bảo vệ tài khoản và hỗ trợ khôi phục.",
+    "verifySuccess": "Xác minh email thành công.",
+    "verifyFailed": "Xác minh thất bại hoặc liên kết đã hết hạn.",
+    "resendSubmit": "Gửi lại email xác minh",
+    "resendSuccess": "Nếu tài khoản tồn tại, email xác minh đã được gửi.",
+    "backToLogin": "Quay lại đăng nhập"
+  },
+  "home": {
+    "heroBadge": "Hợp tác toàn cầu · Kiểm chứng thực tế",
+    "heroTitle": "Every Problem Deserves A Solution",
+    "heroSubtitle": "Kết nối trí tuệ toàn cầu, kiểm chứng điều hiệu quả và lưu giữ tri thức. SOLVE ONE giúp mọi người tìm ra giải pháp thực sự hiệu quả.",
+    "heroCtaPrimary": "Đặt câu hỏi",
+    "heroCtaSecondary": "Xem vấn đề",
+    "stats": {
+      "problems": "Vấn đề đã giải quyết",
+      "contributors": "Người đóng góp tích cực",
+      "solutions": "Giải pháp đã kiểm chứng",
+      "countries": "Quốc gia"
+    },
+    "sections": {
+      "trending": {
+        "title": "Vấn đề nổi bật",
+        "subtitle": "Cộng đồng đang thảo luận",
+        "empty": "Chưa có vấn đề nổi bật"
+      },
+      "unresolved": {
+        "title": "Đang chờ giải quyết",
+        "subtitle": "Kinh nghiệm của bạn có thể là câu trả lời",
+        "empty": "Tất cả vấn đề đã được giải quyết 🎉"
+      },
+      "latestSolutions": {
+        "title": "Giải pháp mới nhất",
+        "subtitle": "Câu trả lời vừa được chia sẻ",
+        "empty": "Chưa có giải pháp"
+      },
+      "topContributors": {
+        "title": "Ngôi sao tuần này",
+        "subtitle": "Cảm ơn những người lan tỏa tri thức",
+        "empty": "Chưa có người đóng góp"
+      }
+    },
+    "howItWorks": {
+      "title": "SOLVE ONE hoạt động thế nào",
+      "steps": {
+        "1": {
+          "title": "Đặt câu hỏi",
+          "desc": "Mô tả rõ ràng vấn đề của bạn"
+        },
+        "2": {
+          "title": "Hợp tác",
+          "desc": "Người đóng góp toàn cầu đề xuất giải pháp"
+        },
+        "3": {
+          "title": "Kiểm chứng",
+          "desc": "Thử nghiệm và xác nhận hiệu quả"
+        },
+        "4": {
+          "title": "Lưu giữ",
+          "desc": "Giải pháp đã kiểm chứng trở thành tri thức"
+        }
+      }
+    }
+  },
+  "problem": {
+    "status": {
+      "open": "Mở",
+      "in_progress": "Đang xử lý",
+      "solved": "Đã giải quyết",
+      "unresolved": "Chưa giải quyết"
+    },
+    "fields": {
+      "title": "Tiêu đề",
+      "description": "Mô tả",
+      "category": "Danh mục",
+      "tags": "Thẻ"
+    }
+  },
+  "problems": {
+    "listTitle": "Bảng vấn đề",
+    "listSubtitle": "Khám phá vấn đề từ khắp thế giới và chia sẻ kinh nghiệm của bạn",
+    "searchPlaceholder": "Tìm tiêu đề, nội dung hoặc thẻ",
+    "allCategories": "Tất cả danh mục",
+    "allStatuses": "Tất cả trạng thái",
+    "allTags": "Tất cả thẻ",
+    "sortLatest": "Mới nhất",
+    "sortPopular": "Phổ biến",
+    "clearFilters": "Xóa bộ lọc",
+    "empty": "Chưa có vấn đề nào",
+    "emptyHint": "Hãy là người đầu tiên đặt câu hỏi",
+    "resultCount": "{count} vấn đề",
+    "pageInfo": "Trang {page} / {total}",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "ask": "Đặt câu hỏi",
+    "createTitle": "Đặt vấn đề mới",
+    "createSubtitle": "Mô tả rõ khó khăn của bạn để cộng đồng toàn cầu giúp đỡ",
+    "editTitle": "Chỉnh sửa vấn đề",
+    "editSubtitle": "Cập nhật tiêu đề, mô tả, danh mục, thẻ và trạng thái",
+    "titleLabel": "Tiêu đề",
+    "titleHint": "5–300 ký tự",
+    "contentLabel": "Mô tả",
+    "contentHint": "Ít nhất 10 ký tự. Hãy nêu bối cảnh, những gì bạn đã thử và kết quả mong muốn.",
+    "categoryLabel": "Danh mục",
+    "categoryPlaceholder": "Chọn danh mục",
+    "tagsLabel": "Thẻ",
+    "tagsHint": "Tối đa 5 thẻ",
+    "languageLabel": "Ngôn ngữ gốc",
+    "statusLabel": "Trạng thái",
+    "publish": "Đăng",
+    "save": "Lưu thay đổi",
+    "deleting": "Đang xóa…",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa vấn đề này? Vấn đề sẽ không còn hiển thị công khai.",
+    "edit": "Chỉnh sửa",
+    "backToList": "Quay lại bảng vấn đề",
+    "myTitle": "Câu hỏi của tôi",
+    "mySubtitle": "Quản lý tất cả vấn đề bạn đã đăng",
+    "myEmpty": "Bạn chưa đăng vấn đề nào",
+    "views": "{count} lượt xem",
+    "solutionCount": "{count} giải pháp",
+    "commentCount": "{count} bình luận",
+    "voteCount": "{count} lượt thích",
+    "createdAt": "Đăng {date}",
+    "updatedAt": "Cập nhật {date}",
+    "statusSection": "Trạng thái vấn đề",
+    "statusUpdate": "Cập nhật trạng thái",
+    "loginRequired": "Cần đăng nhập",
+    "loginRequiredHint": "Bạn cần tài khoản để đăng và quản lý vấn đề.",
+    "goSignIn": "Đi đến đăng nhập",
+    "notFoundTitle": "Không tìm thấy vấn đề",
+    "notFoundHint": "Vấn đề có thể đã bị xóa hoặc liên kết không đúng.",
+    "forbiddenTitle": "Không có quyền truy cập",
+    "forbiddenHint": "Chỉ tác giả hoặc quản trị viên mới có thể thực hiện.",
+    "deletedNotice": "Vấn đề đã bị xóa mềm và chỉ tác giả cùng quản trị viên có thể xem.",
+    "validation": {
+      "titleLength": "Tiêu đề phải từ 5 đến 300 ký tự",
+      "contentLength": "Mô tả phải có ít nhất 10 ký tự",
+      "categoryRequired": "Vui lòng chọn danh mục",
+      "tooManyTags": "Chỉ được chọn tối đa 5 thẻ",
+      "controlChars": "Nội dung chứa ký tự điều khiển không hợp lệ"
+    },
+    "errors": {
+      "generic": "Thao tác thất bại, vui lòng thử lại sau",
+      "notFound": "Vấn đề không tồn tại hoặc đã bị xóa",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này",
+      "conflict": "Nội dung đã được thay đổi bởi yêu cầu khác, vui lòng tải lại",
+      "invalidCategory": "Danh mục không tồn tại hoặc đã ngừng hoạt động",
+      "invalidTags": "Có thẻ không hợp lệ",
+      "invalidTransition": "Không cho phép chuyển trạng thái này",
+      "solvedRequiresAccepted": "Cần chấp nhận một giải pháp trước khi đánh dấu đã giải quyết",
+      "verificationRequired": "Giải pháp được chấp nhận cần có xác minh đạt do nền tảng xác nhận trước khi đánh dấu đã giải quyết"
+    },
+    "commentsTitle": "Thảo luận",
+    "commentsEmpty": "Chưa có bình luận. Hãy bắt đầu thảo luận.",
+    "commentPlaceholder": "Chia sẻ suy nghĩ của bạn về vấn đề này…",
+    "commentSubmit": "Đăng bình luận",
+    "commentLogin": "Đăng nhập để tham gia thảo luận.",
+    "reply": "Trả lời",
+    "replyingTo": "Đang trả lời {name}",
+    "report": "Báo cáo",
+    "bookmark": "Lưu",
+    "bookmarked": "Đã lưu",
+    "loadFailed": "Không tải được vấn đề."
+  },
+  "solution": {
+    "status": {
+      "proposed": "Đã đề xuất",
+      "testing": "Đang kiểm chứng",
+      "verified": "Đã kiểm chứng",
+      "failed": "Không thành công"
+    }
+  },
+  "solutions": {
+    "sectionTitle": "Giải pháp",
+    "empty": "Chưa có giải pháp nào",
+    "emptyHint": "Hãy là người đầu tiên chia sẻ",
+    "submit": "Gửi giải pháp",
+    "submitting": "Đang gửi…",
+    "submitTitle": "Gửi giải pháp",
+    "submitSubtitle": "Trình bày cách làm, các bước và điều kiện áp dụng để người hỏi thực sự giải quyết được vấn đề",
+    "editTitle": "Sửa giải pháp",
+    "editSubtitle": "Ngôn ngữ gốc và lịch sử được giữ nguyên",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "titleLabel": "Tiêu đề giải pháp",
+    "titlePlaceholder": "Tóm tắt giải pháp trong một câu",
+    "titleHint": "5–200 ký tự",
+    "bodyLabel": "Nội dung giải pháp",
+    "bodyPlaceholder": "Mô tả chi tiết giải pháp, nguyên lý và lưu ý…",
+    "bodyHint": "Ít nhất 10 ký tự",
+    "stepsLabel": "Các bước",
+    "stepsPlaceholder": "Mỗi dòng một bước, ví dụ:\n1. Mở cài đặt\n2. Sửa cấu hình",
+    "stepsHint": "Mỗi dòng một bước, tối đa 20 bước",
+    "stepsTitle": "Các bước",
+    "stepCount": "{count} bước",
+    "languageLabel": "Ngôn ngữ gốc",
+    "sortLatest": "Mới nhất",
+    "sortVotes": "Bình chọn",
+    "accepted": "Đã chấp nhận",
+    "accept": "Chấp nhận giải pháp này",
+    "acceptConfirm": "Chấp nhận giải pháp này? Vấn đề chuyển sang đang thực hiện; chỉ xác minh đạt được nền tảng xác nhận mới có thể đánh dấu đã giải quyết.",
+    "accepting": "Đang chấp nhận…",
+    "voteUp": "Đồng ý",
+    "voteDown": "Phản đối",
+    "openDiscussion": "Thảo luận & xác minh",
+    "comments": "Bình luận",
+    "noComments": "Chưa có bình luận",
+    "commentPlaceholder": "Đặt câu hỏi, bổ sung hoặc chia sẻ trải nghiệm…",
+    "commentSubmit": "Gửi bình luận",
+    "commentSubmitting": "Đang gửi…",
+    "commentLoginHint": "để tham gia thảo luận.",
+    "goSignIn": "Đăng nhập",
+    "edited": "đã chỉnh sửa",
+    "editComment": "Sửa bình luận",
+    "deleteComment": "Xóa bình luận",
+    "saveComment": "Lưu bình luận",
+    "verificationTitle": "Hồ sơ xác minh",
+    "verificationSubtitle": "Kết quả do người dùng gửi chỉ được dùng làm căn cứ sau khi nền tảng xác nhận.",
+    "verificationEmpty": "Chưa có hồ sơ xác minh",
+    "verifyTitle": "Gửi xác minh độc lập",
+    "resultLabel": "Kết quả",
+    "result": {
+      "passed": "Thành công",
+      "failed": "Thất bại",
+      "partial": "Thành công một phần"
+    },
+    "notesLabel": "Mô tả xác minh",
+    "notesPlaceholder": "Mô tả điều bạn thực sự quan sát được…",
+    "notesHint": "Ít nhất 10 ký tự",
+    "processLabel": "Quá trình thực tế",
+    "processPlaceholder": "Bạn đã làm theo những bước nào",
+    "environmentLabel": "Môi trường / điều kiện áp dụng",
+    "environmentPlaceholder": "Phiên bản hệ điều hành, khu vực, điều kiện tiên quyết…",
+    "evidenceLabel": "Liên kết bằng chứng (tùy chọn)",
+    "submitVerification": "Gửi xác minh",
+    "verificationSubmitting": "Đang gửi…",
+    "verificationExists": "Bạn đã gửi xác minh cho giải pháp này; lịch sử xác minh không thể ghi đè.",
+    "verificationLoginHint": "để gửi xác minh độc lập.",
+    "verificationIneligible": "Tác giả giải pháp và tác giả vấn đề không thể xác minh giải pháp này.",
+    "platformStatus": {
+      "submitted": "Chờ nền tảng xác nhận",
+      "confirmed": "Nền tảng đã xác nhận",
+      "rejected": "Nền tảng đã từ chối"
+    },
+    "confirm": "Xác nhận hợp lệ",
+    "reject": "Từ chối",
+    "edit": "Sửa",
+    "delete": "Xóa giải pháp",
+    "deleteConfirm": "Xóa giải pháp này? Nó sẽ không còn hiển thị công khai.",
+    "deleting": "Đang xóa…",
+    "backToProblem": "Quay lại vấn đề",
+    "notFoundTitle": "Không tìm thấy giải pháp",
+    "notFoundHint": "Có thể đã bị xóa hoặc liên kết không đúng.",
+    "createdAt": "Gửi ngày {date}",
+    "updatedAt": "Cập nhật {date}",
+    "validation": {
+      "titleLength": "Tiêu đề phải từ 5–200 ký tự",
+      "bodyLength": "Nội dung phải có ít nhất 10 ký tự",
+      "controlChars": "Nội dung chứa ký tự điều khiển không hợp lệ",
+      "stepsTooMany": "Tối đa 20 bước",
+      "stepTooLong": "Mỗi bước tối đa 2000 ký tự"
+    },
+    "errors": {
+      "generic": "Thao tác thất bại, vui lòng thử lại sau",
+      "notFound": "Nội dung không tồn tại hoặc đã bị xóa",
+      "problemDeleted": "Vấn đề đã bị xóa",
+      "solutionDeleted": "Giải pháp đã bị xóa",
+      "commentDeleted": "Bình luận đã bị xóa",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này",
+      "selfVote": "Không thể bình chọn cho giải pháp của chính mình",
+      "solutionAccepted": "Giải pháp đã được chấp nhận không thể sửa hoặc xóa",
+      "solutionVerified": "Giải pháp đã xác minh không thể sửa",
+      "alreadyAccepted": "Vấn đề đã chấp nhận giải pháp khác",
+      "problemSolved": "Vấn đề đã được giải quyết",
+      "verificationSelf": "Không thể xác minh giải pháp của chính mình",
+      "verificationProblemAuthor": "Tác giả vấn đề không thể xác minh giải pháp thuộc vấn đề của mình",
+      "verificationExists": "Bạn đã gửi xác minh cho giải pháp này",
+      "alreadyReviewed": "Hồ sơ xác minh này đã được duyệt",
+      "conflict": "Nội dung đã bị thay đổi bởi yêu cầu khác. Vui lòng tải lại.",
+      "validation": "Nội dung gửi không hợp lệ"
+    },
+    "bookmark": "Lưu",
+    "bookmarked": "Đã lưu",
+    "report": "Báo cáo",
+    "untitled": "Giải pháp chưa đặt tên"
+  },
+  "footer": {
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "contact": "Liên hệ",
+    "copyright": "© {year} SOLVE ONE. Bảo lưu mọi quyền."
+  },
+  "common": {
+    "loading": "Đang tải…",
+    "error": "Có lỗi xảy ra",
+    "retry": "Thử lại",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "save": "Lưu"
+  },
+  "errors": {
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+    "invalidPassword": "Mật khẩu hiện tại không đúng.",
+    "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát.",
+    "usernameTaken": "Tên người dùng này đã được sử dụng.",
+    "antiBot": "Xác minh con người thất bại. Vui lòng thử lại."
+  },
+  "turnstile": {
+    "testMode": "Chế độ thử nghiệm: bỏ qua thử thách Turnstile thật khi chạy cục bộ.",
+    "notConfigured": "Môi trường này chưa cấu hình xác minh con người.",
+    "loadFailed": "Không tải được xác minh con người. Hãy tải lại trang hoặc dùng trình duyệt khác."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "subtitle": "Trang có thể đã bị di chuyển, xóa hoặc chưa từng tồn tại.",
+    "backHome": "Về trang chủ"
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "loadingProfile": "Đang tải hồ sơ",
+    "notFound": "Người dùng này không tồn tại hoặc không khả dụng.",
+    "role": {
+      "user": "Thành viên",
+      "moderator": "Kiểm duyệt viên",
+      "admin": "Quản trị viên"
+    },
+    "status": {
+      "suspended": "Tạm ngưng"
+    },
+    "editProfile": "Chỉnh sửa hồ sơ",
+    "problems": "Vấn đề",
+    "solutions": "Giải pháp",
+    "verifiedSolutions": "Giải pháp đã xác minh",
+    "verifications": "Xác minh",
+    "contributions": "Đóng góp",
+    "contributionTrend": "Xu hướng đóng góp 30 ngày",
+    "noLocation": "Chưa có khu vực",
+    "reputation": "uy tín",
+    "privateSection": "Phần này không công khai.",
+    "contributionsPrivate": "Lịch sử đóng góp không công khai.",
+    "noProblems": "Chưa có vấn đề công khai.",
+    "noSolutions": "Chưa có giải pháp công khai."
+  },
+  "contributions": {
+    "title": "Bảng đóng góp",
+    "subtitle": "Đóng góp thực tế được ghi nhận từ hoạt động nền tảng.",
+    "pointsDisabled": "Điểm thưởng chưa bật cho đến khi quy tắc sản phẩm được xác nhận. Số lần đóng góp vẫn được ghi nhận.",
+    "empty": "Chưa có đóng góp.",
+    "eventsCount": "lượt đóng góp",
+    "period": {
+      "all": "Tất cả",
+      "30d": "30 ngày qua"
+    },
+    "levels": {
+      "newcomer": "Thành viên mới",
+      "contributor": "Người đóng góp",
+      "builder": "Người xây dựng",
+      "solver": "Người giải quyết",
+      "expert": "Chuyên gia",
+      "guardian": "Người bảo vệ"
+    },
+    "badges": {
+      "first_problem": "Vấn đề đầu tiên",
+      "first_solution": "Giải pháp đầu tiên",
+      "accepted": "Giải pháp được chấp nhận",
+      "top_solver": "Chuyên gia hàng đầu",
+      "verifier": "Người xác minh",
+      "communicator": "Người giao tiếp",
+      "governance": "Người bảo vệ cộng đồng"
+    },
+    "events": {
+      "problemCreated": "Đã đăng vấn đề",
+      "solutionCreated": "Đã gửi giải pháp",
+      "solutionAccepted": "Giải pháp được chấp nhận",
+      "verificationConfirmed": "Xác minh được xác nhận",
+      "commentValid": "Đã bình luận",
+      "governanceAction": "Quản trị nội dung"
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "subtitle": "Quản lý hồ sơ, bảo mật và tài khoản.",
+    "tabs": {
+      "profile": "Hồ sơ",
+      "security": "Bảo mật",
+      "sessions": "Phiên đăng nhập",
+      "danger": "Vùng nguy hiểm"
+    },
+    "profile": {
+      "avatar": "Đổi ảnh",
+      "avatarHint": "JPEG, PNG hoặc WebP, tối đa 2MB.",
+      "avatarUpdated": "Đã cập nhật ảnh hồ sơ.",
+      "displayName": "Tên hiển thị",
+      "username": "Tên người dùng",
+      "usernameHint": "Chữ cái, số và dấu gạch dưới. Thay đổi sẽ đổi URL hồ sơ.",
+      "bio": "Giới thiệu",
+      "location": "Khu vực",
+      "locale": "Ngôn ngữ",
+      "visibility": {
+        "bio": "Giới thiệu",
+        "location": "Khu vực",
+        "contributions": "Đóng góp",
+        "problems": "Vấn đề đã đăng",
+        "solutions": "Giải pháp đã gửi"
+      },
+      "saved": "Đã lưu hồ sơ."
+    },
+    "security": {
+      "email": "Email",
+      "emailVerified": "Đã xác minh",
+      "emailUnverified": "Chưa xác minh",
+      "resend": "Gửi lại",
+      "resendSent": "Đã yêu cầu email xác minh.",
+      "changePassword": "Đổi mật khẩu",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "passwordChanged": "Đã đổi mật khẩu. Các thiết bị khác đã đăng xuất."
+    },
+    "sessions": {
+      "title": "Phiên đang hoạt động",
+      "subtitle": "Thu hồi bất kỳ thiết bị bạn không nhận ra.",
+      "empty": "Không có phiên hoạt động.",
+      "current": "Hiện tại",
+      "revoke": "Thu hồi",
+      "expiresAt": "hết hạn",
+      "unknownDevice": "Thiết bị không xác định"
+    },
+    "danger": {
+      "title": "Xóa tài khoản",
+      "subtitle": "Việc xóa sẽ được quản trị viên xem xét. Hồ sơ kiểm toán và bảo mật cần thiết được giữ lại.",
+      "pending": "Yêu cầu xóa đang chờ xem xét.",
+      "cancelRequest": "Hủy yêu cầu",
+      "password": "Xác nhận bằng mật khẩu",
+      "reason": "Lý do (không bắt buộc)",
+      "request": "Yêu cầu xóa tài khoản",
+      "alreadyPending": "Đã có yêu cầu xóa đang chờ."
+    }
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "subtitle": "Cập nhật về vấn đề, giải pháp và tài khoản của bạn.",
+    "markAll": "Đánh dấu tất cả đã đọc",
+    "all": "Tất cả",
+    "unreadOnly": "Chưa đọc",
+    "empty": "Chưa có thông báo.",
+    "types": {
+      "problem_solution_created": "Ai đó đã gửi giải pháp cho vấn đề của bạn",
+      "problem_comment_created": "Ai đó đã bình luận về vấn đề của bạn",
+      "comment_reply": "Ai đó đã trả lời bình luận của bạn",
+      "solution_comment_created": "Ai đó đã bình luận về giải pháp của bạn",
+      "solution_accepted": "Giải pháp của bạn đã được chấp nhận",
+      "verification_passed": "Giải pháp của bạn đã được xác minh",
+      "verification_failed": "Xác minh giải pháp của bạn thất bại",
+      "content_moderated": "Hành động kiểm duyệt đối với nội dung hoặc tài khoản của bạn",
+      "report_resolved": "Báo cáo của bạn đã được xử lý",
+      "security_alert": "Cảnh báo bảo mật"
+    }
+  },
+  "reports": {
+    "title": "Báo cáo nội dung",
+    "subtitle": "Báo cáo được kiểm duyệt viên xem xét. Báo cáo sai có thể ảnh hưởng tài khoản.",
+    "reason": "Lý do",
+    "details": "Chi tiết",
+    "detailsPlaceholder": "Mô tả vấn đề (không bắt buộc)",
+    "submit": "Gửi báo cáo",
+    "submitting": "Đang gửi",
+    "success": "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
+    "alreadyReported": "Bạn đã báo cáo nội dung này.",
+    "error": "Gửi báo cáo thất bại.",
+    "loginRequired": "Vui lòng đăng nhập để báo cáo.",
+    "reasons": {
+      "spam": "Spam",
+      "abuse": "Lạm dụng hoặc quấy rối",
+      "misinformation": "Thông tin sai lệch",
+      "off_topic": "Lạc đề",
+      "other": "Khác"
+    }
+  },
+  "bookmarks": {
+    "title": "Đã lưu",
+    "subtitle": "Các vấn đề và giải pháp bạn đã lưu.",
+    "tabs": {
+      "problems": "Vấn đề",
+      "solutions": "Giải pháp"
+    },
+    "empty": "Chưa lưu gì.",
+    "remove": "Bỏ lưu"
+  },
+  "ai": {
+    "title": "Trợ lý AI",
+    "subtitle": "Chỉ là gợi ý. Bạn quyết định nội dung đăng.",
+    "notConfigured": "Máy chủ này chưa cấu hình AI. Các tính năng vấn đề và giải pháp vẫn hoạt động.",
+    "improve": "Cải thiện mô tả",
+    "analyze": "Phân tích vấn đề",
+    "summarize": "Tóm tắt giải pháp",
+    "translate": "Dịch",
+    "similar": "Vấn đề tương tự",
+    "similarSearch": "Tìm",
+    "similarHint": "Tìm trong cơ sở dữ liệu thật trước khi đăng.",
+    "noSolutions": "Chưa có giải pháp nào.",
+    "aiGenerated": "Nội dung có hỗ trợ AI",
+    "disclaimer": "Kết quả AI chỉ để tham khảo, không đại diện cho xác minh nền tảng hay ý kiến người dùng.",
+    "error": "Yêu cầu AI thất bại. Các tính năng chính không bị ảnh hưởng.",
+    "machine": "Bản dịch máy",
+    "originalPreserved": "Văn bản gốc được giữ nguyên và là bản chính.",
+    "assistTitle": "Hỗ trợ AI",
+    "assist": {
+      "summary": "Tóm tắt",
+      "risks": "Rủi ro",
+      "steps": "Cải thiện các bước"
+    }
+  },
+  "upload": {
+    "chooseImage": "Chọn ảnh",
+    "uploading": "Đang tải lên",
+    "remove": "Xóa ảnh",
+    "tooLarge": "Ảnh quá lớn.",
+    "unsupported": "Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP.",
+    "failed": "Tải ảnh thất bại.",
+    "optional": "không bắt buộc",
+    "problemImage": "Ảnh cho vấn đề",
+    "evidenceImage": "Tải ảnh bằng chứng"
+  },
+  "admin": {
+    "title": "Bảng quản trị",
+    "subtitle": "Vận hành nền tảng, quản trị nội dung và an toàn.",
+    "tabs": {
+      "overview": "Tổng quan",
+      "users": "Người dùng",
+      "content": "Nội dung",
+      "reports": "Báo cáo",
+      "categories": "Danh mục",
+      "tags": "Thẻ",
+      "deletion": "Yêu cầu xóa"
+    },
+    "overview": {
+      "users": "Người dùng",
+      "problems": "Vấn đề",
+      "solutions": "Giải pháp",
+      "solved": "Đã giải quyết",
+      "verified": "Đã xác minh",
+      "today": "Hôm nay",
+      "pendingReports": "Báo cáo chờ xử lý",
+      "verifications": "Hồ sơ xác minh",
+      "aiCalls": "Lượt gọi AI",
+      "growth": "Tăng trưởng (14 ngày)",
+      "trendNote": "Xanh: người dùng mới. Vàng: vấn đề mới.",
+      "breakdown": "Chi tiết",
+      "suspended": "Tài khoản bị tạm ngưng"
+    },
+    "users": {
+      "search": "Tìm tên, email hoặc tên hiển thị",
+      "user": "Người dùng",
+      "role": "Vai trò",
+      "status": "Trạng thái",
+      "joined": "Ngày tham gia",
+      "suspend": "Tạm ngưng",
+      "restore": "Khôi phục",
+      "suspendReason": "Lý do tạm ngưng",
+      "confirmRole": "Đổi vai trò thành {role}?",
+      "allRoles": "Tất cả vai trò",
+      "allStatuses": "Tất cả trạng thái",
+      "empty": "Không tìm thấy người dùng."
+    },
+    "content": {
+      "type": {
+        "problem": "Vấn đề",
+        "solution": "Giải pháp",
+        "comment": "Bình luận"
+      },
+      "state": {
+        "visible": "Hiển thị",
+        "hidden": "Đã ẩn"
+      },
+      "hide": "Ẩn",
+      "restore": "Khôi phục",
+      "reason": "Lý do (bắt buộc)",
+      "reports": "báo cáo",
+      "empty": "Không có nội dung."
+    },
+    "reports": {
+      "resolve": "Xử lý",
+      "dismiss": "Bỏ qua",
+      "note": "Ghi chú xử lý (không bắt buộc)",
+      "empty": "Không có báo cáo."
+    },
+    "categories": {
+      "add": "Thêm danh mục",
+      "slug": "slug",
+      "name": "tên",
+      "usage": "đã dùng",
+      "active": "Hoạt động",
+      "inactive": "Đã tắt"
+    },
+    "tags": {
+      "add": "Thêm thẻ",
+      "source": "Nguồn hợp nhất",
+      "target": "Đích hợp nhất",
+      "merge": "Hợp nhất thẻ",
+      "mergeConfirm": "Hợp nhất thẻ nguồn vào thẻ đích và chuyển tất cả vấn đề liên quan?",
+      "empty": "Không có thẻ."
+    },
+    "deletion": {
+      "complete": "Hoàn tất xóa",
+      "note": "Ghi chú xử lý (không bắt buộc)",
+      "empty": "Không có yêu cầu xóa chờ xử lý."
+    },
+    "saved": "Đã lưu.",
+    "actions": "Thao tác"
+  }
+}
