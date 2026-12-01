@@ -6,7 +6,7 @@ import {
 } from '../db/schema'
 import type { Env } from '../types/env'
 import { audit } from '../utils/audit'
-import { hashPassword, verifyPassword } from '../auth/password'
+import { hashPassword, verifyPassword, passwordPepper } from '../auth/password'
 import { revokeAllUserSessions } from '../auth/session'
 import {
   getContributionSummary, getContributionTrend, type ContributionSummary,
@@ -251,12 +251,12 @@ export async function changePassword(
   input: { current_password: string; new_password: string },
   currentSessionId: string,
 ) {
-  const valid = await verifyPassword(input.current_password, actor.passwordHash, env.PASSWORD_PEPPER)
+  const valid = await verifyPassword(input.current_password, actor.passwordHash, passwordPepper(env))
   if (!valid) {
     throw new ProfileServiceError(403, 'INVALID_PASSWORD', 'Current password is incorrect')
   }
   const db = createDb(env)
-  const passwordHash = await hashPassword(input.new_password, env.PASSWORD_PEPPER)
+  const passwordHash = await hashPassword(input.new_password, passwordPepper(env))
   await db.update(users).set({
     passwordHash,
     updatedAt: new Date().toISOString(),
@@ -279,7 +279,7 @@ export async function requestAccountDeletion(
   actor: User,
   input: AccountDeletionInput,
 ) {
-  const valid = await verifyPassword(input.password, actor.passwordHash, env.PASSWORD_PEPPER)
+  const valid = await verifyPassword(input.password, actor.passwordHash, passwordPepper(env))
   if (!valid) {
     throw new ProfileServiceError(403, 'INVALID_PASSWORD', 'Password is incorrect')
   }

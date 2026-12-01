@@ -231,7 +231,7 @@ async function main() {
   check('第二个客户端建立独立 Session', response.status === 200 && b.cookie('solve_one_session') !== a.cookie('solve_one_session'), response.data)
 
   const storedUser = sql(`SELECT password_hash FROM users WHERE id='${user.id}'`)[0]
-  check('数据库密码为 PBKDF2-SHA256 哈希', storedUser?.password_hash?.startsWith('$pbkdf2-sha256$'), storedUser)
+  check('数据库密码为 PBKDF2-SHA256 哈希', storedUser?.password_hash?.startsWith('$pbkdf2-sha256-v2$'), storedUser)
   check('数据库密码哈希不含明文', !storedUser.password_hash.includes('New-Password-456'))
   const storedSessions = sql(`SELECT token_hash FROM sessions WHERE user_id='${user.id}' AND revoked_at IS NULL`)
   const rawATokenHash = createHash('sha256').update(a.cookie('solve_one_session')).digest('hex')

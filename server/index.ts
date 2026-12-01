@@ -26,6 +26,7 @@ import aiRoute from './routes/ai'
 import configRoute from './routes/config'
 import seoRoute from './routes/seo'
 import homeRoute from './routes/home'
+import { PasswordConfigError } from './auth/password'
 import type { Env, ContextVariables } from './types/env'
 
 const app = new Hono<{ Bindings: Env; Variables: ContextVariables }>()
@@ -126,6 +127,9 @@ app.onError((err, c) => {
     stack: err instanceof Error ? err.stack?.split('\n').slice(0, 4).join(' | ') : undefined,
     at: new Date().toISOString(),
   }))
+  if (err instanceof PasswordConfigError) {
+    return c.json({ error: { code: 'SERVER_MISCONFIGURED', message: 'Password pepper is not configured' }, requestId: c.get('requestId') }, 503)
+  }
   return c.json({ error: { code: 'INTERNAL_ERROR', message: 'Internal Server Error' }, requestId: c.get('requestId') }, 500)
 })
 

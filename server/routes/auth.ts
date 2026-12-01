@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { createDb } from '../db'
 import { users } from '../db/schema'
 import type { Env, ContextVariables } from '../types/env'
-import { hashPassword, verifyPassword, DUMMY_PASSWORD_HASH } from '../auth/password'
+import { hashPassword, verifyPassword, passwordPepper, passwordNeedsRehash, DUMMY_PASSWORD_HASH } from '../auth/password'
 import {
   createSession, getAuthByToken, listActiveSessions, revokeAllUserSessions,
   revokeOwnedSession, toPublicUser,
@@ -47,7 +47,7 @@ auth.post('/register', validateJson(registerSchema), async (c) => {
     return errorResponse(c, 409, 'ACCOUNT_EXISTS', 'Username or email is already in use')
   }
 
-  const passwordHash = await hashPassword(input.password, c.env.PASSWORD_PEPPER)
+  const passwordHash = await hashPassword(input.password, passwordPepper(c.env))
   const userId = crypto.randomUUID()
   try {
     await db.insert(users).values({
@@ -96,16 +96,23 @@ auth.post('/login', validateJson(loginSchema), async (c) => {
     : eq(users.username, input.identifier)
   const user = await db.select().from(users).where(and(where, isNull(users.deletedAt))).get()
   // 无论账号是否存在都执行一次等成本密码派生，且对外返回统一错误。
+  const pepper = passwordPepper(c.env)
   const valid = await verifyPassword(
     input.password,
     user?.passwordHash ?? DUMMY_PASSWORD_HASH,
-    c.env.PASSWORD_PEPPER,
+    pepper,
   )
   if (!user || !valid) {
     return errorResponse(c, 401, 'INVALID_CREDENTIALS', 'Invalid username/email or password')
   }
   if (user.status !== 'active') {
     return errorResponse(c, 403, 'ACCOUNT_SUSPENDED', 'This account has been suspended')
+  }
+
+  // 历史哈希（v1 或旧迭代参数）在登录成功后按当前参数透明升级，不修改密码本身。
+  if (passwordNeedsRehash(user.passwordHash)) {
+    const upgraded = await hashPassword(input.password, pepper)
+    await db.update(users).set({ passwordHash: upgraded }).where(eq(users.id, user.id))
   }
 
   // 防止 Session 固定：登录成功总创建新 Session，并撤销请求中已有的旧 Session。
@@ -204,7 +211,7 @@ auth.post('/reset-password', validateJson(resetPasswordSchema), async (c) => {
   // 先消费令牌再计算密码哈希，避免无效令牌触发昂贵的 KDF 计算。
   const userId = await consumePasswordResetToken(c.env, input.token)
   if (!userId) return errorResponse(c, 400, 'TOKEN_INVALID', 'Reset token is invalid or expired')
-  const passwordHash = await hashPassword(input.password, c.env.PASSWORD_PEPPER)
+  const passwordHash = await hashPassword(input.password, passwordPepper(c.env))
   await createDb(c.env).update(users).set({ passwordHash }).where(eq(users.id, userId))
   await revokeAllUserSessions(c.env, userId)
   clearAuthCookies(c)
