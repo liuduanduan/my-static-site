@@ -10,8 +10,9 @@ export async function enforceRateLimit(
   const secret = c.env.SESSION_SECRET ?? 'local-development-only'
   const key = `${options.action}:${ip}:${(options.identifier ?? '').toLowerCase()}`
   const keyHash = await sha256Hex(`${secret}:${key}`)
-  const windowStart = Math.floor(Date.now() / 1000 / options.windowSeconds) * options.windowSeconds
-  const now = new Date().toISOString()
+  const nowSeconds = Math.floor(Date.now() / 1000)
+  const windowStart = Math.floor(nowSeconds / options.windowSeconds) * options.windowSeconds
+  const now = new Date(nowSeconds * 1000).toISOString()
 
   const row = await c.env.DB.prepare(`
     INSERT INTO auth_rate_limits (key_hash, window_start, count, updated_at)
@@ -24,8 +25,16 @@ export async function enforceRateLimit(
     RETURNING count
   `).bind(keyHash, windowStart, now).first<{ count: number }>()
 
+  // 低概率清理一天前的过期记录，避免表无限增长；过期记录本身不影响计数。
+  if (Math.random() < 0.01) {
+    await c.env.DB.prepare('DELETE FROM auth_rate_limits WHERE window_start < ?')
+      .bind(nowSeconds - 86_400).run()
+  }
+
   if (!row || row.count > options.limit) {
-    c.header('Retry-After', String(options.windowSeconds))
+    // 只告知到当前窗口结束为止的剩余秒数，而不是整个窗口长度。
+    const retryAfter = Math.max(1, windowStart + options.windowSeconds - nowSeconds)
+    c.header('Retry-After', String(retryAfter))
     return errorResponse(c, 429, 'RATE_LIMITED', 'Too many attempts. Please try again later.')
   }
   return null
