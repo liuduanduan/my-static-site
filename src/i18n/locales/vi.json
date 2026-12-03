@@ -1,6 +1,6 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
+    "name": "AI INSIGHT",
     "tagline": "Every Problem Deserves A Solution",
     "description": "Nền tảng giải quyết vấn đề toàn cầu"
   },
@@ -392,7 +392,7 @@
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản",
     "contact": "Liên hệ",
-    "copyright": "© {year} SOLVE ONE. Bảo lưu mọi quyền."
+    "copyright": "© {year} AI INSIGHT. Bảo lưu mọi quyền."
   },
   "demo": {
     "problemBadge": "Nội dung mẫu",
@@ -635,8 +635,57 @@
     "problemImage": "Ảnh cho vấn đề",
     "evidenceImage": "Tải ảnh bằng chứng"
   },
+  "discover": {
+    "homeTitle": "Discover — Khám phá vấn đề toàn cầu",
+    "homeSubtitle": "Khám phá các vấn đề giá trị từ các nguồn hợp pháp toàn cầu. Tìm giải pháp. Kết nối với chuyên gia.",
+    "heroSearch": "Tìm kiếm vấn đề toàn cầu...",
+    "featuredTitle": "Vấn đề nổi bật",
+    "categoriesTitle": "Duyệt theo danh mục",
+    "sourcesTitle": "Nguồn chọn lọc",
+    "sourcesIntro": "Tất cả nguồn đều tuân thủ điều khoản nền tảng. Không sử dụng trình thu thập chung.",
+    "problemsTitle": "Vấn đề toàn cầu",
+    "problemsSubtitle": "Các vấn đề giá trị cao thu thập từ các nguồn hợp pháp toàn cầu.",
+    "problemDetail": "Chi tiết vấn đề",
+    "categoryTitle": "Danh mục — {slug}",
+    "sourceDetail": "Chi tiết nguồn",
+    "sourceIntro": "Giới thiệu nguồn và chính sách nội dung",
+    "filters": {
+      "language": "Ngôn ngữ", "source": "Nguồn", "category": "Danh mục", "contentType": "Loại nội dung",
+      "sortBy": "Sắp xếp", "sortScore": "Điểm nguồn", "sortTime": "Thời gian phát hành", "sortViews": "Lượt xem",
+      "sortNewest": "Mới nhất", "allLanguages": "Tất cả ngôn ngữ", "allSources": "Tất cả nguồn",
+      "allCategories": "Tất cả danh mục", "allTypes": "Tất cả loại"
+    },
+    "contentType": {
+      "raw_external": "Nguồn gốc bên ngoài", "imported_external": "Nhập từ bên ngoài",
+      "solvedited": "Biên tập SOLVE ONE", "solveoriginal": "Bản gốc SOLVE ONE"
+    },
+    "detail": {
+      "tabs": { "original": "Nguồn gốc", "edited": "Biên tập SOLVE ONE", "translation": "Dịch", "analysis": "Phân tích độc lập" },
+      "sourceBadge": "Từ {source}", "license": "Giấy phép: {license}",
+      "attribution": "Ghi nguồn", "originalAuthor": "Tác giả gốc", "originalUrl": "Xem nguồn gốc",
+      "relatedTitle": "Vấn đề liên quan", "solutionTitle": "Giải pháp SOLVE ONE",
+      "noContent": "Không có nội dung cho tab này.", "noSolutions": "Chưa liên kết giải pháp SOLVE ONE.",
+      "linkOnly": "Chỉ liên kết bên ngoài — không nhập nội dung đầy đủ."
+    },
+    "service": {
+      "cta": "Nhận trợ giúp chuyên nghiệp", "diagnosis": "Chẩn đoán kỹ thuật", "implementation": "Dịch vụ triển khai",
+      "consultation": "Tư vấn chuyên gia", "other": "Khác", "description": "Mô tả sự trợ giúp bạn cần",
+      "contact": "Liên hệ (tùy chọn)", "submit": "Gửi yêu cầu",
+      "submitted": "Yêu cầu đã gửi. Đội ngũ của chúng tôi sẽ liên hệ lại.",
+      "loginRequired": "Đăng nhập để yêu cầu dịch vụ chuyên nghiệp."
+    },
+    "sources": {
+      "policy": "Chính sách nội dung", "prohibitedTitle": "Nguồn hiện bị cấm",
+      "prohibitedNote": "Reddit và các nền tảng khác cần giấy phép thương mại rõ ràng trước khi thu thập dữ liệu. Không sử dụng trình thu thập chung.",
+      "allowed": "Tất cả nguồn", "enabled": "Đã bật", "permission": "Trạng thái quyền",
+      "license": "Chính sách giấy phép", "commercial": "Sử dụng thương mại", "stats": "Thống kê khám phá",
+      "discovered": "Đã khám phá", "published": "Đã phát hành", "takedown": "Đã gỡ xuống"
+    },
+    "empty": { "noResults": "Không tìm thấy vấn đề. Thử điều chỉnh bộ lọc.", "loading": "Đang tải...", "error": "Không thể tải vấn đề. Vui lòng thử lại." }
+  },
   "admin": {
     "title": "Bảng quản trị",
+    "insightTitle": "Quản trị AI INSIGHT",
     "subtitle": "Vận hành nền tảng, quản trị nội dung và an toàn.",
     "tabs": {
       "overview": "Tổng quan",
@@ -645,7 +694,8 @@
       "reports": "Báo cáo",
       "categories": "Danh mục",
       "tags": "Thẻ",
-      "deletion": "Yêu cầu xóa"
+      "deletion": "Yêu cầu xóa",
+      "discovery": "Khám phá"
     },
     "overview": {
       "users": "Người dùng",
@@ -721,5 +771,19 @@
     },
     "saved": "Đã lưu.",
     "actions": "Thao tác"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — Truyền thông công nghệ AI chuyên nghiệp",
+    "articleTitle": "Bài viết",
+    "categoryTitle": "Chuyên mục",
+    "topicTitle": "Chủ đề",
+    "topicsTitle": "Theo dõi chủ đề",
+    "authorTitle": "Tác giả",
+    "searchTitle": "Tìm kiếm",
+    "aboutTitle": "Về chúng tôi",
+    "contactTitle": "Liên hệ",
+    "editorialTitle": "Chính sách biên tập",
+    "sourcesPolicyTitle": "Chính sách nguồn",
+    "privacyTitle": "Chính sách bảo mật"
   }
 }

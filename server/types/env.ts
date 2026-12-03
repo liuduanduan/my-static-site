@@ -39,6 +39,9 @@ export interface Env {
   // 仅本地显式开启；生产环境即使误开也不会返回测试令牌
   AUTH_TEST_MODE?: string
   TURNSTILE_BYPASS_TOKEN?: string
+
+  // Worker Cron Secret；wrangler secret put CRON_SECRET xxx
+  CRON_SECRET?: string
 }
 
 /**

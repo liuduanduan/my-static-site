@@ -1,8 +1,8 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
-    "tagline": "Every Problem Deserves A Solution",
-    "description": "全球问题解决平台"
+    "name": "AI INSIGHT",
+    "tagline": "专业 AI 科技媒体",
+    "description": "面向全球 AI 从业者的专业科技媒体"
   },
   "nav": {
     "home": "首页",
@@ -392,7 +392,7 @@
     "privacy": "隐私政策",
     "terms": "使用条款",
     "contact": "联系我们",
-    "copyright": "© {year} SOLVE ONE. 保留所有权利。"
+    "copyright": "© {year} AI INSIGHT. 保留所有权利。"
   },
   "demo": {
     "problemBadge": "示例内容",
@@ -635,8 +635,57 @@
     "problemImage": "问题配图",
     "evidenceImage": "上传证据图片"
   },
+  "discover": {
+    "homeTitle": "全球问题发现 — SOLVE ONE",
+    "homeSubtitle": "从全球合规真实来源中发现有价值的问题，找到解决方案，连接专业专家。",
+    "heroSearch": "搜索全球问题...",
+    "featuredTitle": "精选问题",
+    "categoriesTitle": "按领域浏览",
+    "sourcesTitle": "精选来源",
+    "sourcesIntro": "所有来源均遵守平台条款。禁止通用爬虫。",
+    "problemsTitle": "全球问题",
+    "problemsSubtitle": "从全球合规来源采集的高价值问题。",
+    "problemDetail": "问题详情",
+    "categoryTitle": "分类 — {slug}",
+    "sourceDetail": "来源详情",
+    "sourceIntro": "来源介绍与内容政策",
+    "filters": {
+      "language": "语言", "source": "来源", "category": "领域", "contentType": "内容类型",
+      "sortBy": "排序", "sortScore": "来源热度", "sortTime": "发布时间", "sortViews": "浏览量",
+      "sortNewest": "最新", "allLanguages": "全部语言", "allSources": "全部来源",
+      "allCategories": "全部领域", "allTypes": "全部类型"
+    },
+    "contentType": {
+      "raw_external": "外部原文", "imported_external": "外部导入",
+      "solvedited": "SOLVE ONE 编辑", "solveoriginal": "SOLVE ONE 原创"
+    },
+    "detail": {
+      "tabs": { "original": "原文", "edited": "SOLVE ONE 编辑", "translation": "翻译", "analysis": "独立分析" },
+      "sourceBadge": "来自 {source}", "license": "许可：{license}",
+      "attribution": "署名", "originalAuthor": "原作者", "originalUrl": "查看原文",
+      "relatedTitle": "相关问题", "solutionTitle": "SOLVE ONE 解决方案",
+      "noContent": "此标签下暂无内容。", "noSolutions": "尚未关联 SOLVE ONE 解决方案。",
+      "linkOnly": "仅外部链接 — 完整内容未导入。"
+    },
+    "service": {
+      "cta": "获取专业协助", "diagnosis": "技术诊断", "implementation": "实现服务",
+      "consultation": "专家咨询", "other": "其他", "description": "描述您需要的帮助",
+      "contact": "联系方式（可选）", "submit": "提交请求",
+      "submitted": "请求已提交，我们的团队将与您联系。",
+      "loginRequired": "登录后可申请专业服务。"
+    },
+    "sources": {
+      "policy": "内容政策", "prohibitedTitle": "当前禁用的来源",
+      "prohibitedNote": "Reddit 等平台需要明确商业授权后方可采集。禁止通用爬虫。",
+      "allowed": "全部来源", "enabled": "已启用", "permission": "权限状态",
+      "license": "许可政策", "commercial": "商业使用", "stats": "发现统计",
+      "discovered": "已发现", "published": "已发布", "takedown": "已下架"
+    },
+    "empty": { "noResults": "未找到问题，尝试调整筛选条件。", "loading": "加载中...", "error": "加载失败，请稍后重试。" }
+  },
   "admin": {
     "title": "管理后台",
+    "insightTitle": "AI INSIGHT 管理后台",
     "subtitle": "平台运营、内容治理与安全管理。",
     "tabs": {
       "overview": "概览",
@@ -645,7 +694,8 @@
       "reports": "举报",
       "categories": "分类",
       "tags": "标签",
-      "deletion": "注销申请"
+      "deletion": "注销申请",
+      "discovery": "问题发现"
     },
     "overview": {
       "users": "用户总数",
@@ -721,5 +771,31 @@
     },
     "saved": "已保存。",
     "actions": "操作"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — 专业 AI 科技媒体",
+    "articleTitle": "文章",
+    "categoryTitle": "栏目",
+    "topicTitle": "专题",
+    "topicsTitle": "专题追踪",
+    "authorTitle": "作者",
+    "searchTitle": "搜索",
+    "aboutTitle": "关于我们",
+    "contactTitle": "联系我们",
+    "editorialTitle": "编辑政策",
+    "sourcesPolicyTitle": "来源政策",
+    "privacyTitle": "隐私政策",
+    "nav": {
+      "home": "首页",
+      "news": "AI 新闻",
+      "models": "模型动态",
+      "industry": "行业观察",
+      "deepDive": "深度解读",
+      "topics": "专题",
+      "about": "关于",
+      "search": "搜索",
+      "searchPlaceholder": "搜索 AI 新闻、模型、公司...",
+      "admin": "管理后台"
+    }
   }
 }

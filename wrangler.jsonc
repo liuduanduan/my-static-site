@@ -21,8 +21,13 @@
       "migrations_dir": "migrations"
     }
   ],
+  "triggers": {
+    "crons": [
+      "*/30 * * * *"
+    ]
+  },
   "vars": {
-    "APP_NAME": "SOLVE ONE",
+    "APP_NAME": "AI INSIGHT",
     "APP_ENV": "development",
     "APP_ORIGIN": "https://no996noicu.com"
   }

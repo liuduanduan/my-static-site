@@ -1,6 +1,6 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
+    "name": "AI INSIGHT",
     "tagline": "Every Problem Deserves A Solution",
     "description": "世界中の頭脳と共に問題を解決するプラットフォーム"
   },
@@ -392,7 +392,7 @@
     "privacy": "プライバシー",
     "terms": "利用規約",
     "contact": "お問い合わせ",
-    "copyright": "© {year} SOLVE ONE. All rights reserved."
+    "copyright": "© {year} AI INSIGHT. All rights reserved."
   },
   "demo": {
     "problemBadge": "サンプル内容",
@@ -635,8 +635,57 @@
     "problemImage": "問題の画像",
     "evidenceImage": "証拠画像をアップロード"
   },
+  "discover": {
+    "homeTitle": "Discover — グローバル問題発見",
+    "homeSubtitle": "世界中の信頼できるソースから価値のある問題を発見し、解決策を見つけ、専門家とつながります。",
+    "heroSearch": "グローバル問題を検索...",
+    "featuredTitle": "注目の問題",
+    "categoriesTitle": "カテゴリーで閲覧",
+    "sourcesTitle": "厳選ソース",
+    "sourcesIntro": "すべてのソースはプラットフォーム規約に準拠。汎用スクレイパーは使用しません。",
+    "problemsTitle": "グローバル問題",
+    "problemsSubtitle": "世界中の信頼できるソースから収集した価値の高い問題。",
+    "problemDetail": "問題の詳細",
+    "categoryTitle": "カテゴリー — {slug}",
+    "sourceDetail": "ソース詳細",
+    "sourceIntro": "ソース紹介とコンテンツポリシー",
+    "filters": {
+      "language": "言語", "source": "ソース", "category": "カテゴリー", "contentType": "コンテンツタイプ",
+      "sortBy": "並び替え", "sortScore": "ソーススコア", "sortTime": "公開時間", "sortViews": "閲覧数",
+      "sortNewest": "最新", "allLanguages": "すべての言語", "allSources": "すべてのソース",
+      "allCategories": "すべてのカテゴリー", "allTypes": "すべてのタイプ"
+    },
+    "contentType": {
+      "raw_external": "外部原文", "imported_external": "外部インポート",
+      "solvedited": "SOLVE ONE 編集", "solveoriginal": "SOLVE ONE オリジナル"
+    },
+    "detail": {
+      "tabs": { "original": "原文", "edited": "SOLVE ONE 編集", "translation": "翻訳", "analysis": "独自分析" },
+      "sourceBadge": "{source} から", "license": "ライセンス：{license}",
+      "attribution": "帰属表示", "originalAuthor": "原作者", "originalUrl": "原文を見る",
+      "relatedTitle": "関連問題", "solutionTitle": "SOLVE ONE ソリューション",
+      "noContent": "このタブにはコンテンツがありません。", "noSolutions": "SOLVE ONE ソリューションはまだ関連付けられていません。",
+      "linkOnly": "外部リンクのみ — 完全なコンテンツはインポートされていません。"
+    },
+    "service": {
+      "cta": "専門家の支援を受ける", "diagnosis": "技術診断", "implementation": "実装サービス",
+      "consultation": "専門家コンサルティング", "other": "その他", "description": "必要な支援を説明してください",
+      "contact": "連絡先（任意）", "submit": "リクエストを送信",
+      "submitted": "リクエストが送信されました。チームから連絡します。",
+      "loginRequired": "専門家サービスを申し込むにはサインインしてください。"
+    },
+    "sources": {
+      "policy": "コンテンツポリシー", "prohibitedTitle": "現在禁止されているソース",
+      "prohibitedNote": "Reddit などのプラットフォームは、明確な商業許可がない限りデータ収集できません。汎用スクレイパーは使用しません。",
+      "allowed": "すべてのソース", "enabled": "有効", "permission": "権限ステータス",
+      "license": "ライセンスポリシー", "commercial": "商業利用", "stats": "発見統計",
+      "discovered": "発見済み", "published": "公開済み", "takedown": "削除済み"
+    },
+    "empty": { "noResults": "問題が見つかりません。フィルターを調整してください。", "loading": "読み込み中...", "error": "読み込みに失敗しました。もう一度お試しください。" }
+  },
   "admin": {
     "title": "管理コンソール",
+    "insightTitle": "AI INSIGHT 管理画面",
     "subtitle": "プラットフォーム運用、コンテンツ管理、安全対応。",
     "tabs": {
       "overview": "概要",
@@ -645,7 +694,8 @@
       "reports": "通報",
       "categories": "カテゴリ",
       "tags": "タグ",
-      "deletion": "削除リクエスト"
+      "deletion": "削除リクエスト",
+      "discovery": "ディスカバリー"
     },
     "overview": {
       "users": "ユーザー数",
@@ -721,5 +771,19 @@
     },
     "saved": "保存しました。",
     "actions": "操作"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — プロフェッショナル AI テックメディア",
+    "articleTitle": "記事",
+    "categoryTitle": "カテゴリ",
+    "topicTitle": "トピック",
+    "topicsTitle": "トピック一覧",
+    "authorTitle": "著者",
+    "searchTitle": "検索",
+    "aboutTitle": "会社概要",
+    "contactTitle": "お問い合わせ",
+    "editorialTitle": "編集方針",
+    "sourcesPolicyTitle": "ソースポリシー",
+    "privacyTitle": "プライバシーポリシー"
   }
 }

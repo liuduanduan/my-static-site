@@ -1,6 +1,6 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
+    "name": "AI INSIGHT",
     "tagline": "Every Problem Deserves A Solution",
     "description": "전 세계 협력 문제 해결 플랫폼"
   },
@@ -392,7 +392,7 @@
     "privacy": "개인정보 처리방침",
     "terms": "이용약관",
     "contact": "문의",
-    "copyright": "© {year} SOLVE ONE. All rights reserved."
+    "copyright": "© {year} AI INSIGHT. All rights reserved."
   },
   "demo": {
     "problemBadge": "예시 콘텐츠",
@@ -635,8 +635,57 @@
     "problemImage": "문제 이미지",
     "evidenceImage": "증거 이미지 업로드"
   },
+  "discover": {
+    "homeTitle": "Discover — 글로벌 문제 발견",
+    "homeSubtitle": "전 세계 합법적 소스에서 가치 있는 문제를 발견하고, 해결책을 찾고, 전문가와 연결하세요.",
+    "heroSearch": "글로벌 문제 검색...",
+    "featuredTitle": "주요 문제",
+    "categoriesTitle": "카테고리별 탐색",
+    "sourcesTitle": "선정된 소스",
+    "sourcesIntro": "모든 소스는 플랫폼 약관을 준수합니다. 일반 크롤러는 사용하지 않습니다.",
+    "problemsTitle": "글로벌 문제",
+    "problemsSubtitle": "전 세계 합법적 소스에서 수집한 고가치 문제.",
+    "problemDetail": "문제 상세",
+    "categoryTitle": "카테고리 — {slug}",
+    "sourceDetail": "소스 상세",
+    "sourceIntro": "소스 소개 및 콘텐츠 정책",
+    "filters": {
+      "language": "언어", "source": "소스", "category": "카테고리", "contentType": "콘텐츠 유형",
+      "sortBy": "정렬", "sortScore": "소스 점수", "sortTime": "발표 시간", "sortViews": "조회수",
+      "sortNewest": "최신", "allLanguages": "모든 언어", "allSources": "모든 소스",
+      "allCategories": "모든 카테고리", "allTypes": "모든 유형"
+    },
+    "contentType": {
+      "raw_external": "외부 원본", "imported_external": "외부 가져옴",
+      "solvedited": "SOLVE ONE 편집", "solveoriginal": "SOLVE ONE 오리지널"
+    },
+    "detail": {
+      "tabs": { "original": "원본", "edited": "SOLVE ONE 편집", "translation": "번역", "analysis": "독립 분석" },
+      "sourceBadge": "{source}에서", "license": "라이선스: {license}",
+      "attribution": "출처 표시", "originalAuthor": "원작자", "originalUrl": "원본 보기",
+      "relatedTitle": "관련 문제", "solutionTitle": "SOLVE ONE 솔루션",
+      "noContent": "이 탭에 콘텐츠가 없습니다.", "noSolutions": "아직 SOLVE ONE 솔루션이 연결되지 않았습니다.",
+      "linkOnly": "외부 링크만 있음 — 전체 콘텐츠를 가져오지 않았습니다."
+    },
+    "service": {
+      "cta": "전문가 도움받기", "diagnosis": "기술 진단", "implementation": "구현 서비스",
+      "consultation": "전문가 상담", "other": "기타", "description": "필요한 도움을 설명하세요",
+      "contact": "연락처 (선택)", "submit": "요청 제출",
+      "submitted": "요청이 제출되었습니다. 팀에서 연락드리겠습니다.",
+      "loginRequired": "전문가 서비스를 신청하려면 로그인하세요."
+    },
+    "sources": {
+      "policy": "콘텐츠 정책", "prohibitedTitle": "현재 금지된 소스",
+      "prohibitedNote": "Reddit 등 플랫폼은 명시적 상업적 승인 없이는 데이터 수집할 수 없습니다. 일반 크롤러는 사용하지 않습니다.",
+      "allowed": "모든 소스", "enabled": "활성화됨", "permission": "권한 상태",
+      "license": "라이선스 정책", "commercial": "상업적 사용", "stats": "발견 통계",
+      "discovered": "발견됨", "published": "발표됨", "takedown": "삭제됨"
+    },
+    "empty": { "noResults": "문제를 찾을 수 없습니다. 필터를 조정해 보세요.", "loading": "로딩 중...", "error": "로딩에 실패했습니다. 나중에 다시 시도하세요." }
+  },
   "admin": {
     "title": "관리 콘솔",
+    "insightTitle": "AI INSIGHT 관리자",
     "subtitle": "플랫폼 운영, 콘텐츠 관리 및 안전.",
     "tabs": {
       "overview": "개요",
@@ -645,7 +694,8 @@
       "reports": "신고",
       "categories": "카테고리",
       "tags": "태그",
-      "deletion": "삭제 요청"
+      "deletion": "삭제 요청",
+      "discovery": "디스커버리"
     },
     "overview": {
       "users": "사용자",
@@ -721,5 +771,19 @@
     },
     "saved": "저장되었습니다.",
     "actions": "작업"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — 전문 AI 테크 미디어",
+    "articleTitle": "기사",
+    "categoryTitle": "카테고리",
+    "topicTitle": "토픽",
+    "topicsTitle": "토픽 추적",
+    "authorTitle": "작가",
+    "searchTitle": "검색",
+    "aboutTitle": "회사 소개",
+    "contactTitle": "문의",
+    "editorialTitle": "편집 정책",
+    "sourcesPolicyTitle": "소스 정책",
+    "privacyTitle": "개인정보 처리방침"
   }
 }

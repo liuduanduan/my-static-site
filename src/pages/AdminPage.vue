@@ -5,6 +5,7 @@ import { ShieldAlert, Users, FileText, Flag, FolderTree, Tags, UserX } from '@lu
 import { useAuthStore } from '@/stores/auth'
 import { useSeo } from '@/composables/useSeo'
 import { formatDate } from '@/utils/date'
+import AdminDiscovery from '@/views/admin/AdminDiscovery.vue'
 import {
   changeUserRole, completeDeletionRequest, createCategory, createTag,
   fetchAdminCategories, fetchAdminContent, fetchAdminReports, fetchAdminTags,
@@ -17,11 +18,11 @@ import {
 const { t, locale } = useI18n()
 const auth = useAuthStore()
 
-type Tab = 'overview' | 'users' | 'content' | 'reports' | 'categories' | 'tags' | 'deletion'
+type Tab = 'overview' | 'users' | 'content' | 'reports' | 'categories' | 'tags' | 'deletion' | 'discovery'
 const tab = ref<Tab>('overview')
 const isAdmin = computed(() => auth.user?.role === 'admin')
 const tabs = computed<Tab[]>(() => isAdmin.value
-  ? ['overview', 'users', 'content', 'reports', 'categories', 'tags', 'deletion']
+  ? ['overview', 'users', 'content', 'reports', 'categories', 'tags', 'deletion', 'discovery']
   : ['overview', 'users', 'content', 'reports', 'categories', 'tags'])
 
 const loading = ref(true)
@@ -479,7 +480,7 @@ const inputClass = 'px-3 py-1.5 text-sm bg-white border border-[var(--color-bord
         </section>
 
         <!-- 注销申请 -->
-        <section v-else class="bg-white border border-[var(--color-border-soft)] rounded-2xl p-5">
+        <section v-else-if="tab === 'deletion'" class="bg-white border border-[var(--color-border-soft)] rounded-2xl p-5">
           <p v-if="!deletions.length" class="py-8 text-center text-sm text-[var(--color-text-soft)]">{{ t('admin.deletion.empty') }}</p>
           <ul v-else class="divide-y divide-[var(--color-border-soft)]">
             <li v-for="request in deletions" :key="request.id" class="py-3 flex flex-wrap items-center gap-3">
@@ -491,6 +492,11 @@ const inputClass = 'px-3 py-1.5 text-sm bg-white border border-[var(--color-bord
               <button type="button" class="px-2.5 py-1 text-xs text-white bg-red-600 rounded-md" @click="completeDeletion(request.id)">{{ t('admin.deletion.complete') }}</button>
             </li>
           </ul>
+        </section>
+
+        <!-- Global Problem Discovery -->
+        <section v-else-if="tab === 'discovery'" class="bg-white border border-[var(--color-border-soft)] rounded-2xl overflow-hidden">
+          <AdminDiscovery />
         </section>
       </template>
     </div>

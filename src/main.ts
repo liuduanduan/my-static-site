@@ -26,5 +26,5 @@ async function bootstrap() {
 }
 
 bootstrap().catch((err) => {
-  console.error('[SOLVE ONE] Bootstrap failed:', err)
+  console.error('[AI INSIGHT] Bootstrap failed:', err)
 })

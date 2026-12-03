@@ -1,6 +1,6 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
+    "name": "AI INSIGHT",
     "tagline": "Every Problem Deserves A Solution",
     "description": "Plataforma global de resolución colaborativa de problemas"
   },
@@ -392,7 +392,7 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "contact": "Contacto",
-    "copyright": "© {year} SOLVE ONE. Todos los derechos reservados."
+    "copyright": "© {year} AI INSIGHT. Todos los derechos reservados."
   },
   "demo": {
     "problemBadge": "Contenido de ejemplo",
@@ -635,8 +635,57 @@
     "problemImage": "Imagen del problema",
     "evidenceImage": "Subir evidencia"
   },
+  "discover": {
+    "homeTitle": "Discover — Descubrimiento Global de Problemas",
+    "homeSubtitle": "Descubre problemas valiosos de fuentes globales reales. Encuentra soluciones. Conéctate con expertos.",
+    "heroSearch": "Buscar problemas globales...",
+    "featuredTitle": "Problemas destacados",
+    "categoriesTitle": "Explorar por categoría",
+    "sourcesTitle": "Fuentes seleccionadas",
+    "sourcesIntro": "Todas las fuentes cumplen los términos de la plataforma. Sin rastreadores genéricos.",
+    "problemsTitle": "Problemas globales",
+    "problemsSubtitle": "Problemas de alto valor recopilados de fuentes globales conformes.",
+    "problemDetail": "Detalle del problema",
+    "categoryTitle": "Categoría — {slug}",
+    "sourceDetail": "Detalle de la fuente",
+    "sourceIntro": "Introducción a la fuente y política de contenido",
+    "filters": {
+      "language": "Idioma", "source": "Fuente", "category": "Categoría", "contentType": "Tipo de contenido",
+      "sortBy": "Ordenar por", "sortScore": "Puntuación de fuente", "sortTime": "Fecha de publicación", "sortViews": "Vistas",
+      "sortNewest": "Más reciente", "allLanguages": "Todos los idiomas", "allSources": "Todas las fuentes",
+      "allCategories": "Todas las categorías", "allTypes": "Todos los tipos"
+    },
+    "contentType": {
+      "raw_external": "Externo original", "imported_external": "Externo importado",
+      "solvedited": "Editado por SOLVE ONE", "solveoriginal": "Original de SOLVE ONE"
+    },
+    "detail": {
+      "tabs": { "original": "Original", "edited": "Editado por SOLVE ONE", "translation": "Traducción", "analysis": "Análisis independiente" },
+      "sourceBadge": "De {source}", "license": "Licencia: {license}",
+      "attribution": "Atribución", "originalAuthor": "Autor original", "originalUrl": "Ver original",
+      "relatedTitle": "Problemas relacionados", "solutionTitle": "Soluciones SOLVE ONE",
+      "noContent": "No hay contenido para esta pestaña.", "noSolutions": "Aún no se ha vinculado ninguna solución SOLVE ONE.",
+      "linkOnly": "Solo enlace externo — no se importó el contenido completo."
+    },
+    "service": {
+      "cta": "Obtener ayuda profesional", "diagnosis": "Diagnóstico técnico", "implementation": "Servicio de implementación",
+      "consultation": "Consulta de expertos", "other": "Otro", "description": "Describe la ayuda que necesitas",
+      "contact": "Contacto (opcional)", "submit": "Enviar solicitud",
+      "submitted": "Solicitud enviada. Nuestro equipo te contactará.",
+      "loginRequired": "Inicia sesión para solicitar servicio profesional."
+    },
+    "sources": {
+      "policy": "Política de contenido", "prohibitedTitle": "Fuentes actualmente prohibidas",
+      "prohibitedNote": "Reddit y otras plataformas requieren autorización comercial explícita antes de cualquier recolección de datos. Sin rastreadores genéricos.",
+      "allowed": "Todas las fuentes", "enabled": "Habilitadas", "permission": "Estado de permiso",
+      "license": "Política de licencia", "commercial": "Uso comercial", "stats": "Estadísticas de descubrimiento",
+      "discovered": "Descubiertos", "published": "Publicados", "takedown": "Retirados"
+    },
+    "empty": { "noResults": "No se encontraron problemas. Ajusta los filtros.", "loading": "Cargando...", "error": "Error al cargar los problemas. Inténtalo de nuevo." }
+  },
   "admin": {
     "title": "Consola de administración",
+    "insightTitle": "Panel AI INSIGHT",
     "subtitle": "Operación, gobernanza de contenido y seguridad.",
     "tabs": {
       "overview": "Resumen",
@@ -645,7 +694,8 @@
       "reports": "Reportes",
       "categories": "Categorías",
       "tags": "Etiquetas",
-      "deletion": "Solicitudes de eliminación"
+      "deletion": "Solicitudes de eliminación",
+      "discovery": "Descubrimiento"
     },
     "overview": {
       "users": "Usuarios",
@@ -721,5 +771,19 @@
     },
     "saved": "Guardado.",
     "actions": "Acciones"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — Medio de tecnología AI profesional",
+    "articleTitle": "Artículos",
+    "categoryTitle": "Categorías",
+    "topicTitle": "Tema",
+    "topicsTitle": "Temas",
+    "authorTitle": "Autores",
+    "searchTitle": "Buscar",
+    "aboutTitle": "Sobre nosotros",
+    "contactTitle": "Contacto",
+    "editorialTitle": "Política editorial",
+    "sourcesPolicyTitle": "Política de fuentes",
+    "privacyTitle": "Política de privacidad"
   }
 }

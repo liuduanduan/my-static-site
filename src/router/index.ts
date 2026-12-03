@@ -7,8 +7,8 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
-    component: () => import('@/pages/HomePage.vue'),
-    meta: { titleKey: 'pages.home.title' },
+    component: () => import('@/views/insight/InsightHome.vue'),
+    meta: { titleKey: 'insight.homeTitle' },
   },
   {
     path: '/login',
@@ -40,46 +40,34 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/VerifyEmailPage.vue'),
     meta: { titleKey: 'auth.verifyTitle' },
   },
-  {
-    path: '/discover',
-    redirect: { name: 'problems' },
-  },
-  {
-    path: '/problems',
-    name: 'problems',
-    component: () => import('@/pages/ProblemsPage.vue'),
-    meta: { titleKey: 'problems.listTitle' },
-  },
-  {
-    path: '/problems/:id',
-    name: 'problem-detail',
-    component: () => import('@/pages/ProblemDetailPage.vue'),
-    meta: { titleKey: 'problems.listTitle' },
-  },
-  {
-    path: '/solutions/:id',
-    name: 'solution-detail',
-    component: () => import('@/pages/SolutionDetailPage.vue'),
-    meta: { titleKey: 'solutions.sectionTitle' },
-  },
-  {
-    path: '/problems/:id/edit',
-    name: 'problem-edit',
-    component: () => import('@/pages/EditProblemPage.vue'),
-    meta: { titleKey: 'problems.editTitle', requiresAuth: true },
-  },
-  {
-    path: '/ask',
-    name: 'ask',
-    component: () => import('@/pages/AskProblemPage.vue'),
-    meta: { titleKey: 'problems.createTitle', requiresAuth: true },
-  },
-  {
-    path: '/my/problems',
-    name: 'my-problems',
-    component: () => import('@/pages/MyProblemsPage.vue'),
-    meta: { titleKey: 'problems.myTitle', requiresAuth: true },
-  },
+  // ============ 旧 SOLVE ONE 业务路由 → redirect 到 AI INSIGHT ============
+  { path: '/discover', redirect: '/insight' },
+  { path: '/discover/problems', redirect: '/insight' },
+  { path: '/discover/problems/:slug', redirect: '/insight' },
+  { path: '/discover/categories/:slug', redirect: '/insight' },
+  { path: '/discover/sources', redirect: '/insight' },
+  { path: '/discover/sources/:id', redirect: '/insight' },
+  { path: '/problems', redirect: '/insight' },
+  { path: '/problems/:id', redirect: '/insight' },
+  { path: '/problems/:id/edit', redirect: '/insight' },
+  { path: '/solutions/:id', redirect: '/insight' },
+  { path: '/ask', redirect: '/insight' },
+  { path: '/my/problems', redirect: '/insight' },
+  { path: '/contributors', redirect: '/insight' },
+  // ============ AI INSIGHT 公开页面（保留不动） ============
+  { path: '/insight', name: 'insight-home', component: () => import('@/views/insight/InsightHome.vue'), meta: { titleKey: 'insight.homeTitle' } },
+  { path: '/insight/articles/:lang/:slug', name: 'insight-article', component: () => import('@/views/insight/InsightArticleDetail.vue'), meta: { titleKey: 'insight.articleTitle' } },
+  { path: '/insight/categories/:slug/:lang', name: 'insight-category', component: () => import('@/views/insight/InsightCategory.vue'), meta: { titleKey: 'insight.categoryTitle' } },
+  { path: '/insight/topics', name: 'insight-topics', component: () => import('@/views/insight/InsightTopicsList.vue'), meta: { titleKey: 'insight.topicsTitle' } },
+  { path: '/insight/topics/:slug/:lang', name: 'insight-topic', component: () => import('@/views/insight/InsightTopicDetail.vue'), meta: { titleKey: 'insight.topicTitle' } },
+  { path: '/insight/authors/:slug', name: 'insight-author', component: () => import('@/views/insight/InsightAuthor.vue'), meta: { titleKey: 'insight.authorTitle' } },
+  { path: '/insight/search', name: 'insight-search', component: () => import('@/views/insight/InsightSearch.vue'), meta: { titleKey: 'insight.searchTitle' } },
+  { path: '/insight/about', name: 'insight-about', component: () => import('@/views/insight/InsightAbout.vue'), meta: { titleKey: 'insight.aboutTitle' } },
+  { path: '/insight/contact', name: 'insight-contact', component: () => import('@/views/insight/InsightContact.vue'), meta: { titleKey: 'insight.contactTitle' } },
+  { path: '/insight/editorial-policy', name: 'insight-editorial', component: () => import('@/views/insight/InsightEditorialPolicy.vue'), meta: { titleKey: 'insight.editorialTitle' } },
+  { path: '/insight/sources-policy', name: 'insight-sources-policy', component: () => import('@/views/insight/InsightSourcesPolicy.vue'), meta: { titleKey: 'insight.sourcesPolicyTitle' } },
+  { path: '/insight/privacy', name: 'insight-privacy', component: () => import('@/views/insight/InsightPrivacy.vue'), meta: { titleKey: 'insight.privacyTitle' } },
+  // ============ 用户中心（保留） ============
   {
     path: '/users/:username',
     name: 'user-profile',
@@ -104,18 +92,20 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/pages/BookmarksPage.vue'),
     meta: { titleKey: 'bookmarks.title', requiresAuth: true },
   },
-  {
-    path: '/contributors',
-    name: 'contributors',
-    component: () => import('@/pages/ContributorsPage.vue'),
-    meta: { titleKey: 'contributions.title' },
-  },
+  // ============ 管理后台（保留） ============
   {
     path: '/admin',
     name: 'admin',
     component: () => import('@/pages/AdminPage.vue'),
     meta: { titleKey: 'admin.title', requiresAuth: true, roles: ['admin', 'moderator'] },
   },
+  {
+    path: '/admin/insight',
+    name: 'admin-insight',
+    component: () => import('@/views/admin/AdminInsightDashboard.vue'),
+    meta: { titleKey: 'admin.insightTitle', requiresAuth: true, roles: ['admin'] },
+  },
+  // ============ SPA 404 fallback ============
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',

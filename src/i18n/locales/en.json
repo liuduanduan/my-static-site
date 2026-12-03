@@ -1,8 +1,8 @@
-{
+﻿{
   "app": {
-    "name": "SOLVE ONE",
-    "tagline": "Every Problem Deserves A Solution",
-    "description": "Global collaborative problem-solving platform"
+    "name": "AI INSIGHT",
+    "tagline": "Professional AI Tech Media",
+    "description": "Professional AI tech media for the global AI community"
   },
   "nav": {
     "home": "Home",
@@ -392,7 +392,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact",
-    "copyright": "© {year} SOLVE ONE. All rights reserved."
+    "copyright": "© {year} AI INSIGHT. All rights reserved."
   },
   "demo": {
     "problemBadge": "Sample content",
@@ -635,8 +635,94 @@
     "problemImage": "Problem image",
     "evidenceImage": "Upload evidence"
   },
+  "discover": {
+    "homeTitle": "Discover — Global Problem Discovery",
+    "homeSubtitle": "Discover valuable problems from global real sources. Find solutions. Connect with experts.",
+    "heroSearch": "Search global problems...",
+    "featuredTitle": "Featured Problems",
+    "categoriesTitle": "Browse by Category",
+    "sourcesTitle": "Selected Sources",
+    "sourcesIntro": "All sources comply with platform terms. No generic scrapers.",
+    "problemsTitle": "Global Problems",
+    "problemsSubtitle": "High-value problems collected from compliant sources worldwide.",
+    "problemDetail": "Problem Detail",
+    "categoryTitle": "Category — {slug}",
+    "sourceDetail": "Source Detail",
+    "sourceIntro": "Source Introduction & Content Policy",
+    "filters": {
+      "language": "Language",
+      "source": "Source",
+      "category": "Category",
+      "contentType": "Content Type",
+      "sortBy": "Sort",
+      "sortScore": "Source Score",
+      "sortTime": "Published Time",
+      "sortViews": "Views",
+      "sortNewest": "Newest",
+      "allLanguages": "All Languages",
+      "allSources": "All Sources",
+      "allCategories": "All Categories",
+      "allTypes": "All Types"
+    },
+    "contentType": {
+      "raw_external": "Raw External",
+      "imported_external": "Imported External",
+      "solvedited": "SOLVE ONE Edited",
+      "solveoriginal": "SOLVE ONE Original"
+    },
+    "detail": {
+      "tabs": {
+        "original": "Original",
+        "edited": "SOLVE ONE Edited",
+        "translation": "Translation",
+        "analysis": "Independent Analysis"
+      },
+      "sourceBadge": "From {source}",
+      "license": "License: {license}",
+      "attribution": "Attribution",
+      "originalAuthor": "Original Author",
+      "originalUrl": "View Original",
+      "relatedTitle": "Related Problems",
+      "solutionTitle": "SOLVE ONE Solutions",
+      "noContent": "No content available for this tab.",
+      "noSolutions": "No SOLVE ONE solution linked yet.",
+      "linkOnly": "External link only — full content not imported."
+    },
+    "service": {
+      "cta": "Get Professional Help",
+      "diagnosis": "Technical Diagnosis",
+      "implementation": "Implementation Service",
+      "consultation": "Expert Consultation",
+      "other": "Other",
+      "description": "Describe what you need help with",
+      "contact": "Contact (optional)",
+      "submit": "Submit Request",
+      "submitted": "Request submitted. Our team will contact you.",
+      "loginRequired": "Sign in to request professional service."
+    },
+    "sources": {
+      "policy": "Content Policy",
+      "prohibitedTitle": "Sources Currently Prohibited",
+      "prohibitedNote": "Reddit and other platforms require explicit commercial authorization before any data collection. No generic web scrapers.",
+      "allowed": "All Sources",
+      "enabled": "Enabled",
+      "permission": "Permission",
+      "license": "License Policy",
+      "commercial": "Commercial Use",
+      "stats": "Discovery Stats",
+      "discovered": "Discovered",
+      "published": "Published",
+      "takedown": "Takedown"
+    },
+    "empty": {
+      "noResults": "No problems found. Try adjusting filters.",
+      "loading": "Loading...",
+      "error": "Failed to load problems. Please try again."
+    }
+  },
   "admin": {
     "title": "Admin console",
+    "insightTitle": "AI INSIGHT Admin",
     "subtitle": "Platform operations, content governance and safety.",
     "tabs": {
       "overview": "Overview",
@@ -645,7 +731,8 @@
       "reports": "Reports",
       "categories": "Categories",
       "tags": "Tags",
-      "deletion": "Deletion requests"
+      "deletion": "Deletion requests",
+      "discovery": "Discovery"
     },
     "overview": {
       "users": "Users",
@@ -721,5 +808,19 @@
     },
     "saved": "Saved.",
     "actions": "Actions"
+  },
+  "insight": {
+    "homeTitle": "AI INSIGHT — Professional AI Tech Media",
+    "articleTitle": "Articles",
+    "categoryTitle": "Categories",
+    "topicTitle": "Topic",
+    "topicsTitle": "Topics",
+    "authorTitle": "Authors",
+    "searchTitle": "Search",
+    "aboutTitle": "About Us",
+    "contactTitle": "Contact",
+    "editorialTitle": "Editorial Policy",
+    "sourcesPolicyTitle": "Sources Policy",
+    "privacyTitle": "Privacy Policy"
   }
 }
