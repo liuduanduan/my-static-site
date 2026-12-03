@@ -346,20 +346,27 @@ export async function discoverFromSource(
 
   if (itemsToInsert.length > 0) {
     // INSERT OR IGNORE：主键 id 冲突时静默跳过（兜底幂等）
+    // 关键：created_at/updated_at 是 NOT NULL 但 Drizzle $defaultFn 不自动建 DB DEFAULT
+    // 必须显式传这两个字段，否则 INSERT OR IGNORE 静默跳过（违反 NOT NULL）
     const INSERT_SQL = `INSERT OR IGNORE INTO insight_discovery_items
       (id, source_id, external_id, external_url, external_title, external_summary,
        external_author, external_published_at, collected_at, hash, discovery_status,
-       promoted_article_id, deduplicated_by, fetch_status, fetch_error, retry_count)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       promoted_article_id, deduplicated_by, fetch_status, fetch_error, retry_count,
+       created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 
     try {
-      const stmt = env.DB.prepare(INSERT_SQL)
-      const bound = itemsToInsert.map((it) => stmt.bind(
-        it.id, it.sourceId, it.externalId, it.externalUrl, it.externalTitle,
-        it.externalSummary, it.externalAuthor, it.externalPublishedAt, it.collectedAt,
-        it.hash, it.discoveryStatus, it.promotedArticleId, it.deduplicatedBy,
-        it.fetchStatus, it.fetchError, it.retryCount,
-      ))
+      // 关键：Cloudflare D1PreparedStatement.bind() 返回同一个对象（chainable，修改状态）
+      // 必须每个 item 先 prepare 再 bind，创建独立的 D1PreparedStatement
+      const bound = itemsToInsert.map((it) =>
+        env.DB.prepare(INSERT_SQL).bind(
+          it.id, it.sourceId, it.externalId, it.externalUrl, it.externalTitle,
+          it.externalSummary, it.externalAuthor, it.externalPublishedAt, it.collectedAt,
+          it.hash, it.discoveryStatus, it.promotedArticleId, it.deduplicatedBy,
+          it.fetchStatus, it.fetchError, it.retryCount,
+          it.collectedAt, it.collectedAt, // created_at, updated_at — NOT NULL, 显式传
+        ),
+      )
 
       // ===== 主 batch：env.DB.batch() 返回 Promise<D1Result<unknown>[]> —— 无 as any =====
       const batchResults = await env.DB.batch(bound)
@@ -375,6 +382,11 @@ export async function discoverFromSource(
         stmtIdx++
       }
       insertedCount = batchResults.reduce((sum, r) => sum + (r?.meta?.changes ?? 0), 0)
+      console.log('[Discovery batch]', source.id, JSON.stringify({
+        itemsToInsert: itemsToInsert.length,
+        insertedCount,
+        batchErrors: batchErrors.length,
+      }))
     } catch (e: unknown) {
       // ===== 取消 fallback：batch 异常 → 该来源本次采集失败 =====
       // 原因：fallback 50 次 run() 会超限，且下一次 Cron/HTTP 触发会重试（幂等）

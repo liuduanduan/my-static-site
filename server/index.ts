@@ -47,7 +47,19 @@ async function discoverOneInBackground(env: Env, sourceId: string, traceId: stri
   const start = Date.now()
   try {
     const r = await triggerDiscovery(env, sourceId)
-    return { ok: true, items: r.items || 0, ms: Date.now() - start }
+    // 传完整统计字段（itemsTotal=newCount, items 保留数组长度）
+    const summary = {
+      ok: true,
+      ms: Date.now() - start,
+      totalItems: r.totalItems ?? 0,
+      newCount: r.newCount ?? 0,
+      dupCount: r.dupCount ?? 0,
+      insertedCount: r.insertedCount ?? 0,
+      batchErrors: r.batchErrors ?? 0,
+      itemsLen: Array.isArray(r.items) ? r.items.length : 0,
+    }
+    console.log('[Discovery Result]', JSON.stringify({ traceId, sourceId, ...summary }))
+    return summary
   } catch (e) {
     console.error('[Discovery Item Error]', traceId, sourceId, e instanceof Error ? e.message : String(e))
     return { ok: false, error: e instanceof Error ? e.message : String(e), ms: Date.now() - start }
@@ -95,7 +107,7 @@ async function runDiscoveryBatch(env: Env, maxSources = 5, triggerType: 'cron' |
       skippedConcurrent: skipped,
       success: results.filter(r => r.ok).length,
       failed: results.filter(r => !r.ok).length,
-      itemsTotal: results.reduce((s, r) => s + (r.items || 0), 0),
+      itemsTotal: results.reduce((s, r) => s + (r.insertedCount ?? 0), 0),
       ms: Date.now() - startMs,
       results,
     }
