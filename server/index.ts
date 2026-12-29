@@ -107,8 +107,10 @@ async function collectDaily(env: Bindings) {
   }
 
   const selected: Array<{ item: any; readme: string }> = []
+  let readmeChecks = 0
   for (const item of candidates.values()) {
-    if (selected.length >= 10 - alreadyPicked) break
+    if (selected.length >= 10 - alreadyPicked || readmeChecks >= 35) break
+    readmeChecks += 1
     const rawReadmeUrl = `https://raw.githubusercontent.com/${item.full_name}/${encodeURIComponent(item.default_branch)}/README.md`
     try {
       const readmeResponse = await fetch(rawReadmeUrl, {
