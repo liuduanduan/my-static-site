@@ -114,4 +114,9 @@ const additionalProjects: Project[] = [
 ]
 
 // 88 个首批目录项目：新增条目不伪造 Star 数与许可证信息。
-export const featuredProjects: Project[] = [...initialFeaturedProjects, ...additionalProjects]
+const uniqueProjects = new Map<string, Project>()
+for (const project of [...initialFeaturedProjects, ...additionalProjects]) {
+  if (!uniqueProjects.has(project.fullName)) uniqueProjects.set(project.fullName, project)
+}
+// 排除一个仅用于发布说明的仓库，确保目录首批恰好 88 个不重复项目。
+export const featuredProjects: Project[] = [...uniqueProjects.values()].filter((project) => project.fullName !== 'obsidianmd/obsidian-releases')

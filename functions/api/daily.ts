@@ -38,10 +38,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request }) => {
       for (const repo of payload.items ?? []) {
         if (repo.full_name && !unique.has(repo.full_name)) unique.set(repo.full_name, repo)
       }
-      if (unique.size >= 10) break
+      if (unique.size >= 5) break
     }
 
-    const items = [...unique.values()].slice(0, 10).map((repo, index) => ({
+    const items = [...unique.values()].slice(0, 5).map((repo, index) => ({
       full_name: repo.full_name,
       name: repo.name,
       description: repo.description,
