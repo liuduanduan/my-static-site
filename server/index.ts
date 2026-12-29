@@ -23,6 +23,12 @@ const schema = [
     first_seen_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS page_analytics_daily (
+    visit_date TEXT NOT NULL,
+    path TEXT NOT NULL,
+    pageviews INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (visit_date, path)
+  )`,
   `CREATE TABLE IF NOT EXISTS github_daily_picks (
     pick_date TEXT NOT NULL,
     full_name TEXT NOT NULL,
@@ -101,6 +107,50 @@ async function collectDaily(env: Bindings) {
 
   return { date: today, count: picked.length, skipped: false }
 }
+
+app.post('/api/analytics', async (c) => {
+  try {
+    const origin = c.req.header('Origin')
+    const allowedOrigin = new URL(c.req.url).origin
+    if (origin && origin !== allowedOrigin) return c.json({ ok: false }, 403)
+
+    const userAgent = c.req.header('User-Agent') ?? ''
+    if (/bot|crawler|spider|headless|preview/i.test(userAgent)) return c.body(null, 204)
+
+    const body = await c.req.json<{ path?: string }>()
+    const path = typeof body.path === 'string' ? body.path.slice(0, 180) : '/'
+    if (!path.startsWith('/') || path.startsWith('//')) return c.json({ ok: false }, 400)
+
+    await ensureSchema(c.env.DB)
+    await c.env.DB.prepare(`INSERT INTO page_analytics_daily (visit_date, path, pageviews)
+      VALUES (?, ?, 1)
+      ON CONFLICT(visit_date, path) DO UPDATE SET pageviews = pageviews + 1`)
+      .bind(dateString(new Date()), path,).run()
+    return c.body(null, 204)
+  } catch (error) {
+    console.error('analytics write failed', error)
+    return c.body(null, 204)
+  }
+})
+
+app.get('/api/analytics/summary', async (c) => {
+  try {
+    await ensureSchema(c.env.DB)
+    const rows = await c.env.DB.prepare(`SELECT visit_date, SUM(pageviews) AS pageviews
+      FROM page_analytics_daily
+      WHERE visit_date >= date('now', '-29 days')
+      GROUP BY visit_date ORDER BY visit_date DESC`).all<{ visit_date: string; pageviews: number }>()
+    const total = (rows.results ?? []).reduce((sum, row) => sum + row.pageviews, 0)
+    const pages = await c.env.DB.prepare(`SELECT path, SUM(pageviews) AS pageviews
+      FROM page_analytics_daily
+      WHERE visit_date >= date('now', '-29 days')
+      GROUP BY path ORDER BY pageviews DESC LIMIT 10`).all<{ path: string; pageviews: number }>()
+    return c.json({ period: 'last_30_days', total_pageviews: total, daily: rows.results ?? [], top_pages: pages.results ?? [] })
+  } catch (error) {
+    console.error('analytics read failed', error)
+    return c.json({ error: 'analytics_unavailable' }, 503)
+  }
+})
 
 app.get('/api/health', (c) => c.json({ ok: true, service: 'open-source-discovery' }))
 
