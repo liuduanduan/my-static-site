@@ -249,6 +249,7 @@ async function renderProjectPage(c: any) {
   const details = await c.env.DB.prepare('SELECT readme_excerpt, topics FROM github_project_details WHERE full_name = ? LIMIT 1')
     .bind(project.full_name).first<{ readme_excerpt: string; topics: string }>()
   const canonical = `https://no996noicu.com/projects/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/`
+  if (!new URL(c.req.url).pathname.endsWith('/')) return c.redirect(canonical, 301)
   const title = `${project.name}：开源项目介绍、用途与 GitHub 地址 - 开源发现`
   const description = String(project.description || `了解 ${project.name} 开源项目的功能、技术信息和原始仓库。`).slice(0, 155)
   const topics = (() => { try { return JSON.parse(details?.topics || '[]') as string[] } catch { return [] } })()
@@ -297,7 +298,7 @@ app.get('/sitemap.xml', async (c) => {
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...[...urls.entries()].map(([loc, lastmod]) => `<url><loc>${xmlEscape(loc)}</loc>${lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>${loc.endsWith('/') && loc.split('/').filter(Boolean).length === 0 ? '1.0' : '0.7'}</priority></url>`),
+    ...[...urls.entries()].map(([loc, lastmod]) => `<url><loc>${xmlEscape(loc)}</loc>${lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>${loc === 'https://no996noicu.com/' ? '1.0' : '0.7'}</priority></url>`),
     '</urlset>',
   ].join('\n')
   return c.body(body, 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=900' })
