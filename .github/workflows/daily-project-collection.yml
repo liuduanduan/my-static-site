@@ -1,0 +1,32 @@
+name: Daily project collection
+
+on:
+  schedule:
+    # 09:00 China Standard Time (UTC+8)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger daily collection and verify 10 projects
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            "https://no996noicu.com/api/daily" \
+            --output response.json
+          node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('response.json', 'utf8'));
+            const count = Array.isArray(data.items) ? data.items.length : 0;
+            console.log('Date:', data.date);
+            console.log('Collected projects:', count);
+            if (count !== 10) {
+              console.error('Expected exactly 10 projects.');
+              process.exit(1);
+            }
+          "
