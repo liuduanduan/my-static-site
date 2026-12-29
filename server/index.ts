@@ -7,8 +7,123 @@ type Bindings = {
 
 const app = new Hono<{ Bindings: Bindings }>()
 
-app.get('/api/health', (c) => c.json({ ok: true }))
+const schema = [
+  `CREATE TABLE IF NOT EXISTS github_projects (
+    full_name TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT,
+    html_url TEXT NOT NULL,
+    stars INTEGER NOT NULL DEFAULT 0,
+    forks INTEGER NOT NULL DEFAULT 0,
+    language TEXT,
+    license_spdx TEXT,
+    license_name TEXT,
+    created_at TEXT,
+    pushed_at TEXT,
+    first_seen_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS github_daily_picks (
+    pick_date TEXT NOT NULL,
+    full_name TEXT NOT NULL,
+    rank INTEGER NOT NULL,
+    picked_at TEXT NOT NULL,
+    PRIMARY KEY (pick_date, full_name)
+  )`,
+]
+
+async function ensureSchema(db: D1Database) {
+  for (const statement of schema) await db.prepare(statement).run()
+}
+
+function dateString(date: Date) {
+  return date.toISOString().slice(0, 10)
+}
+
+async function collectDaily(env: Bindings) {
+  await ensureSchema(env.DB)
+  const today = dateString(new Date())
+  const existing = await env.DB.prepare('SELECT COUNT(*) AS count FROM github_daily_picks WHERE pick_date = ?').bind(today).first<{ count: number }>()
+  if ((existing?.count ?? 0) >= 5) return { date: today, count: existing?.count ?? 0, skipped: true }
+
+  const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
+  const sinceText = dateString(since)
+  const queries = [
+    `https://api.github.com/search/repositories?q=stars:%3E50+created:%3E${sinceText}+fork:false&sort=stars&order=desc&per_page=50`,
+    `https://api.github.com/search/repositories?q=stars:%3E100+pushed:%3E${sinceText}+fork:false&sort=stars&order=desc&per_page=50`,
+  ]
+
+  let candidates: any[] = []
+  for (const url of queries) {
+    const response = await fetch(url, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'OpenSourceDiscovery/1.0',
+      },
+    })
+    if (!response.ok) throw new Error(`GitHub search failed: ${response.status}`)
+    const payload = await response.json() as { items?: any[] }
+    candidates = (payload.items ?? []).filter((item) => !item.fork && !item.archived)
+    if (candidates.length >= 5) break
+  }
+
+  const unique = new Map<string, any>()
+  for (const item of candidates) {
+    const fullName = String(item.full_name || '')
+    if (fullName && !unique.has(fullName)) unique.set(fullName, item)
+  }
+  const picked = [...unique.values()].slice(0, 5)
+  const now = new Date().toISOString()
+
+  for (let index = 0; index < picked.length; index += 1) {
+    const item = picked[index]
+    const license = item.license ?? {}
+    await env.DB.prepare(`INSERT INTO github_projects
+      (full_name, name, description, html_url, stars, forks, language, license_spdx, license_name, created_at, pushed_at, first_seen_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(full_name) DO UPDATE SET
+        name = excluded.name, description = excluded.description, html_url = excluded.html_url,
+        stars = excluded.stars, forks = excluded.forks, language = excluded.language,
+        license_spdx = excluded.license_spdx, license_name = excluded.license_name,
+        pushed_at = excluded.pushed_at, updated_at = excluded.updated_at`)
+      .bind(
+        item.full_name, item.name, item.description ?? '', item.html_url,
+        item.stargazers_count ?? 0, item.forks_count ?? 0, item.language ?? '',
+        license.spdx_id ?? null, license.name ?? null, item.created_at ?? null,
+        item.pushed_at ?? null, now, now,
+      ).run()
+
+    await env.DB.prepare('INSERT OR IGNORE INTO github_daily_picks (pick_date, full_name, rank, picked_at) VALUES (?, ?, ?, ?)')
+      .bind(today, item.full_name, index + 1, now).run()
+  }
+
+  return { date: today, count: picked.length, skipped: false }
+}
+
+app.get('/api/health', (c) => c.json({ ok: true, service: 'open-source-discovery' }))
+
+app.get('/api/daily', async (c) => {
+  try {
+    await ensureSchema(c.env.DB)
+    const today = dateString(new Date())
+    const count = await c.env.DB.prepare('SELECT COUNT(*) AS count FROM github_daily_picks WHERE pick_date = ?').bind(today).first<{ count: number }>()
+    if ((count?.count ?? 0) < 5) await collectDaily(c.env)
+    const result = await c.env.DB.prepare(`SELECT p.full_name, p.name, p.description, p.html_url, p.stars, p.language,
+      p.license_spdx, p.license_name, p.pushed_at, d.pick_date, d.rank
+      FROM github_daily_picks d JOIN github_projects p ON p.full_name = d.full_name
+      WHERE d.pick_date = ? ORDER BY d.rank ASC LIMIT 5`).bind(today).all()
+    return c.json({ date: today, items: result.results ?? [] })
+  } catch (error) {
+    console.error('daily projects error', error)
+    return c.json({ date: dateString(new Date()), items: [], error: 'daily_collection_temporarily_unavailable' }, 200)
+  }
+})
 
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 
-export default app
+export default {
+  fetch: app.fetch,
+  scheduled(_controller: ScheduledController, env: Bindings, ctx: ExecutionContext) {
+    ctx.waitUntil(collectDaily(env).catch((error) => console.error('scheduled collection failed', error)))
+  },
+}

@@ -21,5 +21,8 @@
   "vars": {
     "APP_ENV": "development",
     "APP_ORIGIN": "https://no996noicu.com"
+  },
+  "triggers": {
+    "crons": ["0 1 * * *"]
   }
 }
