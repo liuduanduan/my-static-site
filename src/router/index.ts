@@ -11,7 +11,7 @@ const router = createRouter({
 
 router.afterEach((to) => {
   if (typeof window === 'undefined') return
-  const payload = JSON.stringify({ path: to.fullPath.slice(0, 180) })
+  const payload = JSON.stringify({ path: to.path.slice(0, 180) })
   if (navigator.sendBeacon) {
     navigator.sendBeacon('/api/analytics', new Blob([payload], { type: 'application/json' }))
   } else {
