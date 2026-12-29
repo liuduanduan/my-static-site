@@ -175,8 +175,14 @@ app.get('/api/daily', async (c) => {
       WHERE d.pick_date = ? ORDER BY d.rank ASC LIMIT 10`).bind(today).all()
     return c.json({ date: today, items: result.results ?? [] })
   } catch (error) {
-    console.error('daily projects error', error)
-    return c.json({ date: dateString(new Date()), items: [], error: 'daily_collection_temporarily_unavailable' }, 503)
+    const detail = error instanceof Error ? error.message : String(error)
+    console.error('daily projects error', detail)
+    return c.json({
+      date: dateString(new Date()),
+      items: [],
+      error: 'daily_collection_failed',
+      detail: detail.slice(0, 240),
+    }, 503)
   }
 })
 
