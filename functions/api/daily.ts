@@ -59,7 +59,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request }) => {
     })
     if (cache) {
       const cachedResponse = result.clone()
-      cachedResponse.headers.set('Cache-Control', 'public, max-age=43200')
+      cachedResponse.headers.set('Cache-Control', 'public, max-age=3600')
       await cache.put(cacheKey, cachedResponse)
     }
     return result
