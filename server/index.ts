@@ -44,7 +44,7 @@ async function collectDaily(env: Bindings) {
   await ensureSchema(env.DB)
   const today = dateString(new Date())
   const existing = await env.DB.prepare('SELECT COUNT(*) AS count FROM github_daily_picks WHERE pick_date = ?').bind(today).first<{ count: number }>()
-  if ((existing?.count ?? 0)  >= 10) return { date: today, count: existing?.count ?? 0, skipped: true }
+  if ((existing?.count ?? 0) >= 5) return { date: today, count: existing?.count ?? 0, skipped: true }
 
   const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
   const sinceText = dateString(since)
@@ -72,7 +72,7 @@ async function collectDaily(env: Bindings) {
     const fullName = String(item.full_name || '')
     if (fullName && !unique.has(fullName)) unique.set(fullName, item)
   }
-  const picked = [...unique.values()].slice(0, 10)
+  const picked = [...unique.values()].slice(0, 5)
   const now = new Date().toISOString()
 
   for (let index = 0; index < picked.length; index += 1) {
@@ -111,7 +111,7 @@ app.get('/api/daily', async (c) => {
     const result = await c.env.DB.prepare(`SELECT p.full_name, p.name, p.description, p.html_url, p.stars, p.language,
       p.license_spdx, p.license_name, p.pushed_at, d.pick_date, d.rank
       FROM github_daily_picks d JOIN github_projects p ON p.full_name = d.full_name
-      WHERE d.pick_date = ? ORDER BY d.rank ASC LIMIT 10`).bind(today).all()
+      WHERE d.pick_date = ? ORDER BY d.rank ASC LIMIT 5`).bind(today).all()
     return c.json({ date: today, items: result.results ?? [] })
   } catch (error) {
     console.error('daily projects error', error)
