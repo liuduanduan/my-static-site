@@ -122,7 +122,7 @@ const formatStars = (value: number) => {
         <div v-else class="daily-grid">
           <article v-for="(item, index) in dailyProjects" :key="item.full_name" class="daily-card">
             <div class="daily-card-top"><span>0{{ index + 1 }}</span><span class="daily-label">TODAY'S PICK</span></div>
-            <h3>{{ item.name }}</h3>
+            <h3><a :href="'/projects/' + item.full_name + '/'">{{ item.name }}</a></h3>
             <p>{{ item.description || '查看 GitHub 原项目了解更多。' }}</p>
             <div class="project-meta"><span>★ {{ formatStars(item.stars) }}</span><span>{{ item.language || '多语言' }}</span></div>
             <a :href="item.html_url" target="_blank" rel="noreferrer">查看原项目 ↗</a>
