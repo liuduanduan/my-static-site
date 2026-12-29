@@ -160,7 +160,7 @@ const formatStars = (value: number) => {
               <span class="category-pill">{{ project.category }}</span>
               <span class="star-count">{{ project.stars > 0 ? '★ ' + formatStars(project.stars) : '热度待核验' }}</span>
             </div>
-            <h3><a :href="'/projects/' + project.fullName">{{ project.name }}</a></h3>
+            <h3><a :href="'/projects/' + project.fullName + '/'">{{ project.name }}</a></h3>
             <p class="repo-name">{{ project.fullName }}</p>
             <p class="project-summary">{{ project.summary }}</p>
             <div class="tag-list"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
