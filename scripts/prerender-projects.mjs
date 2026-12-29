@@ -82,9 +82,9 @@ for (const project of projects) {
     url,
   })
   let page = base
-    .replace(/<title>.*?<\\/title>/s, `<title>${html(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\\s*\\/>/, `<meta name="description" content="${html(description)}" />`)
-    .replace(/<link rel="canonical" href="[^"]*"\\s*\\/>/, `<link rel="canonical" href="${html(url)}" />`)
+    .replace(/<title>.*?<\/title>/s, `<title>${html(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${html(description)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${html(url)}" />`)
     .replace('</head>', `<meta property="og:title" content="${html(title)}" /><meta property="og:description" content="${html(description)}" /><meta property="og:url" content="${html(url)}" /><script type="application/ld+json">${jsonLd}</script></head>`)
     .replace('<div id="app"></div>', `<div id="app">${appRoot(project)}</div>`)
   const destination = path.resolve('dist/client/projects', project.fullName, 'index.html')
@@ -92,5 +92,5 @@ for (const project of projects) {
   fs.writeFileSync(destination, page)
   sitemapEntries.push(`  <url><loc>${html(url)}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
 }
-fs.writeFileSync(path.resolve('dist/client/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${sitemapEntries.join('\\n')}\\n</urlset>\\n`)
+fs.writeFileSync(path.resolve('dist/client/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${sitemapEntries.join('\n')}\\n</urlset>\n`)
 console.log(`Prerendered ${projects.length} project pages and sitemap.xml`)
