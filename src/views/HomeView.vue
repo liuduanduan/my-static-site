@@ -22,6 +22,19 @@ const dailyProjects = ref<DailyProject[]>([])
 const dailyDate = ref('')
 const loadingDaily = ref(true)
 const sortBy = ref('featured')
+const dailySortBy = ref('stars')
+
+const sortedDailyProjects = computed(() => {
+  const list = [...dailyProjects.value]
+  if (dailySortBy.value === 'updated') {
+    return list.sort((a, b) => {
+      const dateDiff = new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime()
+      return dateDiff || a.rank - b.rank
+    })
+  }
+  if (dailySortBy.value === 'stars') return list.sort((a, b) => b.stars - a.stars || a.rank - b.rank)
+  return list.sort((a, b) => a.rank - b.rank)
+})
 
 onMounted(async () => {
   try {
@@ -119,14 +132,22 @@ const formatStars = (value: number) => {
         </div>
         <div v-if="loadingDaily" class="daily-state">正在读取今日项目…</div>
         <div v-else-if="dailyProjects.length === 0" class="daily-state">今日项目采集暂不可用，请稍后刷新；精选项目库仍可正常浏览。</div>
-        <div v-else class="daily-grid">
-          <article v-for="(item, index) in dailyProjects" :key="item.full_name" class="daily-card">
+        <div v-else>
+          <div class="sort-row daily-sort-row">
+            <span>排序</span>
+            <button :class="{ selected: dailySortBy === 'stars' }" @click="dailySortBy = 'stars'">Star 热度</button>
+            <button :class="{ selected: dailySortBy === 'updated' }" @click="dailySortBy = 'updated'">最近更新</button>
+            <button :class="{ selected: dailySortBy === 'rank' }" @click="dailySortBy = 'rank'">今日采集顺序</button>
+          </div>
+          <div class="daily-grid">
+          <article v-for="(item, index) in sortedDailyProjects" :key="item.full_name" class="daily-card">
             <div class="daily-card-top"><span>0{{ index + 1 }}</span><span class="daily-label">TODAY'S PICK</span></div>
             <h3><a :href="'/projects/' + item.full_name + '/'">{{ item.name }}</a></h3>
             <p>{{ item.description || '查看 GitHub 原项目了解更多。' }}</p>
             <div class="project-meta"><span>★ {{ formatStars(item.stars) }}</span><span>{{ item.language || '多语言' }}</span></div>
             <a :href="item.html_url" target="_blank" rel="noreferrer">查看原项目 ↗</a>
           </article>
+          </div>
         </div>
         <p v-if="dailyDate" class="updated-note">采集日期：{{ dailyDate }} · 热度数据来自 GitHub 仓库公开信息</p>
       </section>
