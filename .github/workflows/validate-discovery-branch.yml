@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - name: Validate Cloudflare Worker bundle (dry run)
+        run: npx wrangler deploy --dry-run --var APP_ENV:production
       - name: Verify generated SEO assets
         run: |
           test -s dist/client/sitemap.xml
