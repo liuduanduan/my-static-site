@@ -243,11 +243,11 @@ async function renderProjectPage(c: any) {
   const fullName = `${owner}/${repo}`
   await ensureSchema(c.env.DB)
   const project = await c.env.DB.prepare('SELECT * FROM github_projects WHERE lower(full_name) = lower(?) LIMIT 1')
-    .bind(fullName).first<any>()
+    .bind(fullName).first()
   if (!project) return c.env.ASSETS.fetch(c.req.raw)
 
   const details = await c.env.DB.prepare('SELECT readme_excerpt, topics FROM github_project_details WHERE full_name = ? LIMIT 1')
-    .bind(project.full_name).first<{ readme_excerpt: string; topics: string }>()
+    .bind(project.full_name).first()
   const canonical = `https://no996noicu.com/projects/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/`
   if (!new URL(c.req.url).pathname.endsWith('/')) return c.redirect(canonical, 301)
   const title = `${project.name}：开源项目介绍、用途与 GitHub 地址 - 开源发现`
