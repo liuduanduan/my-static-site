@@ -5,9 +5,7 @@
   "compatibility_date": "2025-01-15",
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
-  "observability": {
-    "enabled": true
-  },
+  "observability": { "enabled": true },
   "assets": {
     "directory": "./dist/client",
     "not_found_handling": "single-page-application",
@@ -17,17 +15,10 @@
     {
       "binding": "DB",
       "database_name": "solve-one-db",
-      "database_id": "48c38b30-bb34-44d1-a75c-fa980dfc5666",
-      "migrations_dir": "migrations"
+      "database_id": "48c38b30-bb34-44d1-a75c-fa980dfc5666"
     }
   ],
-  "triggers": {
-    "crons": [
-      "*/30 * * * *"
-    ]
-  },
   "vars": {
-    "APP_NAME": "AI INSIGHT",
     "APP_ENV": "development",
     "APP_ORIGIN": "https://no996noicu.com"
   }
