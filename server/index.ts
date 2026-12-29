@@ -37,7 +37,12 @@ async function ensureSchema(db: D1Database) {
 }
 
 function dateString(date: Date) {
-  return date.toISOString().slice(0, 10)
+  // Keep API requests and the 09:00 China-time cron on the same calendar day.
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(date)
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]))
+  return `${values.year}-${values.month}-${values.day}`
 }
 
 async function collectDaily(env: Bindings) {
@@ -53,7 +58,7 @@ async function collectDaily(env: Bindings) {
     `https://api.github.com/search/repositories?q=stars:%3E100+pushed:%3E${sinceText}+fork:false&sort=stars&order=desc&per_page=50`,
   ]
 
-  let candidates: any[] = []
+  const unique = new Map<string, any>()
   for (const url of queries) {
     const response = await fetch(url, {
       headers: {
@@ -63,14 +68,11 @@ async function collectDaily(env: Bindings) {
     })
     if (!response.ok) throw new Error(`GitHub search failed: ${response.status}`)
     const payload = await response.json() as { items?: any[] }
-    candidates = (payload.items ?? []).filter((item) => !item.fork && !item.archived)
-    if (candidates.length >= 5) break
-  }
-
-  const unique = new Map<string, any>()
-  for (const item of candidates) {
-    const fullName = String(item.full_name || '')
-    if (fullName && !unique.has(fullName)) unique.set(fullName, item)
+    for (const item of (payload.items ?? []).filter((entry) => !entry.fork && !entry.archived)) {
+      const fullName = String(item.full_name || '')
+      if (fullName && !unique.has(fullName)) unique.set(fullName, item)
+    }
+    if (unique.size >= 10) break
   }
   const picked = [...unique.values()].slice(0, 10)
   const now = new Date().toISOString()
@@ -107,7 +109,7 @@ app.get('/api/daily', async (c) => {
     await ensureSchema(c.env.DB)
     const today = dateString(new Date())
     const count = await c.env.DB.prepare('SELECT COUNT(*) AS count FROM github_daily_picks WHERE pick_date = ?').bind(today).first<{ count: number }>()
-    if ((count?.count ?? 0) < 5) await collectDaily(c.env)
+    if ((count?.count ?? 0) < 10) await collectDaily(c.env)
     const result = await c.env.DB.prepare(`SELECT p.full_name, p.name, p.description, p.html_url, p.stars, p.language,
       p.license_spdx, p.license_name, p.pushed_at, d.pick_date, d.rank
       FROM github_daily_picks d JOIN github_projects p ON p.full_name = d.full_name
@@ -115,7 +117,7 @@ app.get('/api/daily', async (c) => {
     return c.json({ date: today, items: result.results ?? [] })
   } catch (error) {
     console.error('daily projects error', error)
-    return c.json({ date: dateString(new Date()), items: [], error: 'daily_collection_temporarily_unavailable' }, 200)
+    return c.json({ date: dateString(new Date()), items: [], error: 'daily_collection_temporarily_unavailable' }, 503)
   }
 })
 
@@ -123,6 +125,7 @@ app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 
 export default {
   fetch: app.fetch,
+  // wrangler.jsonc cron: 0 1 * * * UTC = 09:00 Asia/Shanghai.
   scheduled(_controller: ScheduledController, env: Bindings, ctx: ExecutionContext) {
     ctx.waitUntil(collectDaily(env).catch((error) => console.error('scheduled collection failed', error)))
   },
