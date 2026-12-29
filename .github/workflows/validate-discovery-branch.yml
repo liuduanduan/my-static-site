@@ -1,0 +1,31 @@
+name: Validate open-source discovery
+
+on:
+  push:
+    branches:
+      - feature/open-source-discovery
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify generated SEO assets
+        run: |
+          test -s dist/client/sitemap.xml
+          test -s dist/client/robots.txt
+          grep -q '<urlset' dist/client/sitemap.xml
+          grep -q 'name="description"' dist/client/projects/openclaw/openclaw/index.html
+          grep -q 'rel="canonical"' dist/client/projects/openclaw/openclaw/index.html
+          echo "SEO assets verified."
