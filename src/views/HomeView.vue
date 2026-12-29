@@ -106,19 +106,19 @@ const formatStars = (value: number) => {
       </section>
 
       <section class="stats-row">
-        <div><strong>30</strong><span>首批精选项目</span></div>
-        <div><strong>每日 5 个</strong><span>自动发现新项目</span></div>
+        <div><strong>88</strong><span>首批精选项目</span></div>
+        <div><strong>每日 10 个</strong><span>自动发现新项目</span></div>
         <div><strong>100%</strong><span>标注原始出处</span></div>
         <div><strong>持续更新</strong><span>关注项目热度与活跃度</span></div>
       </section>
 
       <section id="daily" class="section-block daily-block">
         <div class="section-heading">
-          <div><p class="section-kicker">DAILY RADAR</p><h2>每日发现</h2><p class="section-sub">从 GitHub 近期高热度项目中自动筛选，每天更新 5 个。</p></div>
+          <div><p class="section-kicker">DAILY RADAR</p><h2>每日发现</h2><p class="section-sub">从 GitHub 近期高热度项目中自动筛选，每天更新 10 个。</p></div>
           <span class="live-pill"><i></i> 自动采集</span>
         </div>
         <div v-if="loadingDaily" class="daily-state">正在读取今日项目…</div>
-        <div v-else-if="dailyProjects.length === 0" class="daily-state">今日项目正在初始化。首次访问时会自动采集，之后每天定时更新。</div>
+        <div v-else-if="dailyProjects.length === 0" class="daily-state">今日项目采集暂不可用，请稍后刷新；精选项目库仍可正常浏览。</div>
         <div v-else class="daily-grid">
           <article v-for="(item, index) in dailyProjects" :key="item.full_name" class="daily-card">
             <div class="daily-card-top"><span>0{{ index + 1 }}</span><span class="daily-label">TODAY'S PICK</span></div>
@@ -133,7 +133,7 @@ const formatStars = (value: number) => {
 
       <section id="projects" class="section-block">
         <div class="section-heading">
-          <div><p class="section-kicker">CURATED DIRECTORY</p><h2>精选项目库</h2><p class="section-sub">先从 30 个值得了解的项目开始，逐步扩充。</p></div>
+          <div><p class="section-kicker">CURATED DIRECTORY</p><h2>精选项目库</h2><p class="section-sub">从 88 个精选项目开始，持续补充实用工具与优质资源。</p></div>
           <span class="count-label">{{ filteredProjects.length }} 个项目</span>
         </div>
 
@@ -158,9 +158,9 @@ const formatStars = (value: number) => {
           <article v-for="project in filteredProjects" :key="project.fullName" class="project-card">
             <div class="project-card-head">
               <span class="category-pill">{{ project.category }}</span>
-              <span class="star-count">★ {{ formatStars(project.stars) }}</span>
+              <span class="star-count">{{ project.stars > 0 ? '★ ' + formatStars(project.stars) : '热度待核验' }}</span>
             </div>
-            <h3>{{ project.name }}</h3>
+            <h3><a :href="'/projects/' + project.fullName">{{ project.name }}</a></h3>
             <p class="repo-name">{{ project.fullName }}</p>
             <p class="project-summary">{{ project.summary }}</p>
             <div class="tag-list"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>

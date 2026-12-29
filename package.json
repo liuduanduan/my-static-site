@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "description": "A clean Vue and Cloudflare Workers starter.",
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "packageManager": "npm@10.9.2",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build && node scripts/prerender-projects.mjs",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.server.json",
     "cf:deploy": "npm run build && wrangler deploy --var APP_ENV:production",
