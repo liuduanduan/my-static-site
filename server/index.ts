@@ -42,6 +42,15 @@ async function ensureSchema(db: D1Database) {
   for (const statement of schema) await db.prepare(statement).run()
 }
 
+async function ensureAnalyticsSchema(db: D1Database) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS page_analytics_daily (
+    visit_date TEXT NOT NULL,
+    path TEXT NOT NULL,
+    pageviews INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (visit_date, path)
+  )`).run()
+}
+
 function dateString(date: Date) {
   // Keep API requests and the 09:00 China-time cron on the same calendar day.
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -121,7 +130,7 @@ app.post('/api/analytics', async (c) => {
     const path = typeof body.path === 'string' ? body.path.slice(0, 180) : '/'
     if (!path.startsWith('/') || path.startsWith('//')) return c.json({ ok: false }, 400)
 
-    await ensureSchema(c.env.DB)
+    await ensureAnalyticsSchema(c.env.DB)
     await c.env.DB.prepare(`INSERT INTO page_analytics_daily (visit_date, path, pageviews)
       VALUES (?, ?, 1)
       ON CONFLICT(visit_date, path) DO UPDATE SET pageviews = pageviews + 1`)
@@ -135,7 +144,7 @@ app.post('/api/analytics', async (c) => {
 
 app.get('/api/analytics/summary', async (c) => {
   try {
-    await ensureSchema(c.env.DB)
+    await ensureAnalyticsSchema(c.env.DB)
     const rows = await c.env.DB.prepare(`SELECT visit_date, SUM(pageviews) AS pageviews
       FROM page_analytics_daily
       WHERE visit_date >= date('now', '-29 days')
